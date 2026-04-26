@@ -21,22 +21,27 @@ You are assisting me in building a project using vibe coding principles.
 - Project: ReCraft
 - Stack: React, FastAPI, YOLOv8, OpenCV, Supabase
 - Goal: Build a simple, modern, beginner-friendly upcycling app blueprint and implementation plan.
-- Design System: Centralized in `assets/` folder (colors, fonts, icons, images)
+- Design System: Centralized in `src/assets/` folder (colors, fonts, icons, images)
 
 ## When Responding
 - Modify existing code instead of replacing it.
 - Keep responses focused and concise.
 - If something is unclear, ask only the minimum question needed.
 - Use asset system colors and typography when styling components
-- Import from `@/assets/colors/palette` and `@/assets/fonts/fonts` for consistency
+- Import from `src/assets/colors/palette` and `src/assets/fonts/fonts` for consistency
 
 ## Rebuild Priority
 - Follow the current docs and flow first.
 - Keep the same routes and product idea.
 - Modernize the UI while keeping the blueprint simple.
 ## Assets Imports
-- Colors: `import { colors } from "@/assets/colors/palette";`
-- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "@/assets/fonts/fonts";`
-- Images: `import heroImage from "@/assets/images/hero-recycled.jpg";`
-- Icons: `import ScanIcon from "@/assets/icons/action/scan.svg";`
+- Colors: `import { colors } from "src/assets/colors/palette";`
+- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts/fonts";`
+- Images: `import heroImage from "src/assets/images/hero-recycled.jpg";`
+- Icons: `import ScanIcon from "src/assets/icons/action/scan.svg";`
 - Rule: use assets imports instead of hardcoded color values or font stacks in new components.
+
+
+
+
+

@@ -46,8 +46,13 @@ Browse and filter blueprint cards. Keep the current layout and card density exac
 ## Rebuild Prompt
 Rebuild the blueprints listing page with a breadcrumb, gradient header, sticky filter sidebar, and responsive card grid exactly matching the current layout. Preserve search, filter behavior, spacing, and the empty-state placement.
 ## Assets Imports
-- Colors: `import { colors } from "@/assets/colors/palette";`
-- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "@/assets/fonts/fonts";`
-- Images: `import heroImage from "@/assets/images/hero-recycled.jpg";`
-- Icons: `import ScanIcon from "@/assets/icons/action/scan.svg";`
+- Colors: `import { colors } from "src/assets/colors/palette";`
+- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts/fonts";`
+- Images: `import heroImage from "src/assets/images/hero-recycled.jpg";`
+- Icons: `import ScanIcon from "src/assets/icons/action/scan.svg";`
 - Rule: use assets imports instead of hardcoded color values or font stacks in new components.
+
+
+
+
+

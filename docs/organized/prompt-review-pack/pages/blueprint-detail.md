@@ -50,8 +50,13 @@ Display one blueprint and guide the user through the step-by-step build flow. Ke
 ## Rebuild Prompt
 Rebuild the blueprint detail page with the same breadcrumb, hero header, sticky materials sidebar, step wizard card, and completion submission flow. Preserve the current step transitions, button positions, image sizing, and card styling exactly.
 ## Assets Imports
-- Colors: `import { colors } from "@/assets/colors/palette";`
-- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "@/assets/fonts/fonts";`
-- Images: `import heroImage from "@/assets/images/hero-recycled.jpg";`
-- Icons: `import ScanIcon from "@/assets/icons/action/scan.svg";`
+- Colors: `import { colors } from "src/assets/colors/palette";`
+- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts/fonts";`
+- Images: `import heroImage from "src/assets/images/hero-recycled.jpg";`
+- Icons: `import ScanIcon from "src/assets/icons/action/scan.svg";`
 - Rule: use assets imports instead of hardcoded color values or font stacks in new components.
+
+
+
+
+

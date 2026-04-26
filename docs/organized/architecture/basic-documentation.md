@@ -20,10 +20,10 @@ Build a simple, modern, beginner-friendly version of the app first, then improve
 - Database and Auth: Supabase (PostgreSQL)
 
 ## Current Project Check
-Keep the good parts of the current pages and screenshots, but simplify the new version. The project includes a centralized design system in the `assets/` folder.
-- Pages docs live in `docs/pages/`
+Keep the good parts of the current pages and screenshots, but simplify the new version. The project includes a centralized design system in the `src/assets/` folder.
+- Pages docs live in `docs/organized/prompt-review-pack/pages/`
 - Screenshots live in `docs/screenshots/`
-- Asset system lives in `assets/` (colors, fonts, icons, images)
+- Asset system lives in `src/assets/` (colors, fonts, icons, images)
 - Current route set:
 	- `/`
 	- `/blueprints`
@@ -63,28 +63,28 @@ recraft/
 ```
 
 ## Design System & Assets
-The project uses a centralized design system located in the `assets/` folder:
+The project uses a centralized design system located in the `src/assets/` folder:
 
-**Colors** (`assets/colors/palette.js`)
+**Colors** (`src/assets/colors/palette.js`)
 - Eco-green color theme with primary green (#2f7a57)
 - Semantic colors for UI states and elements
-- Import with: `import { colors } from "@/assets/colors/palette"`
+- Import with: `import { colors } from "src/assets/colors/palette"`
 
-**Typography** (`assets/fonts/fonts.js`)
+**Typography** (`src/assets/fonts/fonts.js`)
 - Poppins font family for modern, clean appearance
 - Predefined font sizes, weights, and line heights
 - Ready-to-use typography presets (heroTitle, pageTitle, bodyText, etc.)
-- Import with: `import { fonts, fontSizes, typographyPresets } from "@/assets/fonts/fonts"`
+- Import with: `import { fonts, fontSizes, typographyPresets } from "src/assets/fonts/fonts"`
 
-**Icons** (`assets/icons/`)
+**Icons** (`src/assets/icons/`)
 - SVG icons organized by category (ui, action, social, status, material)
 - Scalable and optimized for web
-- See `assets/icons/README.md` for guidelines
+- See `src/assets/icons/README.md` for guidelines
 
-**Images** (`assets/images/`)
+**Images** (`src/assets/images/`)
 - Background images, illustrations, and card preview images
 - Includes hero-recycled.jpg for home page hero section
-- See `assets/images/README.md` for structure and guidelines
+- See `src/assets/images/README.md` for structure and guidelines
 
 The assets folder is intentionally lightweight and documented inline in the folder-specific README files.
 
@@ -110,8 +110,13 @@ The assets folder is intentionally lightweight and documented inline in the fold
 - Better search and recommendation logic
 - Stronger loading and error states
 ## Assets Imports
-- Colors: `import { colors } from "@/assets/colors/palette";`
-- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "@/assets/fonts/fonts";`
-- Images: `import heroImage from "@/assets/images/hero-recycled.jpg";`
-- Icons: `import ScanIcon from "@/assets/icons/action/scan.svg";`
+- Colors: `import { colors } from "src/assets/colors/palette";`
+- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts/fonts";`
+- Images: `import heroImage from "src/assets/images/hero-recycled.jpg";`
+- Icons: `import ScanIcon from "src/assets/icons/action/scan.svg";`
 - Rule: use assets imports instead of hardcoded color values or font stacks in new components.
+
+
+
+
+

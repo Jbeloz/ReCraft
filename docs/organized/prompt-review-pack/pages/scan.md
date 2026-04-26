@@ -49,8 +49,13 @@ Let the user either scan materials or type them in. Keep the two-panel layout ex
 ## Rebuild Prompt
 Rebuild the scan page with the same header, two-card split layout, animated scanner viewfinder, terminal-style detection log, tag suggestions, and bottom CTA. Preserve the exact spacing, colors, and interaction flow.
 ## Assets Imports
-- Colors: `import { colors } from "@/assets/colors/palette";`
-- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "@/assets/fonts/fonts";`
-- Images: `import heroImage from "@/assets/images/hero-recycled.jpg";`
-- Icons: `import ScanIcon from "@/assets/icons/action/scan.svg";`
+- Colors: `import { colors } from "src/assets/colors/palette";`
+- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts/fonts";`
+- Images: `import heroImage from "src/assets/images/hero-recycled.jpg";`
+- Icons: `import ScanIcon from "src/assets/icons/action/scan.svg";`
 - Rule: use assets imports instead of hardcoded color values or font stacks in new components.
+
+
+
+
+

@@ -10,30 +10,30 @@ Use this before implementation so the rebuild does not drift from the current pr
 ## 2. Source of Truth (Read First)
 The rebuild must follow these docs in order:
 
-1. docs/flow.md
-2. docs/pages/flow.md
-3. docs/pages/home.md
-4. docs/pages/blueprints.md
-5. docs/pages/blueprint-detail.md
-6. docs/pages/scan.md
-7. docs/pages/gallery.md
-8. docs/pages/gallery-post.md
-9. docs/pages/auth.md
-10. docs/pages/profile.md
-11. docs/pages/settings.md
+1. docs/organized/plans/flow.md
+2. docs/organized/plans/flow.md
+3. docs/organized/prompt-review-pack/pages/home.md
+4. docs/organized/prompt-review-pack/pages/blueprints.md
+5. docs/organized/prompt-review-pack/pages/blueprint-detail.md
+6. docs/organized/prompt-review-pack/pages/scan.md
+7. docs/organized/prompt-review-pack/pages/gallery.md
+8. docs/organized/prompt-review-pack/pages/gallery-post.md
+9. docs/organized/prompt-review-pack/pages/auth.md
+10. docs/organized/prompt-review-pack/pages/profile.md
+11. docs/organized/prompt-review-pack/pages/settings.md
 12. docs/architecture.md
 13. project_architecture.md
 
 Visual parity references:
-- docs/pages/screenshots/home.png
-- docs/pages/screenshots/blueprints.png
-- docs/pages/screenshots/blueprint-detail.png
-- docs/pages/screenshots/scan.png
-- docs/pages/screenshots/gallery.png
-- docs/pages/screenshots/gallery-post.png
-- docs/pages/screenshots/auth.png
-- docs/pages/screenshots/profile.png
-- docs/pages/screenshots/settings.png
+- docs/organized/prompt-review-pack/screenshots/home.png
+- docs/organized/prompt-review-pack/screenshots/blueprints.png
+- docs/organized/prompt-review-pack/screenshots/blueprint-detail.png
+- docs/organized/prompt-review-pack/screenshots/scan.png
+- docs/organized/prompt-review-pack/screenshots/gallery.png
+- docs/organized/prompt-review-pack/screenshots/gallery-post.png
+- docs/organized/prompt-review-pack/screenshots/auth.png
+- docs/organized/prompt-review-pack/screenshots/profile.png
+- docs/organized/prompt-review-pack/screenshots/settings.png
 
 ---
 
@@ -65,7 +65,7 @@ Visual parity references:
 - Page-level features: src/pages/<route>/components/
 
 ### 3.4 Current constraints to preserve
-- Keep route structure and major section order from docs/flow.md.
+- Keep route structure and major section order from docs/organized/plans/flow.md.
 - Keep auth-dependent profile behavior.
 - Keep theme variables and theme switching behavior.
 - Keep existing loading, not-found, and completion states.
@@ -379,10 +379,10 @@ For each route:
 ## 11. Definition of Done (Per Route)
 A route migration is complete only if all are true:
 - Route path unchanged.
-- Layout and section order match docs/pages/*.md.
+- Layout and section order match docs/organized/prompt-review-pack/pages/*.md.
 - Core interactions unchanged.
 - Loading/empty/not-found states preserved.
-- Screenshot comparison passes against docs/pages/screenshots/*.png.
+- Screenshot comparison passes against docs/organized/prompt-review-pack/screenshots/*.png.
 - No new lint/build errors.
 
 ---
@@ -390,8 +390,8 @@ A route migration is complete only if all are true:
 ## 12. Pre-Rebuild Checklist
 Run this checklist before coding:
 
-- Confirm docs/flow.md is the baseline flow source.
-- Confirm docs/pages/*.md cover each route.
+- Confirm docs/organized/plans/flow.md is the baseline flow source.
+- Confirm docs/organized/prompt-review-pack/pages/*.md cover each route.
 - Confirm screenshot references are current.
 - Confirm route map in src/App.js matches the docs.
 - Confirm mock API signatures to preserve.
@@ -404,7 +404,7 @@ Run this checklist before coding:
 ## 13. Suggested Prompt Template For Each Migration Step
 Use this when asking for implementation help per route:
 
-"Migrate <route-name> to the new feature folder architecture using docs/pre-rebuild-dynamic-guide.md, docs/flow.md, and docs/pages/<route>.md as source of truth. Keep behavior and visual output equivalent. Do not change route path. Do not change auth/theme persistence keys. Return file moves, code changes, and validation steps."
+"Migrate <route-name> to the new feature folder architecture using docs/organized/plans/pre-rebuild-dynamic-guide.md, docs/organized/plans/flow.md, and docs/organized/prompt-review-pack/pages/<route>.md as source of truth. Keep behavior and visual output equivalent. Do not change route path. Do not change auth/theme persistence keys. Return file moves, code changes, and validation steps."
 
 ---
 
@@ -418,8 +418,13 @@ Use this when asking for implementation help per route:
 This document is your pre-rebuild contract.
 
 ## Assets Imports
-- Colors: `import { colors } from "@/assets/colors/palette";`
-- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "@/assets/fonts/fonts";`
-- Images: `import heroImage from "@/assets/images/hero-recycled.jpg";`
-- Icons: `import ScanIcon from "@/assets/icons/action/scan.svg";`
+- Colors: `import { colors } from "src/assets/colors/palette";`
+- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts/fonts";`
+- Images: `import heroImage from "src/assets/images/hero-recycled.jpg";`
+- Icons: `import ScanIcon from "src/assets/icons/action/scan.svg";`
 - Rule: use assets imports instead of hardcoded color values or font stacks in new components.
+
+
+
+
+

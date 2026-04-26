@@ -5,19 +5,19 @@ Build ReCraft v2 as a simplified, modern, beginner-friendly product while preser
 
 ## 2. Source of Truth
 Use these files during implementation:
-- docs/basic-documentation.md
-- docs/copilot-guide.md
-- docs/current-project-check.md
-- docs/pages/flow.md
-- docs/pages/home.md
-- docs/pages/blueprints.md
-- docs/pages/blueprint-detail.md
-- docs/pages/scan.md
-- docs/pages/gallery.md
-- docs/pages/gallery-post.md
-- docs/pages/auth.md
-- docs/pages/profile.md
-- docs/pages/settings.md
+- docs/organized/architecture/basic-documentation.md
+- docs/organized/architecture/copilot-guide.md
+- docs/organized/architecture/current-project-check.md
+- docs/organized/plans/flow.md
+- docs/organized/prompt-review-pack/pages/home.md
+- docs/organized/prompt-review-pack/pages/blueprints.md
+- docs/organized/prompt-review-pack/pages/blueprint-detail.md
+- docs/organized/prompt-review-pack/pages/scan.md
+- docs/organized/prompt-review-pack/pages/gallery.md
+- docs/organized/prompt-review-pack/pages/gallery-post.md
+- docs/organized/prompt-review-pack/pages/auth.md
+- docs/organized/prompt-review-pack/pages/profile.md
+- docs/organized/prompt-review-pack/pages/settings.md
 
 ## 3. Build Principles
 - Keep implementation simple and minimal.
@@ -160,8 +160,13 @@ Start with one small implementation slice:
 - Build and verify the Scan v2 interaction flow first (camera area, attach/drop, output tags), then connect it to blueprint listing.
 
 ## Assets Imports
-- Colors: `import { colors } from "@/assets/colors/palette";`
-- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "@/assets/fonts/fonts";`
-- Images: `import heroImage from "@/assets/images/hero-recycled.jpg";`
-- Icons: `import ScanIcon from "@/assets/icons/action/scan.svg";`
+- Colors: `import { colors } from "src/assets/colors/palette";`
+- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts/fonts";`
+- Images: `import heroImage from "src/assets/images/hero-recycled.jpg";`
+- Icons: `import ScanIcon from "src/assets/icons/action/scan.svg";`
 - Rule: use assets imports instead of hardcoded color values or font stacks in new components.
+
+
+
+
+

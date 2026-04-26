@@ -34,12 +34,12 @@ your-app/
 ```
 
 ## Design System (Recommended)
-For consistency across components, create a centralized design system in the `assets/` folder:
+For consistency across components, create a centralized design system in the `src/assets/` folder:
 
-- **Colors** (`assets/colors/palette.js`): Color constants and palettes
-- **Typography** (`assets/fonts/fonts.js`): Font families, sizes, weights, and presets
-- **Icons** (`assets/icons/`): Organized SVG icons (ui, action, social, status, etc.)
-- **Images** (`assets/images/`): Backgrounds, illustrations, card images
+- **Colors** (`src/assets/colors/palette.js`): Color constants and palettes
+- **Typography** (`src/assets/fonts/fonts.js`): Font families, sizes, weights, and presets
+- **Icons** (`src/assets/icons/`): Organized SVG icons (ui, action, social, status, etc.)
+- **Images** (`src/assets/images/`): Backgrounds, illustrations, card images
 
 This ensures:
 - Single source of truth for all design tokens
@@ -74,8 +74,13 @@ Reference for your team:
 - Add tests and analytics.
 - Add role-based permissions if needed.
 ## Assets Imports
-- Colors: `import { colors } from "@/assets/colors/palette";`
-- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "@/assets/fonts/fonts";`
-- Images: `import heroImage from "@/assets/images/hero-recycled.jpg";`
-- Icons: `import ScanIcon from "@/assets/icons/action/scan.svg";`
+- Colors: `import { colors } from "src/assets/colors/palette";`
+- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts/fonts";`
+- Images: `import heroImage from "src/assets/images/hero-recycled.jpg";`
+- Icons: `import ScanIcon from "src/assets/icons/action/scan.svg";`
 - Rule: use assets imports instead of hardcoded color values or font stacks in new components.
+
+
+
+
+

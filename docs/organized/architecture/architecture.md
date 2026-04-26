@@ -47,12 +47,12 @@ recraft/
 ```
 
 ## Design System (Assets)
-All colors, typography, icons, and images are centralized in the `assets/` folder for consistent, maintainable design:
+All colors, typography, icons, and images are centralized in the `src/assets/` folder for consistent, maintainable design:
 
-- **Colors** (`assets/colors/palette.js`): Eco-green theme with semantic color constants
-- **Typography** (`assets/fonts/fonts.js`): Poppins font with predefined sizes, weights, and presets
-- **Icons** (`assets/icons/`): SVG icons organized by category (ui, action, social, status, material)
-- **Images** (`assets/images/`): Backgrounds, illustrations, and preview images
+- **Colors** (`src/assets/colors/palette.js`): Eco-green theme with semantic color constants
+- **Typography** (`src/assets/fonts/fonts.js`): Poppins font with predefined sizes, weights, and presets
+- **Icons** (`src/assets/icons/`): SVG icons organized by category (ui, action, social, status, material)
+- **Images** (`src/assets/images/`): Backgrounds, illustrations, and preview images
 
 The assets folder is intentionally lightweight and documented inline in the folder-specific README files.
 
@@ -81,9 +81,9 @@ Reference:
 ## Current Project Check (Old Work)
 Your existing app already documents all major pages and screenshots:
 
-- Pages docs: docs/pages/*.md
+- Pages docs: docs/organized/prompt-review-pack/pages/*.md
 - Screenshot set: docs/screenshots/*.png
-- Master flow: docs/pages/flow.md
+- Master flow: docs/organized/plans/flow.md
 
 Current routes covered by docs and screenshots:
 - /
@@ -108,8 +108,13 @@ Keep the same product idea, but update the presentation:
 This keeps your old idea and flow, but modernizes how it looks and feels.
 
 ## Assets Imports
-- Colors: `import { colors } from "@/assets/colors/palette";`
-- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "@/assets/fonts/fonts";`
-- Images: `import heroImage from "@/assets/images/hero-recycled.jpg";`
-- Icons: `import ScanIcon from "@/assets/icons/action/scan.svg";`
+- Colors: `import { colors } from "src/assets/colors/palette";`
+- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts/fonts";`
+- Images: `import heroImage from "src/assets/images/hero-recycled.jpg";`
+- Icons: `import ScanIcon from "src/assets/icons/action/scan.svg";`
 - Rule: use assets imports instead of hardcoded color values or font stacks in new components.
+
+
+
+
+

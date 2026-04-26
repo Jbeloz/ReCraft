@@ -42,10 +42,15 @@ This is the master reference for the current UI. Use it when rebuilding the app 
 Rebuild the app using the existing page docs as the source of truth. Preserve the current visual quality and user flow exactly: same layout order, same spacing, same component hierarchy, and the same page-by-page interactions.
 
 ## Pre-Rebuild Guide
-Before implementation, follow docs/pre-rebuild-dynamic-guide.md for dynamic architecture planning, folder organization, migration phases, and guardrails.
+Before implementation, follow docs/organized/plans/pre-rebuild-dynamic-guide.md for dynamic architecture planning, folder organization, migration phases, and guardrails.
 ## Assets Imports
-- Colors: `import { colors } from "@/assets/colors/palette";`
-- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "@/assets/fonts/fonts";`
-- Images: `import heroImage from "@/assets/images/hero-recycled.jpg";`
-- Icons: `import ScanIcon from "@/assets/icons/action/scan.svg";`
+- Colors: `import { colors } from "src/assets/colors/palette";`
+- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts/fonts";`
+- Images: `import heroImage from "src/assets/images/hero-recycled.jpg";`
+- Icons: `import ScanIcon from "src/assets/icons/action/scan.svg";`
 - Rule: use assets imports instead of hardcoded color values or font stacks in new components.
+
+
+
+
+

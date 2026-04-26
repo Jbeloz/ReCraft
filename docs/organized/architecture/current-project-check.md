@@ -4,23 +4,23 @@
 This file captures what exists in the current project so we can keep the best ideas while building a cleaner and more modern v2.
 
 ## Page Docs Found
-- docs/pages/index.md
-- docs/pages/flow.md
-- docs/pages/home.md
-- docs/pages/blueprints.md
-- docs/pages/blueprint-detail.md
-- docs/pages/scan.md
-- docs/pages/gallery.md
-- docs/pages/gallery-post.md
-- docs/pages/auth.md
-- docs/pages/profile.md
-- docs/pages/settings.md
+- docs/organized/prompt-review-pack/pages/index.md
+- docs/organized/plans/flow.md
+- docs/organized/prompt-review-pack/pages/home.md
+- docs/organized/prompt-review-pack/pages/blueprints.md
+- docs/organized/prompt-review-pack/pages/blueprint-detail.md
+- docs/organized/prompt-review-pack/pages/scan.md
+- docs/organized/prompt-review-pack/pages/gallery.md
+- docs/organized/prompt-review-pack/pages/gallery-post.md
+- docs/organized/prompt-review-pack/pages/auth.md
+- docs/organized/prompt-review-pack/pages/profile.md
+- docs/organized/prompt-review-pack/pages/settings.md
 
 ## Design System & Assets
-- assets/colors/palette.js (color constants)
-- assets/fonts/fonts.js (typography system)
-- assets/icons/ (SVG icon library structure)
-- assets/images/ (background and preview images)
+- src/assets/colors/palette.js (color constants)
+- src/assets/fonts/fonts.js (typography system)
+- src/assets/icons/ (SVG icon library structure)
+- src/assets/images/ (background and preview images)
 
 
 ## Screenshot Set Found
@@ -63,11 +63,16 @@ This file captures what exists in the current project so we can keep the best id
 ## Notes
 - Keep the product idea and user flow.
 - Modernize the UI language and interaction polish.
-- Use docs/legacy/architecture.md and docs/basic-documentation.md as planning base.
+- Use docs/legacy/architecture.md and docs/organized/architecture/basic-documentation.md as planning base.
 
 ## Assets Imports
-- Colors: `import { colors } from "@/assets/colors/palette";`
-- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "@/assets/fonts/fonts";`
-- Images: `import heroImage from "@/assets/images/hero-recycled.jpg";`
-- Icons: `import ScanIcon from "@/assets/icons/action/scan.svg";`
+- Colors: `import { colors } from "src/assets/colors/palette";`
+- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts/fonts";`
+- Images: `import heroImage from "src/assets/images/hero-recycled.jpg";`
+- Icons: `import ScanIcon from "src/assets/icons/action/scan.svg";`
 - Rule: use assets imports instead of hardcoded color values or font stacks in new components.
+
+
+
+
+
