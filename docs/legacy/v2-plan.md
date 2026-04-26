@@ -1,0 +1,160 @@
+# ReCraft v2 Plan
+
+## 1. Goal
+Build ReCraft v2 as a simplified, modern, beginner-friendly product while preserving the same core idea and route flow.
+
+## 2. Source of Truth
+Use these files during implementation:
+- docs/basic-documentation.md
+- docs/copilot-guide.md
+- docs/current-project-check.md
+- docs/pages/flow.md
+- docs/pages/home.md
+- docs/pages/blueprints.md
+- docs/pages/blueprint-detail.md
+- docs/pages/scan.md
+- docs/pages/gallery.md
+- docs/pages/gallery-post.md
+- docs/pages/auth.md
+- docs/pages/profile.md
+- docs/pages/settings.md
+
+## 3. Build Principles
+- Keep implementation simple and minimal.
+- Only implement what is requested in each step.
+- Make small incremental updates.
+- Keep code readable and beginner-friendly.
+- Reuse existing component patterns when possible.
+- Keep routes and product flow stable.
+
+## 4. Target Stack
+- Frontend: React
+- Backend: FastAPI
+- AI/CV: YOLOv8 + OpenCV
+- Database and Auth: Supabase (PostgreSQL)
+
+## 5. Route Set to Keep
+- /
+- /blueprints
+- /blueprint/:id
+- /scan
+- /gallery
+- /gallery/:id
+- /auth
+- /profile
+- /settings
+
+## 6. Phase Plan
+
+### Phase 0: Foundation Setup
+- Finalize docs and implementation order.
+- Confirm route map and page docs.
+- Confirm screenshot references in docs/screenshots.
+- Prepare minimal backend skeleton and frontend API layer.
+
+Definition of done:
+- Team can start coding from one clear plan.
+- No ambiguity in routes, stack, and MVP scope.
+
+### Phase 1: Frontend Core Pages
+- Implement or refine Home, Blueprints, Blueprint Detail, Scan.
+- Keep layout clean and modern.
+- Keep interactions equivalent to flow docs.
+
+Definition of done:
+- Core navigation works end to end.
+- Page hierarchy and section order match docs/pages.
+
+### Phase 2: Discovery and Blueprint Experience
+- Implement material scan and manual input flow.
+- Implement blueprint listing filters and search.
+- Implement step-by-step blueprint detail flow.
+
+Definition of done:
+- User can go from scan/input to blueprint detail and steps.
+
+### Phase 3: Community and Accounts
+- Implement Gallery and Gallery Post flow.
+- Implement Auth page flow.
+- Implement Profile and Settings flow.
+
+Definition of done:
+- User can sign in, view profile, update settings, browse/share gallery flow.
+
+### Phase 4: Backend Integration
+- Connect frontend to FastAPI endpoints.
+- Connect auth and persistence with Supabase.
+- Replace temporary mock behavior with API-backed behavior incrementally.
+
+Definition of done:
+- Main routes use backend data.
+- Auth and core entities are persisted.
+
+### Phase 5: YOLOv8 Integration
+- Add scan endpoint and image handling pipeline.
+- Return detected materials and confidence data.
+- Feed detection output into blueprint matching logic.
+
+Definition of done:
+- Scan input produces usable material tags.
+- Blueprint matching uses detection output.
+
+### Phase 6: Polish and Release Prep
+- Improve spacing, typography, and visual consistency.
+- Improve loading, error, and empty states.
+- Run final route-by-route QA against docs and screenshots.
+
+Definition of done:
+- Modern visual quality achieved.
+- Stable end-to-end flow across all routes.
+
+## 7. Phase Checklist
+Use this to quickly track progress across all phases.
+
+- [x] Phase 0: Foundation Setup
+- [ ] Phase 1: Frontend Core Pages
+- [ ] Phase 2: Discovery and Blueprint Experience
+- [ ] Phase 3: Community and Accounts
+- [ ] Phase 4: Backend Integration
+- [ ] Phase 5: YOLOv8 Integration
+- [ ] Phase 6: Polish and Release Prep
+
+## 8. MVP Acceptance Checklist
+- Route flow is complete for all nine routes.
+- Material detection path exists (upload or camera flow).
+- Blueprint matching and step viewer work.
+- Auth is functional.
+- Gallery flow is functional.
+- Profile and settings are functional.
+- UI feels modern, simple, and readable.
+
+## 9. Task Prompt Format (Use Every Time)
+Copy this block into each implementation prompt:
+
+You are assisting me in building ReCraft v2.
+
+Rules:
+- Keep everything simple and minimal
+- Do not overengineer
+- Only implement what I explicitly ask
+- Follow current project structure and docs
+- Prefer small incremental updates
+- Keep code clear and readable
+- Avoid unnecessary dependencies
+
+Context:
+- Project: ReCraft
+- Stack: React, FastAPI, YOLOv8, OpenCV, Supabase
+- Goal: Simplified modern v2 with same core flow
+
+Task:
+- Implement only this step: <write one specific step>
+
+Output:
+- Short summary
+- Files changed
+- Next suggested step
+
+## 10. Immediate Next Step
+Start with one small implementation slice:
+- Build and verify the Scan v2 interaction flow first (camera area, attach/drop, output tags), then connect it to blueprint listing.
