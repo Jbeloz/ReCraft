@@ -9,7 +9,7 @@ import GalleryPostPage from "./pages/gallery-post/GalleryPostPage";
 import AuthPage from "./pages/auth/AuthPage";
 import ProfilePage from "./pages/profile/ProfilePage";
 import SettingsPage from "./pages/settings/SettingsPage";
-import { clearUser, loadUser } from "./api/users";
+import { clearUser, loadUser, syncUserFromSession } from "./api/users";
 import { colors } from "./assets/palette";
 import { fonts, fontWeights } from "./assets/fonts";
 
@@ -19,7 +19,20 @@ function NavBar() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    setUser(loadUser());
+    let mounted = true;
+
+    const syncUser = async () => {
+      const resolvedUser = await syncUserFromSession();
+      if (mounted) {
+        setUser(resolvedUser);
+      }
+    };
+
+    syncUser();
+
+    return () => {
+      mounted = false;
+    };
   }, [location.pathname]);
 
   useEffect(() => {

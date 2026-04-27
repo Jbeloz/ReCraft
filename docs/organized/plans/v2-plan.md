@@ -115,7 +115,7 @@ Use this to quickly track progress across all phases.
 - [x] Phase 1: Frontend Core Pages
 - [x] Phase 2: Discovery and Blueprint Experience
 - [x] Phase 3: Community and Accounts
-- [ ] Phase 4: Backend Integration
+- [x] Phase 4: Backend Integration
 - [ ] Phase 5: YOLOv8 Integration
 - [ ] Phase 6: Polish and Release Prep
 
@@ -123,6 +123,7 @@ Current status:
 - Phase 1 is complete for Home, Blueprints, Blueprint Detail, and Scan routes.
 - Phase 2 is complete for scan/input -> blueprint discovery -> blueprint detail steps flow.
 - Phase 3 is complete for Gallery, Gallery Post, Auth, Profile, and Settings routes.
+- Phase 4 is complete with frontend API-first backend integration and Supabase auth/profile wiring.
 
 ## 8. MVP Acceptance Checklist
 - Route flow is complete for all nine routes.

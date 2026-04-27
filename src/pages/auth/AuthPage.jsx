@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { loadUser, saveUser } from "../../api/users";
+import { saveUser, syncUserFromSession } from "../../api/users";
 import { colors } from "../../assets/palette";
 import { fonts, fontSizes, fontWeights } from "../../assets/fonts";
 
@@ -11,9 +11,20 @@ function AuthPage() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (loadUser()) {
-      navigate("/");
-    }
+    let mounted = true;
+
+    const checkSession = async () => {
+      const user = await syncUserFromSession();
+      if (mounted && user) {
+        navigate("/");
+      }
+    };
+
+    checkSession();
+
+    return () => {
+      mounted = false;
+    };
   }, [navigate]);
 
   const canSubmit = useMemo(() => {

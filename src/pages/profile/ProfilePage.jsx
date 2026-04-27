@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { fetchGalleryPosts } from "../../api";
-import { clearUser, loadUser } from "../../api/users";
+import { clearUser, loadUser, syncUserFromSession } from "../../api/users";
 import { colors } from "../../assets/palette";
 import { fonts, fontSizes, fontWeights } from "../../assets/fonts";
 
@@ -19,6 +19,23 @@ function ProfilePage() {
 
   useEffect(() => {
     fetchGalleryPosts().then((data) => setPosts(data));
+  }, []);
+
+  useEffect(() => {
+    let mounted = true;
+
+    const hydrateUser = async () => {
+      const resolvedUser = await syncUserFromSession();
+      if (mounted) {
+        setUser(resolvedUser);
+      }
+    };
+
+    hydrateUser();
+
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   const level = useMemo(() => {
@@ -41,7 +58,11 @@ function ProfilePage() {
   }
 
   const handleLogout = async () => {
-    await clearUser();
+    try {
+      await clearUser();
+    } catch {
+      // Keep UX responsive even if remote sign-out fails.
+    }
     setUser(null);
     navigate("/");
   };

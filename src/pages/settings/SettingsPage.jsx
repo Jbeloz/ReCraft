@@ -59,9 +59,9 @@ function SettingsPage() {
     }
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (displayName && email) {
-      saveUser({ name: displayName, email });
+      await saveUser({ name: displayName, email });
     }
     setSaved(true);
     setTimeout(() => setSaved(false), 1800);
