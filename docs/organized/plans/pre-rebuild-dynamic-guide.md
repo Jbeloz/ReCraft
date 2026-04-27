@@ -12,28 +12,28 @@ The rebuild must follow these docs in order:
 
 1. docs/organized/plans/flow.md
 2. docs/organized/plans/flow.md
-3. docs/organized/prompt-review-pack/pages/home.md
-4. docs/organized/prompt-review-pack/pages/blueprints.md
-5. docs/organized/prompt-review-pack/pages/blueprint-detail.md
-6. docs/organized/prompt-review-pack/pages/scan.md
-7. docs/organized/prompt-review-pack/pages/gallery.md
-8. docs/organized/prompt-review-pack/pages/gallery-post.md
-9. docs/organized/prompt-review-pack/pages/auth.md
-10. docs/organized/prompt-review-pack/pages/profile.md
-11. docs/organized/prompt-review-pack/pages/settings.md
+3. docs/organized/plans/pages/home.md
+4. docs/organized/plans/pages/blueprints.md
+5. docs/organized/plans/pages/blueprint-detail.md
+6. docs/organized/plans/pages/scan.md
+7. docs/organized/plans/pages/gallery.md
+8. docs/organized/plans/pages/gallery-post.md
+9. docs/organized/plans/pages/auth.md
+10. docs/organized/plans/pages/profile.md
+11. docs/organized/plans/pages/settings.md
 12. docs/architecture.md
 13. project_architecture.md
 
 Visual parity references:
-- docs/organized/prompt-review-pack/screenshots/home.png
-- docs/organized/prompt-review-pack/screenshots/blueprints.png
-- docs/organized/prompt-review-pack/screenshots/blueprint-detail.png
-- docs/organized/prompt-review-pack/screenshots/scan.png
-- docs/organized/prompt-review-pack/screenshots/gallery.png
-- docs/organized/prompt-review-pack/screenshots/gallery-post.png
-- docs/organized/prompt-review-pack/screenshots/auth.png
-- docs/organized/prompt-review-pack/screenshots/profile.png
-- docs/organized/prompt-review-pack/screenshots/settings.png
+- docs/organized/plans/pages/screenshots/home.png
+- docs/organized/plans/pages/screenshots/blueprints.png
+- docs/organized/plans/pages/screenshots/blueprint-detail.png
+- docs/organized/plans/pages/screenshots/scan.png
+- docs/organized/plans/pages/screenshots/gallery.png
+- docs/organized/plans/pages/screenshots/gallery-post.png
+- docs/organized/plans/pages/screenshots/auth.png
+- docs/organized/plans/pages/screenshots/profile.png
+- docs/organized/plans/pages/screenshots/settings.png
 
 ---
 
@@ -379,10 +379,10 @@ For each route:
 ## 11. Definition of Done (Per Route)
 A route migration is complete only if all are true:
 - Route path unchanged.
-- Layout and section order match docs/organized/prompt-review-pack/pages/*.md.
+- Layout and section order match docs/organized/plans/pages/*.md.
 - Core interactions unchanged.
 - Loading/empty/not-found states preserved.
-- Screenshot comparison passes against docs/organized/prompt-review-pack/screenshots/*.png.
+- Screenshot comparison passes against docs/organized/plans/pages/screenshots/*.png (when screenshot set is available).
 - No new lint/build errors.
 
 ---
@@ -391,7 +391,7 @@ A route migration is complete only if all are true:
 Run this checklist before coding:
 
 - Confirm docs/organized/plans/flow.md is the baseline flow source.
-- Confirm docs/organized/prompt-review-pack/pages/*.md cover each route.
+- Confirm docs/organized/plans/pages/*.md cover each route.
 - Confirm screenshot references are current.
 - Confirm route map in src/App.js matches the docs.
 - Confirm mock API signatures to preserve.
@@ -404,7 +404,7 @@ Run this checklist before coding:
 ## 13. Suggested Prompt Template For Each Migration Step
 Use this when asking for implementation help per route:
 
-"Migrate <route-name> to the new feature folder architecture using docs/organized/plans/pre-rebuild-dynamic-guide.md, docs/organized/plans/flow.md, and docs/organized/prompt-review-pack/pages/<route>.md as source of truth. Keep behavior and visual output equivalent. Do not change route path. Do not change auth/theme persistence keys. Return file moves, code changes, and validation steps."
+"Migrate <route-name> to the new feature folder architecture using docs/organized/plans/pre-rebuild-dynamic-guide.md, docs/organized/plans/flow.md, and docs/organized/plans/pages/<route>.md as source of truth. Keep behavior and visual output equivalent. Do not change route path. Do not change auth/theme persistence keys. Return file moves, code changes, and validation steps."
 
 ---
 

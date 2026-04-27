@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { colors } from "../../assets/palette";
+import { fonts, fontSizes, fontWeights } from "../../assets/fonts";
 
 const suggestedTags = [
   "Cardboard",
@@ -56,34 +58,50 @@ function ScanPage() {
       .map((item) => item.trim())
       .filter(Boolean);
 
-    return Array.from(new Set([...detectedTags, ...fromInput]));
+    // Keep order: first from manualInput, then any extras from detectedTags not already present
+    const all = [...fromInput];
+    for (const tag of detectedTags) {
+      if (!all.includes(tag)) all.push(tag);
+    }
+    return all;
   }, [detectedTags, manualInput]);
 
   const appendTagToInput = (tag) => {
-    const current = manualInput
-      .split(",")
-      .map((item) => item.trim())
-      .filter(Boolean);
+    setManualInput((prev) => {
+      const current = prev
+        .split(",")
+        .map((item) => item.trim())
+        .filter(Boolean);
 
-    if (current.includes(tag)) {
-      return;
-    }
+      if (current.includes(tag)) return prev;
 
-    const next = [...current, tag];
-    setManualInput(next.join(", "));
+      const next = [...current, tag];
+      return next.join(", ");
+    });
+  };
+
+  const removeTag = (tagToRemove) => {
+    // Remove from manual input
+    setManualInput((prev) => {
+      const tags = prev
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean)
+        .filter((t) => t !== tagToRemove);
+      return tags.join(", ");
+    });
+    // Remove from detectedTags array
+    setDetectedTags((prev) => prev.filter((t) => t !== tagToRemove));
   };
 
   const handleStartScan = () => {
-    if (scanning) {
-      return;
-    }
+    if (scanning) return;
 
     setScanDone(false);
     setScanLogs([]);
     setScanning(true);
 
     let stepIndex = 0;
-
     const id = setInterval(() => {
       const step = scanSteps[stepIndex];
 
@@ -104,10 +122,8 @@ function ScanPage() {
   };
 
   const handleChooseFile = (event) => {
-    const file = event.target.files && event.target.files[0];
-    if (!file) {
-      return;
-    }
+    const file = event.target.files?.[0];
+    if (!file) return;
 
     setSelectedFileName(file.name);
     setScanLogs((prev) => [...prev, `Image attached: ${file.name}`]);
@@ -119,10 +135,8 @@ function ScanPage() {
 
   const handleDrop = (event) => {
     event.preventDefault();
-    const file = event.dataTransfer.files && event.dataTransfer.files[0];
-    if (!file) {
-      return;
-    }
+    const file = event.dataTransfer.files?.[0];
+    if (!file) return;
 
     setSelectedFileName(file.name);
     setScanLogs((prev) => [...prev, `Image dropped: ${file.name}`]);
@@ -160,9 +174,7 @@ function ScanPage() {
             onDrop={handleDrop}
             onDragOver={(event) => event.preventDefault()}
           >
-            {scanning ? (
-              <div style={{ ...styles.scanLine, top: `${scanLineOffset}%` }} />
-            ) : null}
+            {scanning && <div style={{ ...styles.scanLine, top: `${scanLineOffset}%` }} />}
             <p style={styles.viewfinderTitle}>Camera preview</p>
             <p style={styles.viewfinderSub}>Attach or drop an image, then scan.</p>
           </div>
@@ -179,14 +191,14 @@ function ScanPage() {
             )}
           </div>
 
-          {scanDone ? <p style={styles.successText}>Scan complete. Material tags added.</p> : null}
-          {selectedFileName ? <p style={styles.fileName}>Selected: {selectedFileName}</p> : null}
+          {scanDone && <p style={styles.successText}>Scan complete. Material tags added.</p>}
+          {selectedFileName && <p style={styles.fileName}>Selected: {selectedFileName}</p>}
 
           <div style={styles.cameraActions}>
             <button
               type="button"
               style={styles.secondaryButton}
-              onClick={() => fileInputRef.current && fileInputRef.current.click()}
+              onClick={() => fileInputRef.current?.click()}
             >
               Attach Image
             </button>
@@ -228,15 +240,20 @@ function ScanPage() {
             ))}
           </div>
 
-          {combinedTags.length > 0 ? (
+          {combinedTags.length > 0 && (
             <div style={styles.detectedWrap}>
               {combinedTags.map((tag) => (
-                <span key={tag} style={styles.detectedTag}>
-                  {tag}
+                <span
+                  key={tag}
+                  style={styles.detectedTag}
+                  onClick={() => removeTag(tag)}
+                  title="Click to remove"
+                >
+                  {tag} ✕
                 </span>
               ))}
             </div>
-          ) : null}
+          )}
 
           <button type="button" style={styles.findButton} onClick={handleFindBlueprints}>
             Find My Blueprints
@@ -251,43 +268,50 @@ function ScanPage() {
 const styles = {
   page: {
     minHeight: "calc(100vh - 58px)",
-    background: "#dfeae4",
+    background: colors.background,
     padding: "28px 8vw 48px"
   },
   headerWrap: {
     textAlign: "center",
     maxWidth: "760px",
-    margin: "0 auto 26px"
+    margin: "0 auto 26px",
+    fontFamily: fonts.primary
   },
   breadcrumb: {
     margin: "0 0 14px",
     textAlign: "left",
-    fontSize: "12px",
-    color: "#3f5249"
+    fontSize: fontSizes.xs,
+    color: colors.textMuted,
+    fontFamily: fonts.primary
   },
   miniBadge: {
     display: "inline-block",
     margin: "0 0 8px",
-    fontSize: "11px",
-    fontWeight: 700,
-    color: "#2f7a57",
-    background: "#dff3e8",
+    fontSize: fontSizes.xs,
+    fontWeight: fontWeights.bold,
+    color: colors.primary,
+    background: colors.successBg,
     borderRadius: "999px",
     padding: "4px 10px",
     letterSpacing: "0.08em",
-    textTransform: "uppercase"
+    textTransform: "uppercase",
+    fontFamily: fonts.primary
   },
   title: {
     margin: "0 0 8px",
     fontSize: "52px",
     lineHeight: 1,
-    color: "#18251f"
+    color: colors.text,
+    fontFamily: fonts.primary,
+    fontWeight: fontWeights.bold,
+    letterSpacing: "-0.04em"
   },
   subtitle: {
     margin: 0,
-    color: "#40544a",
-    fontSize: "15px",
-    lineHeight: 1.5
+    color: colors.textMuted,
+    fontSize: fontSizes.lg,
+    lineHeight: 1.5,
+    fontFamily: fonts.primary
   },
   grid: {
     display: "grid",
@@ -296,28 +320,32 @@ const styles = {
     alignItems: "start"
   },
   card: {
-    background: "#ffffff",
+    background: colors.card,
     borderRadius: "14px",
-    border: "1px solid #d4e0d8",
+    border: `1px solid ${colors.border}`,
     boxShadow: "0 10px 26px rgba(16, 40, 28, 0.08)",
-    padding: "18px"
+    padding: "18px",
+    fontFamily: fonts.primary
   },
   cardTitle: {
     margin: "0 0 4px",
-    fontSize: "28px",
-    color: "#1f2a24"
+    fontSize: fontSizes["2xl"],
+    color: colors.text,
+    fontWeight: fontWeights.bold,
+    fontFamily: fonts.primary
   },
   cardHint: {
     margin: "0 0 12px",
-    color: "#51645a",
-    fontSize: "13px"
+    color: colors.textMuted,
+    fontSize: fontSizes.sm,
+    fontFamily: fonts.primary
   },
   viewfinder: {
     position: "relative",
     minHeight: "170px",
     borderRadius: "12px",
-    border: "2px dashed #52b883",
-    background: "#ecf9f2",
+    border: `2px dashed ${colors.primaryLight}`,
+    background: colors.successBg,
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
@@ -330,50 +358,57 @@ const styles = {
     left: 0,
     right: 0,
     height: "2px",
-    background: "linear-gradient(90deg, transparent 0%, #1f8f5d 50%, transparent 100%)",
-    boxShadow: "0 0 8px rgba(31, 143, 93, 0.8)"
+    background: `linear-gradient(90deg, transparent 0%, ${colors.primary} 50%, transparent 100%)`,
+    boxShadow: `0 0 8px ${colors.primary}CC`
   },
   viewfinderTitle: {
     margin: 0,
-    color: "#1f2a24",
-    fontWeight: 700
+    color: colors.text,
+    fontWeight: fontWeights.bold,
+    fontFamily: fonts.primary
   },
   viewfinderSub: {
     margin: "4px 0 0",
-    fontSize: "12px",
-    color: "#547062"
+    fontSize: fontSizes.xs,
+    color: colors.textMuted,
+    fontFamily: fonts.primary
   },
   logPanel: {
     minHeight: "90px",
     maxHeight: "120px",
     borderRadius: "10px",
-    background: "#09140f",
-    color: "#9ef2c6",
-    border: "1px solid #1d3a2f",
+    background: colors.black,
+    color: colors.successBg,
+    border: `1px solid ${colors.primaryDark}`,
     padding: "10px",
     overflowY: "auto",
-    marginBottom: "10px"
+    marginBottom: "10px",
+    fontFamily: fonts.primary
   },
   logPlaceholder: {
     margin: 0,
-    color: "#709988",
-    fontSize: "12px"
+    color: colors.textLight,
+    fontSize: fontSizes.xs,
+    fontFamily: fonts.primary
   },
   logLine: {
     margin: "0 0 4px",
-    fontSize: "12px",
-    fontFamily: "ui-monospace, Menlo, Monaco, Consolas, monospace"
+    fontSize: fontSizes.xs,
+    fontFamily: fonts.primary,
+    letterSpacing: "0.01em"
   },
   successText: {
     margin: "0 0 4px",
-    color: "#1b764f",
-    fontWeight: 700,
-    fontSize: "12px"
+    color: colors.primary,
+    fontWeight: fontWeights.bold,
+    fontSize: fontSizes.xs,
+    fontFamily: fonts.primary
   },
   fileName: {
     margin: "0 0 10px",
-    color: "#4c5f55",
-    fontSize: "12px"
+    color: colors.textMuted,
+    fontSize: fontSizes.xs,
+    fontFamily: fonts.primary
   },
   cameraActions: {
     display: "flex",
@@ -384,19 +419,21 @@ const styles = {
     border: "none",
     borderRadius: "10px",
     padding: "11px 12px",
-    background: "#2f7a57",
-    color: "#ffffff",
-    fontWeight: 700,
-    cursor: "pointer"
+    background: colors.primary,
+    color: colors.card,
+    fontWeight: fontWeights.bold,
+    cursor: "pointer",
+    fontFamily: fonts.primary
   },
   secondaryButton: {
-    border: "1px solid #a7cab8",
+    border: `1px solid ${colors.borderLight}`,
     borderRadius: "10px",
     padding: "11px 12px",
-    background: "#f5fbf7",
-    color: "#245741",
-    fontWeight: 700,
-    cursor: "pointer"
+    background: colors.backgroundLight,
+    color: colors.textDark,
+    fontWeight: fontWeights.bold,
+    cursor: "pointer",
+    fontFamily: fonts.primary
   },
   dividerWrap: {
     display: "flex",
@@ -411,28 +448,32 @@ const styles = {
     width: "42px",
     height: "42px",
     borderRadius: "50%",
-    background: "#ffffff",
-    border: "1px solid #d1ddd5",
-    color: "#5a6d63",
-    fontWeight: 700,
-    fontSize: "12px"
+    background: colors.card,
+    border: `1px solid ${colors.border}`,
+    color: colors.textMuted,
+    fontWeight: fontWeights.bold,
+    fontSize: fontSizes.xs,
+    fontFamily: fonts.primary
   },
   textarea: {
     width: "100%",
     minHeight: "98px",
     resize: "vertical",
     borderRadius: "10px",
-    border: "1px solid #cad9d0",
+    border: `1px solid ${colors.border}`,
     padding: "12px",
-    fontSize: "14px",
+    fontSize: fontSizes.sm,
     lineHeight: 1.5,
     boxSizing: "border-box",
-    marginBottom: "10px"
+    marginBottom: "10px",
+    fontFamily: fonts.primary,
+    color: colors.text
   },
   tagHint: {
     margin: "0 0 8px",
-    fontSize: "12px",
-    color: "#4e6358"
+    fontSize: fontSizes.xs,
+    color: colors.textMuted,
+    fontFamily: fonts.primary
   },
   tagWrap: {
     display: "flex",
@@ -441,14 +482,15 @@ const styles = {
     marginBottom: "10px"
   },
   tag: {
-    border: "1px solid #cde1d5",
-    background: "#f5fbf7",
-    color: "#2f5f47",
+    border: `1px solid ${colors.borderLight}`,
+    background: colors.backgroundLight,
+    color: colors.textDark,
     borderRadius: "999px",
     padding: "6px 10px",
-    fontSize: "11px",
-    fontWeight: 700,
-    cursor: "pointer"
+    fontSize: fontSizes.xs,
+    fontWeight: fontWeights.bold,
+    cursor: "pointer",
+    fontFamily: fonts.primary
   },
   detectedWrap: {
     display: "flex",
@@ -458,28 +500,38 @@ const styles = {
   },
   detectedTag: {
     borderRadius: "999px",
-    background: "#d8f1e2",
-    color: "#21553f",
-    border: "1px solid #9dceaf",
+    background: colors.successBg,
+    color: colors.text,
+    border: `1px solid ${colors.borderLight}`,
     padding: "5px 10px",
-    fontSize: "11px",
-    fontWeight: 700
+    fontSize: fontSizes.xs,
+    fontWeight: fontWeights.bold,
+    fontFamily: fonts.primary,
+    cursor: "pointer",
+    transition: "background 0.2s ease",
+    ":hover": {
+      background: colors.errorBg,
+      color: colors.error,
+      borderColor: colors.errorLight
+    }
   },
   findButton: {
     width: "100%",
     border: "none",
     borderRadius: "10px",
     padding: "12px",
-    background: "#b6d2c5",
-    color: "#1a2e25",
-    fontWeight: 700,
-    cursor: "pointer"
+    background: colors.primaryLight,
+    color: colors.card,
+    fontWeight: fontWeights.bold,
+    cursor: "pointer",
+    fontFamily: fonts.primary
   },
   findHint: {
     margin: "8px 0 0",
-    fontSize: "12px",
-    color: "#51645a",
-    textAlign: "center"
+    fontSize: fontSizes.xs,
+    color: colors.textMuted,
+    textAlign: "center",
+    fontFamily: fonts.primary
   }
 };
 

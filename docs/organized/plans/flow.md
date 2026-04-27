@@ -28,15 +28,8 @@ This is the master reference for the current UI. Use it when rebuilding the app 
 - Preserve the same empty states, loading states, and completion states.
 
 ## Screenshot Gallery
-- Home: [screenshots/home.png](screenshots/home.png)
-- Blueprints: [screenshots/blueprints.png](screenshots/blueprints.png)
-- Blueprint Detail: [screenshots/blueprint-detail.png](screenshots/blueprint-detail.png)
-- Scan: [screenshots/scan.png](screenshots/scan.png)
-- Gallery: [screenshots/gallery.png](screenshots/gallery.png)
-- Gallery Post: [screenshots/gallery-post.png](screenshots/gallery-post.png)
-- Auth: [screenshots/auth.png](screenshots/auth.png)
-- Profile: [screenshots/profile.png](screenshots/profile.png)
-- Settings: [screenshots/settings.png](screenshots/settings.png)
+- Screenshot capture is pending in this workspace.
+- Use this target path when generated: `docs/organized/plans/pages/screenshots/`
 
 ## Rebuild Prompt
 Rebuild the app using the existing page docs as the source of truth. Preserve the current visual quality and user flow exactly: same layout order, same spacing, same component hierarchy, and the same page-by-page interactions.

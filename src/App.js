@@ -1,7 +1,12 @@
 import React from "react";
-import { Link, Navigate, Route, Routes, useLocation, useSearchParams } from "react-router-dom";
+import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import PlaceholderPage from "./pages/common/PlaceholderPage";
+import HomePage from "./pages/home/HomePage";
+import BlueprintsPage from "./pages/blueprints/BlueprintsPage";
+import BlueprintDetailPage from "./pages/blueprint/BlueprintDetailPage";
 import ScanPage from "./pages/scan/ScanPage";
+import { colors } from "./assets/palette";
+import { fonts, fontWeights } from "./assets/fonts";
 
 function NavBar() {
   return (
@@ -18,7 +23,7 @@ function NavBar() {
           Blueprints
         </Link>
         <Link to="/scan" style={styles.navLink}>
-          How it Works
+          Scan
         </Link>
       </nav>
 
@@ -39,28 +44,14 @@ function PageWithRoute({ title }) {
   );
 }
 
-function BlueprintsPage() {
-  const [params] = useSearchParams();
-  const query = params.get("q") || "";
-
-  return (
-    <PlaceholderPage
-      title="Find Your Next Creation"
-      subtitle="Blueprint listing scaffold with query support from the Scan page."
-    >
-      <p style={styles.routeText}>Search query from scan: {query || "(none yet)"}</p>
-    </PlaceholderPage>
-  );
-}
-
 function App() {
   return (
     <div style={styles.appShell}>
       <NavBar />
       <Routes>
-        <Route path="/" element={<PageWithRoute title="Home" />} />
+        <Route path="/" element={<HomePage />} />
         <Route path="/blueprints" element={<BlueprintsPage />} />
-        <Route path="/blueprint/:id" element={<PageWithRoute title="Blueprint Detail" />} />
+        <Route path="/blueprint/:id" element={<BlueprintDetailPage />} />
         <Route path="/scan" element={<ScanPage />} />
         <Route path="/gallery" element={<PageWithRoute title="Community Gallery" />} />
         <Route path="/gallery/:id" element={<PageWithRoute title="Gallery Story" />} />
@@ -76,7 +67,7 @@ function App() {
 const styles = {
   appShell: {
     minHeight: "100vh",
-    background: "#eef5f1"
+    background: colors.background
   },
   navWrap: {
     height: "58px",
@@ -84,14 +75,15 @@ const styles = {
     alignItems: "center",
     justifyContent: "space-between",
     padding: "0 8vw",
-    background: "#f7faf8",
-    borderBottom: "1px solid #dce8e1"
+    background: colors.backgroundLight,
+    borderBottom: `1px solid ${colors.border}`
   },
   brand: {
     textDecoration: "none",
-    color: "#1e6649",
-    fontWeight: 800,
-    fontSize: "24px"
+    color: colors.primaryDark,
+    fontWeight: fontWeights.bold,
+    fontSize: "24px",
+    fontFamily: fonts.primary
   },
   navLinks: {
     display: "flex",
@@ -99,22 +91,24 @@ const styles = {
   },
   navLink: {
     textDecoration: "none",
-    color: "#30443a",
+    color: colors.textDark,
     fontSize: "13px",
-    fontWeight: 700
+    fontWeight: fontWeights.bold,
+    fontFamily: fonts.primary
   },
   signInBtn: {
     textDecoration: "none",
     borderRadius: "8px",
     padding: "8px 14px",
     fontSize: "12px",
-    fontWeight: 700,
-    background: "#2f7a57",
-    color: "#ffffff"
+    fontWeight: fontWeights.bold,
+    background: colors.primary,
+    color: colors.card,
+    fontFamily: fonts.primary
   },
   routeText: {
     marginTop: "14px",
-    color: "#42554b",
+    color: colors.textMuted,
     fontSize: "14px"
   }
 };

@@ -21,8 +21,8 @@ Build a simple, modern, beginner-friendly version of the app first, then improve
 
 ## Current Project Check
 Keep the good parts of the current pages and screenshots, but simplify the new version. The project includes a centralized design system in the `src/assets/` folder.
-- Pages docs live in `docs/organized/prompt-review-pack/pages/`
-- Screenshots live in `docs/screenshots/`
+- Pages docs live in `docs/organized/plans/pages/`
+- Screenshots target path is `docs/organized/plans/pages/screenshots/`
 - Asset system lives in `src/assets/` (colors, fonts, icons, images)
 - Current route set:
 	- `/`

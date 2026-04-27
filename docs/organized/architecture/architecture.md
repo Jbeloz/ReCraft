@@ -81,8 +81,8 @@ Reference:
 ## Current Project Check (Old Work)
 Your existing app already documents all major pages and screenshots:
 
-- Pages docs: docs/organized/prompt-review-pack/pages/*.md
-- Screenshot set: docs/screenshots/*.png
+- Pages docs: docs/organized/plans/pages/*.md
+- Screenshot set target: docs/organized/plans/pages/screenshots/*.png
 - Master flow: docs/organized/plans/flow.md
 
 Current routes covered by docs and screenshots:

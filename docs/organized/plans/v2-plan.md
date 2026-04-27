@@ -9,15 +9,15 @@ Use these files during implementation:
 - docs/organized/architecture/copilot-guide.md
 - docs/organized/architecture/current-project-check.md
 - docs/organized/plans/flow.md
-- docs/organized/prompt-review-pack/pages/home.md
-- docs/organized/prompt-review-pack/pages/blueprints.md
-- docs/organized/prompt-review-pack/pages/blueprint-detail.md
-- docs/organized/prompt-review-pack/pages/scan.md
-- docs/organized/prompt-review-pack/pages/gallery.md
-- docs/organized/prompt-review-pack/pages/gallery-post.md
-- docs/organized/prompt-review-pack/pages/auth.md
-- docs/organized/prompt-review-pack/pages/profile.md
-- docs/organized/prompt-review-pack/pages/settings.md
+- docs/organized/plans/pages/home.md
+- docs/organized/plans/pages/blueprints.md
+- docs/organized/plans/pages/blueprint-detail.md
+- docs/organized/plans/pages/scan.md
+- docs/organized/plans/pages/gallery.md
+- docs/organized/plans/pages/gallery-post.md
+- docs/organized/plans/pages/auth.md
+- docs/organized/plans/pages/profile.md
+- docs/organized/plans/pages/settings.md
 
 ## 3. Build Principles
 - Keep implementation simple and minimal.
@@ -49,7 +49,7 @@ Use these files during implementation:
 ### Phase 0: Foundation Setup
 - Finalize docs and implementation order.
 - Confirm route map and page docs.
-- Confirm screenshot references in docs/screenshots.
+- Confirm screenshot references in docs/organized/plans/pages/screenshots (capture can be deferred to phase 6 if files are not present yet).
 - Prepare minimal backend skeleton and frontend API layer.
 
 Definition of done:
@@ -119,6 +119,9 @@ Use this to quickly track progress across all phases.
 - [ ] Phase 5: YOLOv8 Integration
 - [ ] Phase 6: Polish and Release Prep
 
+Current status:
+- Phase 1 has started with Home route implementation in `src/pages/home/HomePage.jsx`.
+
 ## 8. MVP Acceptance Checklist
 - Route flow is complete for all nine routes.
 - Material detection path exists (upload or camera flow).
@@ -157,7 +160,7 @@ Output:
 
 ## 10. Immediate Next Step
 Start with one small implementation slice:
-- Build and verify the Scan v2 interaction flow first (camera area, attach/drop, output tags), then connect it to blueprint listing.
+- Build and verify the Home v2 route first (hero, section order, featured/recent data hooks), then continue with Blueprints and Blueprint Detail.
 
 ## Assets Imports
 - Colors: `import { colors } from "src/assets/colors/palette";`

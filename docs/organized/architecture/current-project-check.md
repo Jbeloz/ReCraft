@@ -4,17 +4,17 @@
 This file captures what exists in the current project so we can keep the best ideas while building a cleaner and more modern v2.
 
 ## Page Docs Found
-- docs/organized/prompt-review-pack/pages/index.md
+- docs/organized/plans/pages/index.md
 - docs/organized/plans/flow.md
-- docs/organized/prompt-review-pack/pages/home.md
-- docs/organized/prompt-review-pack/pages/blueprints.md
-- docs/organized/prompt-review-pack/pages/blueprint-detail.md
-- docs/organized/prompt-review-pack/pages/scan.md
-- docs/organized/prompt-review-pack/pages/gallery.md
-- docs/organized/prompt-review-pack/pages/gallery-post.md
-- docs/organized/prompt-review-pack/pages/auth.md
-- docs/organized/prompt-review-pack/pages/profile.md
-- docs/organized/prompt-review-pack/pages/settings.md
+- docs/organized/plans/pages/home.md
+- docs/organized/plans/pages/blueprints.md
+- docs/organized/plans/pages/blueprint-detail.md
+- docs/organized/plans/pages/scan.md
+- docs/organized/plans/pages/gallery.md
+- docs/organized/plans/pages/gallery-post.md
+- docs/organized/plans/pages/auth.md
+- docs/organized/plans/pages/profile.md
+- docs/organized/plans/pages/settings.md
 
 ## Design System & Assets
 - src/assets/colors/palette.js (color constants)
@@ -24,15 +24,8 @@ This file captures what exists in the current project so we can keep the best id
 
 
 ## Screenshot Set Found
-- docs/screenshots/home.png
-- docs/screenshots/blueprints.png
-- docs/screenshots/blueprint-detail.png
-- docs/screenshots/scan.png
-- docs/screenshots/gallery.png
-- docs/screenshots/gallery-post.png
-- docs/screenshots/auth.png
-- docs/screenshots/profile.png
-- docs/screenshots/settings.png
+- Screenshot files are currently not present in this workspace.
+- Target path for future capture: docs/organized/plans/pages/screenshots/
 
 ## Routes Covered
 - /
