@@ -49,8 +49,8 @@ recraft/
 ## Design System (Assets)
 All colors, typography, icons, and images are centralized in the `src/assets/` folder for consistent, maintainable design:
 
-- **Colors** (`src/assets/colors/palette.js`): Eco-green theme with semantic color constants
-- **Typography** (`src/assets/fonts/fonts.js`): Poppins font with predefined sizes, weights, and presets
+- **Colors** (`src/assets/palette.js`): Eco-green theme with semantic color constants
+- **Typography** (`src/assets/fonts.js`): Poppins font with predefined sizes, weights, and presets
 - **Icons** (`src/assets/icons/`): SVG icons organized by category (ui, action, social, status, material)
 - **Images** (`src/assets/images/`): Backgrounds, illustrations, and preview images
 
@@ -108,8 +108,8 @@ Keep the same product idea, but update the presentation:
 This keeps your old idea and flow, but modernizes how it looks and feels.
 
 ## Assets Imports
-- Colors: `import { colors } from "src/assets/colors/palette";`
-- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts/fonts";`
+- Colors: `import { colors } from "src/assets/palette";`
+- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts";`
 - Images: `import heroImage from "src/assets/images/hero-recycled.jpg";`
 - Icons: `import ScanIcon from "src/assets/icons/action/scan.svg";`
 - Rule: use assets imports instead of hardcoded color values or font stacks in new components.

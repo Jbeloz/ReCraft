@@ -23,10 +23,10 @@ const scanSteps = [
 function ScanPage() {
   const [manualInput, setManualInput] = useState("");
   const [selectedFileName, setSelectedFileName] = useState("");
+  const [selectedPreviewUrl, setSelectedPreviewUrl] = useState("");
   const [scanning, setScanning] = useState(false);
   const [scanDone, setScanDone] = useState(false);
   const [scanLogs, setScanLogs] = useState([]);
-  const [detectedTags, setDetectedTags] = useState([]);
   const [scanLineOffset, setScanLineOffset] = useState(0);
 
   const fileInputRef = useRef(null);
@@ -38,6 +38,14 @@ function ScanPage() {
       scanLogRef.current.scrollTop = scanLogRef.current.scrollHeight;
     }
   }, [scanLogs]);
+
+  useEffect(() => {
+    return () => {
+      if (selectedPreviewUrl) {
+        URL.revokeObjectURL(selectedPreviewUrl);
+      }
+    };
+  }, [selectedPreviewUrl]);
 
   useEffect(() => {
     if (!scanning) {
@@ -53,18 +61,11 @@ function ScanPage() {
   }, [scanning]);
 
   const combinedTags = useMemo(() => {
-    const fromInput = manualInput
+    return manualInput
       .split(",")
       .map((item) => item.trim())
       .filter(Boolean);
-
-    // Keep order: first from manualInput, then any extras from detectedTags not already present
-    const all = [...fromInput];
-    for (const tag of detectedTags) {
-      if (!all.includes(tag)) all.push(tag);
-    }
-    return all;
-  }, [detectedTags, manualInput]);
+  }, [manualInput]);
 
   const appendTagToInput = (tag) => {
     setManualInput((prev) => {
@@ -81,7 +82,6 @@ function ScanPage() {
   };
 
   const removeTag = (tagToRemove) => {
-    // Remove from manual input
     setManualInput((prev) => {
       const tags = prev
         .split(",")
@@ -90,8 +90,6 @@ function ScanPage() {
         .filter((t) => t !== tagToRemove);
       return tags.join(", ");
     });
-    // Remove from detectedTags array
-    setDetectedTags((prev) => prev.filter((t) => t !== tagToRemove));
   };
 
   const handleStartScan = () => {
@@ -107,7 +105,6 @@ function ScanPage() {
 
       setScanLogs((prev) => [...prev, step.text]);
       if (step.tag) {
-        setDetectedTags((prev) => Array.from(new Set([...prev, step.tag])));
         appendTagToInput(step.tag);
       }
 
@@ -125,11 +122,19 @@ function ScanPage() {
     const file = event.target.files?.[0];
     if (!file) return;
 
+    if (selectedPreviewUrl) {
+      URL.revokeObjectURL(selectedPreviewUrl);
+    }
+
     setSelectedFileName(file.name);
+    if (file.type.startsWith("image/")) {
+      setSelectedPreviewUrl(URL.createObjectURL(file));
+    } else {
+      setSelectedPreviewUrl("");
+    }
     setScanLogs((prev) => [...prev, `Image attached: ${file.name}`]);
 
     const simulatedTag = "Glass Jar";
-    setDetectedTags((prev) => Array.from(new Set([...prev, simulatedTag])));
     appendTagToInput(simulatedTag);
   };
 
@@ -138,11 +143,19 @@ function ScanPage() {
     const file = event.dataTransfer.files?.[0];
     if (!file) return;
 
+    if (selectedPreviewUrl) {
+      URL.revokeObjectURL(selectedPreviewUrl);
+    }
+
     setSelectedFileName(file.name);
+    if (file.type.startsWith("image/")) {
+      setSelectedPreviewUrl(URL.createObjectURL(file));
+    } else {
+      setSelectedPreviewUrl("");
+    }
     setScanLogs((prev) => [...prev, `Image dropped: ${file.name}`]);
 
     const simulatedTag = "Old Denim";
-    setDetectedTags((prev) => Array.from(new Set([...prev, simulatedTag])));
     appendTagToInput(simulatedTag);
   };
 
@@ -175,8 +188,17 @@ function ScanPage() {
             onDragOver={(event) => event.preventDefault()}
           >
             {scanning && <div style={{ ...styles.scanLine, top: `${scanLineOffset}%` }} />}
-            <p style={styles.viewfinderTitle}>Camera preview</p>
-            <p style={styles.viewfinderSub}>Attach or drop an image, then scan.</p>
+            {selectedPreviewUrl ? (
+              <>
+                <img src={selectedPreviewUrl} alt="Selected material" style={styles.previewImage} />
+                <p style={styles.viewfinderSub}>Preview loaded. Click Open Camera &amp; Scan to analyze.</p>
+              </>
+            ) : (
+              <>
+                <p style={styles.viewfinderTitle}>Camera preview</p>
+                <p style={styles.viewfinderSub}>Attach or drop an image, then scan.</p>
+              </>
+            )}
           </div>
 
           <div ref={scanLogRef} style={styles.logPanel}>
@@ -372,6 +394,13 @@ const styles = {
     fontSize: fontSizes.xs,
     color: colors.textMuted,
     fontFamily: fonts.primary
+  },
+  previewImage: {
+    width: "100%",
+    height: "100%",
+    maxHeight: "170px",
+    objectFit: "cover",
+    borderRadius: "10px"
   },
   logPanel: {
     minHeight: "90px",

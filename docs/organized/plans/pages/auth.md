@@ -42,8 +42,8 @@ Provide sign in and sign up in a split-screen layout. Preserve the current card/
 ## Rebuild Prompt
 Rebuild the auth page with the same split layout, tabbed sign-in/sign-up card, social login block, and right-side promotional panel. Preserve the current spacing, typography, and redirect behavior exactly.
 ## Assets Imports
-- Colors: `import { colors } from "src/assets/colors/palette";`
-- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts/fonts";`
+- Colors: `import { colors } from "src/assets/palette";`
+- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts";`
 - Images: `import heroImage from "src/assets/images/hero-recycled.jpg";`
 - Icons: `import ScanIcon from "src/assets/icons/action/scan.svg";`
 - Rule: use assets imports instead of hardcoded color values or font stacks in new components.

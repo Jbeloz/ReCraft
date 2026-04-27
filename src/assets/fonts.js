@@ -6,7 +6,7 @@
  * web applications. It's available via Google Fonts and has multiple weights.
  * 
  * Usage:
- * import { fonts, fontSizes, fontWeights } from "@/assets/fonts/fonts";
+ * import { fonts, fontSizes, fontWeights } from "@/assets/fonts";
  * 
  * In inline styles:
  * style={{ fontFamily: fonts.primary, fontSize: fontSizes.lg }}

@@ -17,8 +17,8 @@ This file captures what exists in the current project so we can keep the best id
 - docs/organized/plans/pages/settings.md
 
 ## Design System & Assets
-- src/assets/colors/palette.js (color constants)
-- src/assets/fonts/fonts.js (typography system)
+- src/assets/palette.js (color constants)
+- src/assets/fonts.js (typography system)
 - src/assets/icons/ (SVG icon library structure)
 - src/assets/images/ (background and preview images)
 
@@ -59,8 +59,8 @@ This file captures what exists in the current project so we can keep the best id
 - Use docs/legacy/architecture.md and docs/organized/architecture/basic-documentation.md as planning base.
 
 ## Assets Imports
-- Colors: `import { colors } from "src/assets/colors/palette";`
-- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts/fonts";`
+- Colors: `import { colors } from "src/assets/palette";`
+- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts";`
 - Images: `import heroImage from "src/assets/images/hero-recycled.jpg";`
 - Icons: `import ScanIcon from "src/assets/icons/action/scan.svg";`
 - Rule: use assets imports instead of hardcoded color values or font stacks in new components.

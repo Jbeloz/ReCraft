@@ -28,7 +28,7 @@ You are assisting me in building a project using vibe coding principles.
 - Keep responses focused and concise.
 - If something is unclear, ask only the minimum question needed.
 - Use asset system colors and typography when styling components
-- Import from `src/assets/colors/palette` and `src/assets/fonts/fonts` for consistency
+- Import from `src/assets/palette` and `src/assets/fonts` for consistency
 
 ## Rebuild Priority
 - Follow the current docs and flow first.

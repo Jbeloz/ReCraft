@@ -3,7 +3,7 @@
  * Single source of truth for all colors used in the app.
  * 
  * Usage:
- * import { colors } from "@/assets/colors/palette";
+ * import { colors } from "@/assets/palette";
  * 
  * Then use in inline styles:
  * style={{ background: colors.primary }}

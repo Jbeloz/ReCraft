@@ -1,4 +1,6 @@
 import React from "react";
+import { colors } from "../../assets/palette";
+import { fonts, fontSizes, fontWeights } from "../../assets/fonts";
 
 function PlaceholderPage({ title, subtitle, children }) {
   return (
@@ -16,40 +18,45 @@ function PlaceholderPage({ title, subtitle, children }) {
 const styles = {
   page: {
     minHeight: "calc(100vh - 58px)",
-    background: "#eaf2ee",
+    background: colors.background,
     padding: "32px 8vw"
   },
   card: {
     maxWidth: "780px",
-    background: "#ffffff",
-    border: "1px solid #d6e3dc",
+    background: colors.card,
+    border: `1px solid ${colors.border}`,
     borderRadius: "16px",
     padding: "24px",
-    boxShadow: "0 8px 24px rgba(16, 40, 28, 0.08)"
+    boxShadow: "0 8px 24px rgba(16, 40, 28, 0.08)",
+    fontFamily: fonts.primary
   },
   badge: {
     display: "inline-block",
     margin: 0,
     marginBottom: "10px",
-    fontSize: "11px",
-    fontWeight: 700,
-    color: "#2f7a57",
-    background: "#dff3e8",
+    fontSize: fontSizes.xs,
+    fontWeight: fontWeights.bold,
+    color: colors.primary,
+    background: colors.successBg,
     borderRadius: "999px",
     padding: "4px 10px",
     letterSpacing: "0.08em",
-    textTransform: "uppercase"
+    textTransform: "uppercase",
+    fontFamily: fonts.primary
   },
   title: {
     margin: "0 0 8px",
-    fontSize: "34px",
+    fontSize: fontSizes["4xl"],
     lineHeight: 1.1,
-    color: "#17211c"
+    color: colors.text,
+    fontWeight: fontWeights.bold,
+    fontFamily: fonts.primary
   },
   subtitle: {
     margin: 0,
-    color: "#42554b",
-    fontSize: "15px"
+    color: colors.textMuted,
+    fontSize: fontSizes.base,
+    fontFamily: fonts.primary
   }
 };
 

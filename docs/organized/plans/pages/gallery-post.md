@@ -52,8 +52,8 @@ Show one community build story with a large image viewer, author info, and relat
 ## Rebuild Prompt
 Rebuild the gallery post page with the same breadcrumb, large story carousel, right-side metadata panel, thumbnail navigation, and related posts section. Preserve the cinematic overlay, slide controls, and the current spacing exactly.
 ## Assets Imports
-- Colors: `import { colors } from "src/assets/colors/palette";`
-- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts/fonts";`
+- Colors: `import { colors } from "src/assets/palette";`
+- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts";`
 - Images: `import heroImage from "src/assets/images/hero-recycled.jpg";`
 - Icons: `import ScanIcon from "src/assets/icons/action/scan.svg";`
 - Rule: use assets imports instead of hardcoded color values or font stacks in new components.

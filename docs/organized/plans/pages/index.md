@@ -4,8 +4,8 @@ Use these files as prompt-ready references when you rebuild the UI later.
 
 ## Design System
 Before building pages, reference the centralized design system:
-- **Colors & Palette**: `src/assets/colors/palette.js`
-- **Typography & Fonts**: `src/assets/fonts/fonts.js`
+- **Colors & Palette**: `src/assets/palette.js`
+- **Typography & Fonts**: `src/assets/fonts.js`
 - **Icons**: `src/assets/icons/` (structure docs)
 - **Images**: `src/assets/images/` (structure docs)
 
@@ -27,8 +27,8 @@ Before building pages, reference the centralized design system:
 - Do not change the app while using these files later unless you intentionally rebuild it.
 - Each page doc includes a screenshot of the current UI for visual reference.
 ## Assets Imports
-- Colors: `import { colors } from "src/assets/colors/palette";`
-- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts/fonts";`
+- Colors: `import { colors } from "src/assets/palette";`
+- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts";`
 - Images: `import heroImage from "src/assets/images/hero-recycled.jpg";`
 - Icons: `import ScanIcon from "src/assets/icons/action/scan.svg";`
 - Rule: use assets imports instead of hardcoded color values or font stacks in new components.

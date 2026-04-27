@@ -46,8 +46,8 @@ Show the community gallery listing with filters and summary stats. Preserve the 
 ## Rebuild Prompt
 Rebuild the community gallery page with the same breadcrumb, centered hero, stats bar, horizontal filter chips, and responsive card grid. Preserve the current spacing, active filter behavior, and CTA placement.
 ## Assets Imports
-- Colors: `import { colors } from "src/assets/colors/palette";`
-- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts/fonts";`
+- Colors: `import { colors } from "src/assets/palette";`
+- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts";`
 - Images: `import heroImage from "src/assets/images/hero-recycled.jpg";`
 - Icons: `import ScanIcon from "src/assets/icons/action/scan.svg";`
 - Rule: use assets imports instead of hardcoded color values or font stacks in new components.

@@ -153,3 +153,82 @@ export const RECENT_POSTS = [
     likes: 143
   }
 ];
+
+export const GALLERY_POSTS = [
+  {
+    id: 201,
+    user: "Maya R.",
+    avatar: "MR",
+    avatarBg: "#d8f3dc",
+    blueprint: "Geometric Wall Shelf",
+    category: "Home Decor",
+    afterImg: "https://images.unsplash.com/photo-1493666438817-866a91353ca9?auto=format&fit=crop&w=1200&q=80",
+    caption: "Built this shelf from shipping boxes and matte paint. Super light and sturdy.",
+    likes: 84,
+    ecoPoints: 120,
+    verified: true,
+    note: "Weekend build using zero new materials.",
+    galleryImages: [
+      "https://images.unsplash.com/photo-1493666438817-866a91353ca9?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1484101403633-562f891dc89a?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80"
+    ]
+  },
+  {
+    id: 202,
+    user: "Carlos T.",
+    avatar: "CT",
+    avatarBg: "#dbeafe",
+    blueprint: "Vertical Herb Garden",
+    category: "Gardening",
+    afterImg: "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1200&q=80",
+    caption: "Bottle garden outside my kitchen window. Basil and mint are growing fast.",
+    likes: 212,
+    ecoPoints: 180,
+    verified: false,
+    note: "Cut, mounted, and planted in one afternoon.",
+    galleryImages: [
+      "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1492496913980-501348b61469?auto=format&fit=crop&w=1200&q=80"
+    ]
+  },
+  {
+    id: 203,
+    user: "Priya S.",
+    avatar: "PS",
+    avatarBg: "#ede9fe",
+    blueprint: "Patchwork Tote Bag",
+    category: "Textile",
+    afterImg: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=80",
+    caption: "Patchwork tote from old jeans. Added a hidden inner pocket for keys.",
+    likes: 57,
+    ecoPoints: 95,
+    verified: true,
+    note: "Great beginner sewing project.",
+    galleryImages: [
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1200&q=80"
+    ]
+  },
+  {
+    id: 204,
+    user: "Jordan K.",
+    avatar: "JK",
+    avatarBg: "#ffe4e6",
+    blueprint: "Tin Can Lantern Set",
+    category: "Lighting",
+    afterImg: "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1200&q=80",
+    caption: "Lantern trio with punched star pattern. Looks amazing on the balcony.",
+    likes: 143,
+    ecoPoints: 160,
+    verified: false,
+    note: "Used LED tea lights for safety.",
+    galleryImages: [
+      "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1517999144091-3d9dca6d1e43?auto=format&fit=crop&w=1200&q=80"
+    ]
+  }
+];

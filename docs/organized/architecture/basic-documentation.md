@@ -65,16 +65,16 @@ recraft/
 ## Design System & Assets
 The project uses a centralized design system located in the `src/assets/` folder:
 
-**Colors** (`src/assets/colors/palette.js`)
+**Colors** (`src/assets/palette.js`)
 - Eco-green color theme with primary green (#2f7a57)
 - Semantic colors for UI states and elements
-- Import with: `import { colors } from "src/assets/colors/palette"`
+- Import with: `import { colors } from "src/assets/palette"`
 
-**Typography** (`src/assets/fonts/fonts.js`)
+**Typography** (`src/assets/fonts.js`)
 - Poppins font family for modern, clean appearance
 - Predefined font sizes, weights, and line heights
 - Ready-to-use typography presets (heroTitle, pageTitle, bodyText, etc.)
-- Import with: `import { fonts, fontSizes, typographyPresets } from "src/assets/fonts/fonts"`
+- Import with: `import { fonts, fontSizes, typographyPresets } from "src/assets/fonts"`
 
 **Icons** (`src/assets/icons/`)
 - SVG icons organized by category (ui, action, social, status, material)
@@ -110,8 +110,8 @@ The assets folder is intentionally lightweight and documented inline in the fold
 - Better search and recommendation logic
 - Stronger loading and error states
 ## Assets Imports
-- Colors: `import { colors } from "src/assets/colors/palette";`
-- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts/fonts";`
+- Colors: `import { colors } from "src/assets/palette";`
+- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts";`
 - Images: `import heroImage from "src/assets/images/hero-recycled.jpg";`
 - Icons: `import ScanIcon from "src/assets/icons/action/scan.svg";`
 - Rule: use assets imports instead of hardcoded color values or font stacks in new components.

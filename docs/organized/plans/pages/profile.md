@@ -45,8 +45,8 @@ Show the current user profile, achievements, and recent builds. Keep the existin
 ## Rebuild Prompt
 Rebuild the profile page with the same breadcrumb, avatar hero, stats bar, badge grid, and My Builds preview. Preserve the empty state, sign-out action, and exact spacing.
 ## Assets Imports
-- Colors: `import { colors } from "src/assets/colors/palette";`
-- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts/fonts";`
+- Colors: `import { colors } from "src/assets/palette";`
+- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts";`
 - Images: `import heroImage from "src/assets/images/hero-recycled.jpg";`
 - Icons: `import ScanIcon from "src/assets/icons/action/scan.svg";`
 - Rule: use assets imports instead of hardcoded color values or font stacks in new components.

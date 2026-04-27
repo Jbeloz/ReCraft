@@ -1,14 +1,39 @@
-import React from "react";
-import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import PlaceholderPage from "./pages/common/PlaceholderPage";
+import React, { useEffect, useState } from "react";
+import { Link, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import HomePage from "./pages/home/HomePage";
 import BlueprintsPage from "./pages/blueprints/BlueprintsPage";
 import BlueprintDetailPage from "./pages/blueprint/BlueprintDetailPage";
 import ScanPage from "./pages/scan/ScanPage";
+import GalleryPage from "./pages/gallery/GalleryPage";
+import GalleryPostPage from "./pages/gallery-post/GalleryPostPage";
+import AuthPage from "./pages/auth/AuthPage";
+import ProfilePage from "./pages/profile/ProfilePage";
+import SettingsPage from "./pages/settings/SettingsPage";
+import { clearUser, loadUser } from "./api/users";
 import { colors } from "./assets/palette";
 import { fonts, fontWeights } from "./assets/fonts";
 
 function NavBar() {
+  const [user, setUser] = useState(() => loadUser());
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    setUser(loadUser());
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onStorage = () => setUser(loadUser());
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
+  const handleSignOut = async () => {
+    await clearUser();
+    setUser(null);
+    navigate("/");
+  };
+
   return (
     <header style={styles.navWrap}>
       <Link to="/" style={styles.brand}>
@@ -27,20 +52,21 @@ function NavBar() {
         </Link>
       </nav>
 
-      <Link to="/auth" style={styles.signInBtn}>
-        Sign In
-      </Link>
+      {user ? (
+        <div style={styles.authActions}>
+          <Link to="/profile" style={styles.profileBtn}>
+            Profile
+          </Link>
+          <button type="button" style={styles.signOutBtn} onClick={handleSignOut}>
+            Sign Out
+          </button>
+        </div>
+      ) : (
+        <Link to="/auth" style={styles.signInBtn}>
+          Sign In
+        </Link>
+      )}
     </header>
-  );
-}
-
-function PageWithRoute({ title }) {
-  const location = useLocation();
-
-  return (
-    <PlaceholderPage title={title} subtitle="This route is scaffolded and ready for phase-based implementation.">
-      <p style={styles.routeText}>Current route: {location.pathname}</p>
-    </PlaceholderPage>
   );
 }
 
@@ -53,11 +79,11 @@ function App() {
         <Route path="/blueprints" element={<BlueprintsPage />} />
         <Route path="/blueprint/:id" element={<BlueprintDetailPage />} />
         <Route path="/scan" element={<ScanPage />} />
-        <Route path="/gallery" element={<PageWithRoute title="Community Gallery" />} />
-        <Route path="/gallery/:id" element={<PageWithRoute title="Gallery Story" />} />
-        <Route path="/auth" element={<PageWithRoute title="Auth" />} />
-        <Route path="/profile" element={<PageWithRoute title="Profile" />} />
-        <Route path="/settings" element={<PageWithRoute title="Settings" />} />
+        <Route path="/gallery" element={<GalleryPage />} />
+        <Route path="/gallery/:id" element={<GalleryPostPage />} />
+        <Route path="/auth" element={<AuthPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/settings" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </div>
@@ -96,6 +122,33 @@ const styles = {
     fontWeight: fontWeights.bold,
     fontFamily: fonts.primary
   },
+  authActions: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px"
+  },
+  profileBtn: {
+    textDecoration: "none",
+    borderRadius: "8px",
+    padding: "8px 14px",
+    fontSize: "12px",
+    fontWeight: fontWeights.bold,
+    border: `1px solid ${colors.border}`,
+    background: colors.card,
+    color: colors.textDark,
+    fontFamily: fonts.primary
+  },
+  signOutBtn: {
+    border: `1px solid ${colors.border}`,
+    borderRadius: "8px",
+    padding: "8px 14px",
+    fontSize: "12px",
+    fontWeight: fontWeights.bold,
+    background: colors.backgroundLight,
+    color: colors.textDark,
+    fontFamily: fonts.primary,
+    cursor: "pointer"
+  },
   signInBtn: {
     textDecoration: "none",
     borderRadius: "8px",
@@ -105,11 +158,6 @@ const styles = {
     background: colors.primary,
     color: colors.card,
     fontFamily: fonts.primary
-  },
-  routeText: {
-    marginTop: "14px",
-    color: colors.textMuted,
-    fontSize: "14px"
   }
 };
 

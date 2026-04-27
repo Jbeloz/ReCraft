@@ -112,15 +112,17 @@ Definition of done:
 Use this to quickly track progress across all phases.
 
 - [x] Phase 0: Foundation Setup
-- [ ] Phase 1: Frontend Core Pages
-- [ ] Phase 2: Discovery and Blueprint Experience
-- [ ] Phase 3: Community and Accounts
+- [x] Phase 1: Frontend Core Pages
+- [x] Phase 2: Discovery and Blueprint Experience
+- [x] Phase 3: Community and Accounts
 - [ ] Phase 4: Backend Integration
 - [ ] Phase 5: YOLOv8 Integration
 - [ ] Phase 6: Polish and Release Prep
 
 Current status:
-- Phase 1 has started with Home route implementation in `src/pages/home/HomePage.jsx`.
+- Phase 1 is complete for Home, Blueprints, Blueprint Detail, and Scan routes.
+- Phase 2 is complete for scan/input -> blueprint discovery -> blueprint detail steps flow.
+- Phase 3 is complete for Gallery, Gallery Post, Auth, Profile, and Settings routes.
 
 ## 8. MVP Acceptance Checklist
 - Route flow is complete for all nine routes.
@@ -163,8 +165,8 @@ Start with one small implementation slice:
 - Build and verify the Home v2 route first (hero, section order, featured/recent data hooks), then continue with Blueprints and Blueprint Detail.
 
 ## Assets Imports
-- Colors: `import { colors } from "src/assets/colors/palette";`
-- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts/fonts";`
+- Colors: `import { colors } from "src/assets/palette";`
+- Fonts: `import { fonts, fontSizes, fontWeights, typographyPresets } from "src/assets/fonts";`
 - Images: `import heroImage from "src/assets/images/hero-recycled.jpg";`
 - Icons: `import ScanIcon from "src/assets/icons/action/scan.svg";`
 - Rule: use assets imports instead of hardcoded color values or font stacks in new components.
