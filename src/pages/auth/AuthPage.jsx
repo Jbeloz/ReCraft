@@ -8,6 +8,7 @@ function AuthPage() {
   const [tab, setTab] = useState("signin");
   const [form, setForm] = useState({ name: "", email: "", password: "", confirm: "" });
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -42,6 +43,7 @@ function AuthPage() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");
+    setNotice("");
 
     if (tab === "signup" && form.password !== form.confirm) {
       setError("Passwords do not match.");
@@ -64,6 +66,11 @@ function AuthPage() {
 
     if (!user) {
       setError("Could not sign in. Please try again.");
+      return;
+    }
+
+    if (user.pendingVerification) {
+      setNotice(`Account created for ${form.email}. Check your email to verify your account before signing in.`);
       return;
     }
 
@@ -145,6 +152,7 @@ function AuthPage() {
             )}
 
             {error ? <p style={styles.error}>{error}</p> : null}
+            {notice ? <p style={styles.notice}>{notice}</p> : null}
 
             <button type="submit" style={{ ...styles.submit, opacity: canSubmit ? 1 : 0.6 }} disabled={!canSubmit}>
               {tab === "signup" ? "Create Account" : "Sign In"}
@@ -281,6 +289,16 @@ const styles = {
     margin: 0,
     color: colors.error,
     fontSize: fontSizes.sm
+  },
+  notice: {
+    margin: 0,
+    color: colors.primaryDark,
+    fontSize: fontSizes.sm,
+    background: colors.successBg,
+    border: `1px solid ${colors.border}`,
+    borderRadius: "10px",
+    padding: "10px 12px",
+    lineHeight: 1.5
   },
   submit: {
     border: "none",

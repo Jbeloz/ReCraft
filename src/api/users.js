@@ -22,55 +22,93 @@ function mapUser(authUser, profileRow) {
 }
 
 export async function saveUser(userData) {
-  if (hasSupabaseConfig && supabase && userData.password) {
+  if (hasSupabaseConfig && supabase) {
     const mode = userData.mode || "signin";
 
-    const authResult =
-      mode === "signup"
-        ? await supabase.auth.signUp({
-            email: userData.email,
-            password: userData.password,
-            options: {
-              data: {
-                name: userData.name || userData.email.split("@")[0]
+    if (!userData.password) {
+      const userRes = await supabase.auth.getUser();
+      const authUser = userRes.data?.user;
+
+      if (authUser) {
+        const profilePayload = {
+          id: authUser.id,
+          email: userData.email || authUser.email,
+          name: userData.name || authUser.user_metadata?.name || authUser.email?.split("@")[0] || "Maker"
+        };
+
+        let profileRow = null;
+        const upsertRes = await supabase
+          .from("profiles")
+          .upsert(profilePayload, { onConflict: "id" })
+          .select()
+          .single();
+
+        if (!upsertRes.error) {
+          profileRow = upsertRes.data;
+        }
+
+        const user = mapUser(authUser, profileRow);
+        localStorage.setItem(USER_KEY, JSON.stringify(user));
+        return user;
+      }
+    }
+
+    if (userData.password) {
+      const authResult =
+        mode === "signup"
+          ? await supabase.auth.signUp({
+              email: userData.email,
+              password: userData.password,
+              options: {
+                data: {
+                  name: userData.name || userData.email.split("@")[0]
+                }
               }
-            }
-          })
-        : await supabase.auth.signInWithPassword({
-            email: userData.email,
-            password: userData.password
-          });
+            })
+          : await supabase.auth.signInWithPassword({
+              email: userData.email,
+              password: userData.password
+            });
 
-    if (authResult.error) {
-      throw authResult.error;
+      if (authResult.error) {
+        throw authResult.error;
+      }
+
+      const authUser = authResult.data?.user;
+
+      if (!authUser) {
+        throw new Error("Auth response did not return a user.");
+      }
+
+      if (mode === "signup" && !authResult.data?.session) {
+        localStorage.removeItem(USER_KEY);
+        return {
+          ...mapUser(authUser, null),
+          pendingVerification: true
+        };
+      }
+
+      const profilePayload = {
+        id: authUser.id,
+        email: authUser.email,
+        name: userData.name || authUser.user_metadata?.name || authUser.email?.split("@")[0] || "Maker"
+      };
+
+      let profileRow = null;
+      const upsertRes = await supabase
+        .from("profiles")
+        .upsert(profilePayload, { onConflict: "id" })
+        .select()
+        .single();
+
+      if (!upsertRes.error) {
+        profileRow = upsertRes.data;
+      }
+
+      const user = mapUser(authUser, profileRow);
+      localStorage.setItem(USER_KEY, JSON.stringify(user));
+      return user;
     }
-
-    const authUser = authResult.data?.user;
-
-    if (!authUser) {
-      throw new Error("Auth response did not return a user.");
-    }
-
-    const profilePayload = {
-      id: authUser.id,
-      email: authUser.email,
-      name: userData.name || authUser.user_metadata?.name || authUser.email?.split("@")[0] || "Maker"
-    };
-
-    let profileRow = null;
-    const upsertRes = await supabase
-      .from("profiles")
-      .upsert(profilePayload, { onConflict: "id" })
-      .select()
-      .single();
-
-    if (!upsertRes.error) {
-      profileRow = upsertRes.data;
-    }
-
-    const user = mapUser(authUser, profileRow);
-    localStorage.setItem(USER_KEY, JSON.stringify(user));
-    return user;
   }
 
   const user = {

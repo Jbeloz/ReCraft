@@ -95,7 +95,7 @@ export function fetchRecentPosts() {
         if (hasSupabaseConfig && supabase) {
           const { data, error } = await supabase
             .from("gallery_posts")
-            .select("id,user_name,blueprint_title,likes")
+            .select("id,user_name,blueprint_title,after_image,likes")
             .order("id", { ascending: true })
             .limit(4);
 
@@ -104,6 +104,7 @@ export function fetchRecentPosts() {
               id: Number(item.id),
               author: item.user_name,
               project: item.blueprint_title,
+              afterImg: item.after_image || "",
               likes: Number(item.likes || 0)
             }));
           }
@@ -227,4 +228,40 @@ export function fetchGalleryPostById(id) {
       return delay(post);
     }
   })();
+}
+
+export async function submitGalleryPost(postData) {
+  if (!hasSupabaseConfig || !supabase) {
+    throw new Error("Supabase is not configured");
+  }
+
+  const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+  if (sessionError || !sessionData?.session) {
+    throw new Error("User is not authenticated");
+  }
+
+  const user = sessionData.session.user;
+  const { before_image, after_image, blueprint_title, caption } = postData;
+
+  const { data, error } = await supabase
+    .from("gallery_posts")
+    .insert({
+      user_id: user.id,
+      user_name: user.user_metadata?.full_name || user.email,
+      blueprint_title: blueprint_title || "",
+      before_image: before_image || "",
+      after_image: after_image || "",
+      caption: caption || "",
+      likes: 0,
+      eco_points: 0,
+      verified: false,
+    })
+    .select()
+    .single();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return normalizeGalleryPost(data);
 }

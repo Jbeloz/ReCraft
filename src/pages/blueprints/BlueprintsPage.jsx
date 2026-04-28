@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { fetchAllBlueprints } from "../../api";
 import { colors } from "../../assets/palette";
 import { fonts, fontSizes, fontWeights } from "../../assets/fonts";
+import Breadcrumb from "../../components/layout/Breadcrumb";
 
 const categoryOptions = ["All", "Home Decor", "Gardening", "Textile", "Lighting"];
 const difficultyOptions = ["All", "Easy", "Medium", "Hard"];
@@ -60,85 +61,90 @@ function BlueprintsPage() {
 
   return (
     <main style={styles.page}>
-      <section style={styles.header}>
-        <p style={styles.breadcrumb}>Home &gt; Blueprints</p>
-        <h1 style={styles.title}>Find Your Next Creation</h1>
-        <p style={styles.subtitle}>{filteredBlueprints.length} blueprint options ready to explore.</p>
-        <input
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search by material or project name"
-          style={styles.search}
-        />
+      <Breadcrumb items={[{ label: "Home", path: "/" }, { label: "Blueprints" }]} />
+
+      <section style={styles.heroSection}>
+        <div style={styles.heroInner}>
+          <h1 style={styles.title}>Find Your Next Creation</h1>
+          <p style={styles.subtitle}>{filteredBlueprints.length} blueprint options ready to explore.</p>
+          <input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search by material or project name"
+            style={styles.search}
+          />
+        </div>
       </section>
 
-      <section style={styles.contentWrap}>
-        <aside style={styles.sidebar}>
-          <div style={styles.filterBlock}>
-            <p style={styles.filterTitle}>Category</p>
-            <div style={styles.filterChips}>
-              {categoryOptions.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => setSelectedCategory(option)}
-                  style={styles.filterChip(selectedCategory === option)}
-                >
-                  {option}
-                </button>
-              ))}
+      <section style={styles.contentSection}>
+        <div style={styles.contentInner}>
+          <aside style={styles.sidebar}>
+            <div style={styles.filterBlock}>
+              <p style={styles.filterTitle}>Category</p>
+              <div style={styles.filterChips}>
+                {categoryOptions.map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    onClick={() => setSelectedCategory(option)}
+                    style={styles.filterChip(selectedCategory === option)}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
 
-          <div style={styles.filterBlock}>
-            <p style={styles.filterTitle}>Difficulty</p>
-            <div style={styles.filterChips}>
-              {difficultyOptions.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => setSelectedDifficulty(option)}
-                  style={styles.filterChip(selectedDifficulty === option)}
-                >
-                  {option}
-                </button>
-              ))}
+            <div style={styles.filterBlock}>
+              <p style={styles.filterTitle}>Difficulty</p>
+              <div style={styles.filterChips}>
+                {difficultyOptions.map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    onClick={() => setSelectedDifficulty(option)}
+                    style={styles.filterChip(selectedDifficulty === option)}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
-        </aside>
+          </aside>
 
-        <div style={styles.gridArea}>
-          <div style={styles.toolbar}>
-            <p style={styles.countText}>{filteredBlueprints.length} results</p>
-            <select value={sortBy} onChange={(event) => setSortBy(event.target.value)} style={styles.sortSelect}>
-              <option value="recommended">Sort: Recommended</option>
-              <option value="builds">Sort: Most Built</option>
-              <option value="time">Sort: Quickest Time</option>
-            </select>
-          </div>
+          <div style={styles.gridArea}>
+            <div style={styles.toolbar}>
+              <p style={styles.countText}>{filteredBlueprints.length} results</p>
+              <select value={sortBy} onChange={(event) => setSortBy(event.target.value)} style={styles.sortSelect}>
+                <option value="recommended">Sort: Recommended</option>
+                <option value="builds">Sort: Most Built</option>
+                <option value="time">Sort: Quickest Time</option>
+              </select>
+            </div>
 
-          {filteredBlueprints.length === 0 ? (
-            <div style={styles.emptyState}>
-              <p style={styles.emptyTitle}>No blueprints match your filters.</p>
-              <p style={styles.emptyText}>Try another material term or reset category/difficulty.</p>
-            </div>
-          ) : (
-            <div style={styles.grid}>
-              {filteredBlueprints.map((item) => (
-                <Link key={item.id} to={`/blueprint/${item.id}`} style={styles.cardLink}>
-                  <article style={styles.card}>
-                    <div style={{ ...styles.cardImage, backgroundImage: `url(${item.image})` }} />
-                    <p style={styles.meta}>{item.category}</p>
-                    <h3 style={styles.cardTitle}>{item.title}</h3>
-                    <p style={styles.cardText}>{item.materials}</p>
-                    <p style={styles.cardSubMeta}>
-                      {item.difficulty} • {item.time} • {item.builds} builds
-                    </p>
-                  </article>
-                </Link>
-              ))}
-            </div>
-          )}
+            {filteredBlueprints.length === 0 ? (
+              <div style={styles.emptyState}>
+                <p style={styles.emptyTitle}>No blueprints match your filters.</p>
+                <p style={styles.emptyText}>Try another material term or reset category/difficulty.</p>
+              </div>
+            ) : (
+              <div style={styles.grid}>
+                {filteredBlueprints.map((item) => (
+                  <Link key={item.id} to={`/blueprint/${item.id}`} style={styles.cardLink}>
+                    <article style={styles.card}>
+                      <div style={{ ...styles.cardImage, backgroundImage: `url(${item.image})` }} />
+                      <p style={styles.meta}>{item.category}</p>
+                      <h3 style={styles.cardTitle}>{item.title}</h3>
+                      <p style={styles.cardText}>{item.materials}</p>
+                      <p style={styles.cardSubMeta}>
+                        {item.difficulty} &bull; {item.time} &bull; {item.builds} builds
+                      </p>
+                    </article>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </section>
     </main>
@@ -147,73 +153,79 @@ function BlueprintsPage() {
 
 const styles = {
   page: {
-    minHeight: "calc(100vh - 58px)",
+    minHeight: "calc(100vh - 4rem)",
     background: colors.background,
-    padding: "24px 8vw 40px",
-    fontFamily: fonts.primary
+    fontFamily: fonts.primary,
   },
-  header: {
+  heroSection: {
+    width: "100%",
     background: "linear-gradient(135deg, #ecf8f1 0%, #d9eee2 100%)",
-    border: `1px solid ${colors.border}`,
-    borderRadius: "16px",
-    padding: "20px",
-    marginBottom: "14px"
+    borderBottom: `1px solid ${colors.border}`,
   },
-  breadcrumb: {
-    margin: "0 0 6px",
-    color: colors.textMuted,
-    fontSize: fontSizes.xs
+  heroInner: {
+    maxWidth: "1200px",
+    margin: "0 auto",
+    padding: "2rem 2.5rem 1.8rem",
   },
   title: {
-    margin: "0 0 6px",
+    margin: "0 0 0.3rem",
     color: colors.text,
-    fontSize: "40px",
+    fontSize: "2rem",
     lineHeight: 1,
-    fontWeight: fontWeights.bold
+    fontWeight: fontWeights.bold,
+    letterSpacing: "-0.02em",
   },
   subtitle: {
-    margin: "0 0 12px",
+    margin: "0 0 0.8rem",
     color: colors.textMuted,
-    fontSize: fontSizes.sm
+    fontSize: fontSizes.sm,
   },
   search: {
     width: "100%",
-    maxWidth: "760px",
+    maxWidth: "48rem",
     border: `1px solid ${colors.border}`,
-    borderRadius: "10px",
-    padding: "11px 12px",
+    borderRadius: "0.625rem",
+    padding: "0.7rem 0.75rem",
     fontSize: fontSizes.sm,
     fontFamily: fonts.primary,
-    boxSizing: "border-box"
+    boxSizing: "border-box",
+    outline: "none",
   },
-  contentWrap: {
+  contentSection: {
+    width: "100%",
+    padding: "1.2rem 0 2.5rem",
+  },
+  contentInner: {
+    maxWidth: "1200px",
+    margin: "0 auto",
+    padding: "0 2.5rem",
     display: "grid",
-    gap: "14px",
-    gridTemplateColumns: "300px minmax(0, 1fr)",
-    alignItems: "start"
+    gap: "1rem",
+    gridTemplateColumns: "18rem minmax(0, 1fr)",
+    alignItems: "start",
   },
   sidebar: {
     position: "sticky",
-    top: "72px",
+    top: "4.5rem",
     background: colors.card,
     border: `1px solid ${colors.border}`,
-    borderRadius: "14px",
-    boxShadow: "0 8px 20px rgba(16, 40, 28, 0.08)",
-    padding: "14px"
+    borderRadius: "0.875rem",
+    boxShadow: "0 0.5rem 1.25rem rgba(16, 40, 28, 0.08)",
+    padding: "0.9rem",
   },
   filterBlock: {
-    marginBottom: "12px"
+    marginBottom: "0.8rem",
   },
   filterTitle: {
-    margin: "0 0 8px",
+    margin: "0 0 0.5rem",
     color: colors.text,
     fontSize: fontSizes.base,
-    fontWeight: fontWeights.semibold
+    fontWeight: fontWeights.semibold,
   },
   filterChips: {
     display: "flex",
     flexWrap: "wrap",
-    gap: "8px"
+    gap: "0.5rem",
   },
   filterChip: (active) => ({
     border: `1px solid ${active ? colors.primary : colors.border}`,
@@ -222,89 +234,92 @@ const styles = {
     borderRadius: "999px",
     fontSize: fontSizes.xs,
     fontWeight: fontWeights.semibold,
-    padding: "6px 10px",
-    cursor: "pointer"
+    padding: "0.35rem 0.6rem",
+    cursor: "pointer",
+    fontFamily: fonts.primary,
   }),
   gridArea: {
-    minWidth: 0
+    minWidth: 0,
   },
   toolbar: {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: "10px"
+    marginBottom: "0.7rem",
   },
   countText: {
     margin: 0,
     color: colors.textMuted,
-    fontSize: fontSizes.sm
+    fontSize: fontSizes.sm,
   },
   sortSelect: {
     border: `1px solid ${colors.border}`,
-    borderRadius: "8px",
-    padding: "8px 10px",
+    borderRadius: "0.5rem",
+    padding: "0.5rem 0.6rem",
     fontSize: fontSizes.xs,
-    fontFamily: fonts.primary
+    fontFamily: fonts.primary,
   },
   grid: {
     display: "grid",
-    gap: "12px",
-    gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))"
+    gap: "0.8rem",
+    gridTemplateColumns: "repeat(auto-fill, minmax(16rem, 1fr))",
   },
   cardLink: {
-    textDecoration: "none"
+    textDecoration: "none",
   },
   card: {
     background: colors.card,
     border: `1px solid ${colors.border}`,
-    borderRadius: "14px",
-    boxShadow: "0 8px 20px rgba(16, 40, 28, 0.08)",
-    overflow: "hidden"
+    borderRadius: "0.875rem",
+    boxShadow: "0 0.5rem 1.25rem rgba(16, 40, 28, 0.08)",
+    overflow: "hidden",
+    transition: "box-shadow 150ms ease, transform 150ms ease",
   },
   cardImage: {
-    height: "168px",
+    height: "10.5rem",
     backgroundSize: "cover",
-    backgroundPosition: "center"
+    backgroundPosition: "center",
   },
   meta: {
-    margin: "10px 12px 4px",
+    margin: "0.6rem 0.75rem 0.25rem",
     color: colors.primary,
     fontSize: fontSizes.xs,
-    fontWeight: fontWeights.bold
+    fontWeight: fontWeights.bold,
   },
   cardTitle: {
-    margin: "0 12px 6px",
+    margin: "0 0.75rem 0.35rem",
     color: colors.text,
     fontSize: fontSizes.lg,
-    fontWeight: fontWeights.semibold
+    fontWeight: fontWeights.semibold,
   },
   cardText: {
-    margin: "0 12px 6px",
+    margin: "0 0.75rem 0.35rem",
     color: colors.textMuted,
-    fontSize: fontSizes.sm
+    fontSize: fontSizes.sm,
   },
   cardSubMeta: {
-    margin: "0 12px 12px",
+    margin: "0 0.75rem 0.75rem",
     color: colors.textDark,
-    fontSize: fontSizes.xs
+    fontSize: fontSizes.xs,
   },
   emptyState: {
     border: `1px dashed ${colors.border}`,
     background: "#f8fcfa",
-    borderRadius: "14px",
+    borderRadius: "0.875rem",
     textAlign: "center",
-    padding: "28px"
+    padding: "1.8rem",
   },
   emptyTitle: {
-    margin: "0 0 4px",
+    margin: "0 0 0.25rem",
     color: colors.text,
-    fontWeight: fontWeights.semibold
+    fontWeight: fontWeights.semibold,
+    fontSize: fontSizes.lg,
   },
   emptyText: {
     margin: 0,
     color: colors.textMuted,
-    fontSize: fontSizes.sm
-  }
+    fontSize: fontSizes.sm,
+  },
 };
 
 export default BlueprintsPage;

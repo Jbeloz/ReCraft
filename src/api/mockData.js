@@ -132,25 +132,29 @@ export const RECENT_POSTS = [
     id: 101,
     author: "Maya R.",
     project: "Wall Shelf from Delivery Boxes",
-    likes: 84
+    likes: 84,
+    afterImg: "https://images.unsplash.com/photo-1493666438817-866a91353ca9?auto=format&fit=crop&w=600&q=80"
   },
   {
     id: 102,
     author: "Carlos T.",
     project: "Bottle Herb Wall",
-    likes: 212
+    likes: 212,
+    afterImg: "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=600&q=80"
   },
   {
     id: 103,
     author: "Priya S.",
     project: "Denim Tote Build",
-    likes: 57
+    likes: 57,
+    afterImg: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
   },
   {
     id: 104,
     author: "Jordan K.",
     project: "Desk Terrarium",
-    likes: 143
+    likes: 143,
+    afterImg: "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=600&q=80"
   }
 ];
 

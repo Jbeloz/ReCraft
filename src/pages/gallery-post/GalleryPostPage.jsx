@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { fetchGalleryPostById, fetchGalleryPosts } from "../../api";
 import { colors } from "../../assets/palette";
 import { fonts, fontSizes, fontWeights } from "../../assets/fonts";
+import Breadcrumb from "../../components/layout/Breadcrumb";
 
 function GalleryPostPage() {
   const { id } = useParams();
@@ -46,13 +47,13 @@ function GalleryPostPage() {
 
   return (
     <main style={styles.page}>
-      <nav style={styles.breadcrumb}>
-        <Link to="/" style={styles.breadcrumbLink}>Home</Link>
-        <span style={styles.breadcrumbSep}>›</span>
-        <Link to="/gallery" style={styles.breadcrumbLink}>Community Gallery</Link>
-        <span style={styles.breadcrumbSep}>›</span>
-        <span style={styles.breadcrumbCurrent}>{post.blueprint}</span>
-      </nav>
+      <Breadcrumb
+        items={[
+          { label: "Home", path: "/" },
+          { label: "Community Gallery", path: "/gallery" },
+          { label: post.blueprint },
+        ]}
+      />
 
       <section style={styles.mainRow}>
         <article style={styles.carouselWrap}>
@@ -65,8 +66,12 @@ function GalleryPostPage() {
               <p style={styles.storyNote}>{post.note}</p>
             </div>
 
-            <button type="button" onClick={prev} style={{ ...styles.arrow, left: "10px" }}>‹</button>
-            <button type="button" onClick={next} style={{ ...styles.arrow, right: "10px" }}>›</button>
+            <button type="button" onClick={prev} style={{ ...styles.arrow, left: "0.625rem" }}>
+              ‹
+            </button>
+            <button type="button" onClick={next} style={{ ...styles.arrow, right: "0.625rem" }}>
+              ›
+            </button>
           </div>
 
           <div style={styles.thumbRow}>
@@ -76,7 +81,7 @@ function GalleryPostPage() {
                 type="button"
                 style={{
                   ...styles.thumbBtn,
-                  borderColor: activeIndex === index ? colors.primary : colors.border
+                  borderColor: activeIndex === index ? colors.primary : colors.border,
                 }}
                 onClick={() => setActiveIndex(index)}
               >
@@ -99,7 +104,9 @@ function GalleryPostPage() {
               <span style={styles.badge}>{post.category}</span>
               {post.verified ? <span style={styles.verified}>Verified</span> : null}
             </div>
-            <Link to="/blueprints" style={styles.blueprintLink}>View Blueprint Library</Link>
+            <Link to="/blueprints" style={styles.blueprintLink}>
+              View Blueprint Library
+            </Link>
           </div>
 
           <div style={styles.infoCard}>
@@ -119,11 +126,17 @@ function GalleryPostPage() {
           </div>
 
           <div style={styles.actionRow}>
-            <button type="button" style={styles.actionPrimary}>♥ Like</button>
-            <button type="button" style={styles.actionSecondary}>Report</button>
+            <button type="button" style={styles.actionPrimary}>
+              ♥ Like
+            </button>
+            <button type="button" style={styles.actionSecondary}>
+              Report
+            </button>
           </div>
 
-          <Link to="/blueprints" style={styles.tryBtn}>Try This Blueprint</Link>
+          <Link to="/blueprints" style={styles.tryBtn}>
+            Try This Blueprint
+          </Link>
         </aside>
       </section>
 
@@ -149,313 +162,294 @@ function GalleryPostPage() {
 
 const styles = {
   page: {
-    minHeight: "calc(100vh - 58px)",
+    minHeight: "calc(100vh - 4rem)",
     background: colors.background,
     fontFamily: fonts.primary,
-    paddingBottom: "40px"
+    paddingBottom: "2.5rem",
   },
   infoState: {
     margin: 0,
-    padding: "40px 8vw",
+    padding: "2.5rem 2.5rem",
     fontSize: fontSizes.base,
-    color: colors.textMuted
-  },
-  breadcrumb: {
-    display: "flex",
-    alignItems: "center",
-    gap: "8px",
-    padding: "14px 8vw",
-    background: colors.backgroundLight,
-    borderBottom: `1px solid ${colors.border}`
-  },
-  breadcrumbLink: {
-    color: colors.primary,
-    textDecoration: "none",
-    fontSize: fontSizes.sm,
-    fontWeight: fontWeights.medium
-  },
-  breadcrumbSep: {
-    color: colors.textLight,
-    fontSize: fontSizes.sm
-  },
-  breadcrumbCurrent: {
-    color: colors.textDark,
-    fontSize: fontSizes.sm,
-    fontWeight: fontWeights.semibold
+    color: colors.textMuted,
   },
   mainRow: {
-    maxWidth: "1220px",
+    maxWidth: "76.25rem",
     margin: "0 auto",
-    padding: "26px 8vw",
+    padding: "1.625rem 2.5rem",
     display: "grid",
     gridTemplateColumns: "2fr 1fr",
-    gap: "24px"
+    gap: "1.5rem",
   },
   carouselWrap: {
-    minWidth: 0
+    minWidth: 0,
   },
   heroWrap: {
     position: "relative",
-    height: "520px",
-    borderRadius: "16px",
+    height: "32.5rem",
+    borderRadius: "1rem",
     overflow: "hidden",
-    boxShadow: "0 18px 34px rgba(13, 33, 24, 0.18)"
+    boxShadow: "0 1.125rem 2.125rem rgba(13, 33, 24, 0.18)",
   },
   heroImage: {
     width: "100%",
     height: "100%",
-    objectFit: "cover"
+    objectFit: "cover",
   },
   heroOverlay: {
     position: "absolute",
     inset: 0,
-    background: "linear-gradient(180deg, rgba(8,20,15,0.15) 0%, rgba(8,20,15,0.68) 82%)"
+    background: "linear-gradient(180deg, rgba(8,20,15,0.15) 0%, rgba(8,20,15,0.68) 82%)",
   },
   storyTag: {
     position: "absolute",
-    top: "14px",
-    left: "14px",
+    top: "0.875rem",
+    left: "0.875rem",
     background: "rgba(255,255,255,0.2)",
     backdropFilter: "blur(5px)",
     color: colors.card,
     border: "1px solid rgba(255,255,255,0.35)",
     borderRadius: "999px",
-    padding: "6px 11px",
+    padding: "0.375rem 0.6875rem",
     fontSize: fontSizes.xs,
-    fontWeight: fontWeights.bold
+    fontWeight: fontWeights.bold,
   },
   storyCaption: {
     position: "absolute",
-    left: "20px",
-    right: "20px",
-    bottom: "20px"
+    left: "1.25rem",
+    right: "1.25rem",
+    bottom: "1.25rem",
   },
   storyTitle: {
-    margin: "0 0 4px",
+    margin: "0 0 0.25rem",
     color: colors.card,
-    fontSize: "32px",
-    fontWeight: fontWeights.bold
+    fontSize: fontSizes["2xl"],
+    fontWeight: fontWeights.bold,
   },
   storyNote: {
     margin: 0,
     color: "rgba(255,255,255,0.86)",
-    fontSize: fontSizes.sm
+    fontSize: fontSizes.sm,
   },
   arrow: {
     position: "absolute",
     top: "50%",
     transform: "translateY(-50%)",
-    width: "38px",
-    height: "38px",
+    width: "2.375rem",
+    height: "2.375rem",
     borderRadius: "50%",
     border: "1px solid rgba(255,255,255,0.4)",
     background: "rgba(0,0,0,0.35)",
     color: colors.card,
-    fontSize: "24px",
-    cursor: "pointer"
+    fontSize: fontSizes["2xl"],
+    cursor: "pointer",
   },
   thumbRow: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(120px, 1fr))",
-    gap: "10px",
-    marginTop: "12px"
+    gridTemplateColumns: "repeat(auto-fill, minmax(7.5rem, 1fr))",
+    gap: "0.625rem",
+    marginTop: "0.75rem",
   },
   thumbBtn: {
     border: `2px solid ${colors.border}`,
-    borderRadius: "10px",
+    borderRadius: "0.625rem",
     overflow: "hidden",
     padding: 0,
     background: colors.card,
-    cursor: "pointer"
+    cursor: "pointer",
   },
   thumbImage: {
     width: "100%",
-    height: "74px",
+    height: "4.625rem",
     objectFit: "cover",
-    display: "block"
+    display: "block",
   },
   aside: {
     display: "flex",
     flexDirection: "column",
-    gap: "12px"
+    gap: "0.75rem",
   },
   userCard: {
     background: colors.card,
     border: `1px solid ${colors.border}`,
-    borderRadius: "12px",
-    padding: "14px"
+    borderRadius: "0.75rem",
+    padding: "0.875rem",
   },
   userHead: {
     display: "flex",
     alignItems: "center",
-    gap: "10px",
-    marginBottom: "10px"
+    gap: "0.625rem",
+    marginBottom: "0.625rem",
   },
   avatar: {
-    width: "44px",
-    height: "44px",
+    width: "2.75rem",
+    height: "2.75rem",
     borderRadius: "50%",
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
     color: colors.text,
-    fontWeight: fontWeights.bold
+    fontWeight: fontWeights.bold,
+    fontSize: fontSizes.base,
   },
   userName: {
     margin: 0,
     color: colors.text,
     fontSize: fontSizes.base,
-    fontWeight: fontWeights.bold
+    fontWeight: fontWeights.bold,
   },
   meta: {
     margin: 0,
     color: colors.textMuted,
-    fontSize: fontSizes.sm
+    fontSize: fontSizes.sm,
   },
   badgeRow: {
     display: "flex",
-    gap: "8px",
-    marginBottom: "10px"
+    gap: "0.5rem",
+    marginBottom: "0.625rem",
   },
   badge: {
     background: colors.successBg,
     color: colors.primary,
     borderRadius: "999px",
-    padding: "4px 10px",
+    padding: "0.25rem 0.625rem",
     fontSize: fontSizes.xs,
-    fontWeight: fontWeights.bold
+    fontWeight: fontWeights.bold,
   },
   verified: {
     background: colors.infoBg,
     color: colors.info,
     borderRadius: "999px",
-    padding: "4px 10px",
+    padding: "0.25rem 0.625rem",
     fontSize: fontSizes.xs,
-    fontWeight: fontWeights.bold
+    fontWeight: fontWeights.bold,
   },
   blueprintLink: {
     color: colors.primary,
     fontSize: fontSizes.sm,
     fontWeight: fontWeights.semibold,
-    textDecoration: "none"
+    textDecoration: "none",
   },
   infoCard: {
     background: colors.card,
     border: `1px solid ${colors.border}`,
-    borderRadius: "12px",
-    padding: "14px"
+    borderRadius: "0.75rem",
+    padding: "0.875rem",
   },
   infoTitle: {
-    margin: "0 0 6px",
+    margin: "0 0 0.375rem",
     color: colors.text,
     fontSize: fontSizes.sm,
-    fontWeight: fontWeights.bold
+    fontWeight: fontWeights.bold,
   },
   infoText: {
     margin: 0,
     color: colors.textDark,
     fontSize: fontSizes.sm,
-    lineHeight: 1.55
+    lineHeight: 1.55,
   },
   statRow: {
     display: "grid",
     gridTemplateColumns: "1fr 1fr",
-    gap: "8px"
+    gap: "0.5rem",
   },
   statCard: {
     background: colors.card,
     border: `1px solid ${colors.border}`,
-    borderRadius: "12px",
+    borderRadius: "0.75rem",
     textAlign: "center",
-    padding: "12px"
+    padding: "0.75rem",
   },
   statValue: {
     margin: 0,
     fontSize: fontSizes.xl,
     color: colors.text,
-    fontWeight: fontWeights.bold
+    fontWeight: fontWeights.bold,
   },
   statLabel: {
     margin: 0,
     fontSize: fontSizes.xs,
-    color: colors.textMuted
+    color: colors.textMuted,
   },
   actionRow: {
     display: "grid",
     gridTemplateColumns: "1fr 1fr",
-    gap: "8px"
+    gap: "0.5rem",
   },
   actionPrimary: {
     border: `1px solid ${colors.primary}`,
     background: colors.successBg,
     color: colors.primary,
-    borderRadius: "10px",
-    padding: "10px",
+    borderRadius: "0.625rem",
+    padding: "0.625rem",
     cursor: "pointer",
-    fontWeight: fontWeights.bold
+    fontWeight: fontWeights.bold,
+    fontSize: fontSizes.sm,
   },
   actionSecondary: {
     border: `1px solid ${colors.border}`,
     background: colors.card,
     color: colors.textDark,
-    borderRadius: "10px",
-    padding: "10px",
+    borderRadius: "0.625rem",
+    padding: "0.625rem",
     cursor: "pointer",
-    fontWeight: fontWeights.semibold
+    fontWeight: fontWeights.semibold,
+    fontSize: fontSizes.sm,
   },
   tryBtn: {
     textDecoration: "none",
     textAlign: "center",
     background: colors.primary,
     color: colors.card,
-    borderRadius: "10px",
-    padding: "12px",
-    fontWeight: fontWeights.bold
+    borderRadius: "0.625rem",
+    padding: "0.75rem",
+    fontWeight: fontWeights.bold,
+    fontSize: fontSizes.sm,
   },
   moreSection: {
-    maxWidth: "1220px",
+    maxWidth: "76.25rem",
     margin: "0 auto",
-    padding: "0 8vw"
+    padding: "0 2.5rem",
   },
   moreTitle: {
-    margin: "4px 0 12px",
+    margin: "0.25rem 0 0.75rem",
     color: colors.text,
     fontSize: fontSizes["2xl"],
-    fontWeight: fontWeights.bold
+    fontWeight: fontWeights.bold,
   },
   moreGrid: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))",
-    gap: "14px"
+    gridTemplateColumns: "repeat(auto-fill, minmax(14.375rem, 1fr))",
+    gap: "0.875rem",
   },
   relatedLink: {
-    textDecoration: "none"
+    textDecoration: "none",
   },
   relatedCard: {
     background: colors.card,
     border: `1px solid ${colors.border}`,
-    borderRadius: "12px",
-    overflow: "hidden"
+    borderRadius: "0.75rem",
+    overflow: "hidden",
   },
   relatedImage: {
     width: "100%",
-    height: "140px",
-    objectFit: "cover"
+    height: "8.75rem",
+    objectFit: "cover",
   },
   relatedBody: {
-    padding: "10px"
+    padding: "0.625rem",
   },
   relatedBlueprint: {
-    margin: "0 0 2px",
+    margin: "0 0 0.125rem",
     color: colors.text,
     fontSize: fontSizes.sm,
-    fontWeight: fontWeights.semibold
+    fontWeight: fontWeights.semibold,
   },
   relatedUser: {
     margin: 0,
     color: colors.textMuted,
-    fontSize: fontSizes.xs
-  }
+    fontSize: fontSizes.xs,
+  },
 };
 
 export default GalleryPostPage;

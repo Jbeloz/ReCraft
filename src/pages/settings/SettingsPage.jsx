@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { loadUser, saveUser } from "../../api/users";
 import { colors } from "../../assets/palette";
 import { fonts, fontSizes, fontWeights } from "../../assets/fonts";
+import Breadcrumb from "../../components/layout/Breadcrumb";
 
 const THEME_OPTIONS = [
   { id: "light", label: "Light", bg: "#eef5f1", accent: "#2f7a57" },
@@ -10,7 +10,7 @@ const THEME_OPTIONS = [
   { id: "dusk", label: "Dusk", bg: "#e8ebf5", accent: "#4663a3" },
   { id: "sepia", label: "Sepia", bg: "#f4ecdf", accent: "#9a6a3a" },
   { id: "dark", label: "Dark", bg: "#1f2523", accent: "#62c998" },
-  { id: "midnight", label: "Midnight", bg: "#121725", accent: "#6fa1ff" }
+  { id: "midnight", label: "Midnight", bg: "#121725", accent: "#6fa1ff" },
 ];
 
 function Toggle({ value, onChange }) {
@@ -19,14 +19,14 @@ function Toggle({ value, onChange }) {
       type="button"
       style={{
         ...styles.toggle,
-        background: value ? colors.primary : colors.border
+        background: value ? colors.primary : colors.border,
       }}
       onClick={() => onChange(!value)}
     >
       <span
         style={{
           ...styles.toggleKnob,
-          left: value ? "23px" : "3px"
+          left: value ? "1.4375rem" : "0.1875rem",
         }}
       />
     </button>
@@ -69,13 +69,12 @@ function SettingsPage() {
 
   return (
     <main style={styles.page}>
-      <nav style={styles.breadcrumb}>
-        <Link to="/" style={styles.breadcrumbLink}>Home</Link>
-        <span style={styles.breadcrumbSep}>›</span>
-        <Link to="/profile" style={styles.breadcrumbLink}>Profile</Link>
-        <span style={styles.breadcrumbSep}>›</span>
-        <span style={styles.breadcrumbCurrent}>Settings</span>
-      </nav>
+      <Breadcrumb
+        items={[
+          { label: "Home", path: "/" },
+          { label: "Settings" },
+        ]}
+      />
 
       <section style={styles.content}>
         <h1 style={styles.title}>Settings</h1>
@@ -89,21 +88,32 @@ function SettingsPage() {
                 <p style={styles.rowTitle}>Display Name</p>
                 <p style={styles.rowHint}>Shown on your profile and posts</p>
               </div>
-              <input style={styles.input} value={displayName} onChange={(event) => setDisplayName(event.target.value)} />
+              <input
+                style={styles.input}
+                value={displayName}
+                onChange={(event) => setDisplayName(event.target.value)}
+              />
             </div>
             <div style={styles.row}>
               <div>
                 <p style={styles.rowTitle}>Email Address</p>
                 <p style={styles.rowHint}>Used for sign-in and notifications</p>
               </div>
-              <input style={styles.input} value={email} onChange={(event) => setEmail(event.target.value)} type="email" />
+              <input
+                style={styles.input}
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                type="email"
+              />
             </div>
             <div style={{ ...styles.row, borderBottom: "none" }}>
               <div>
                 <p style={styles.rowTitle}>Password</p>
                 <p style={styles.rowHint}>Change your account password</p>
               </div>
-              <button type="button" style={styles.secondaryAction}>Change Password</button>
+              <button type="button" style={styles.secondaryAction}>
+                Change Password
+              </button>
             </div>
           </div>
         </section>
@@ -134,13 +144,18 @@ function SettingsPage() {
                       style={{
                         ...styles.themePreview,
                         background: theme.bg,
-                        borderColor: themeId === theme.id ? theme.accent : colors.border
+                        borderColor: themeId === theme.id ? theme.accent : colors.border,
                       }}
                     >
                       <span style={{ ...styles.themeBar, background: theme.accent }} />
                       {themeId === theme.id ? <span style={styles.themeCheck}>✓</span> : null}
                     </span>
-                    <span style={{ ...styles.themeLabel, fontWeight: themeId === theme.id ? fontWeights.bold : fontWeights.medium }}>
+                    <span
+                      style={{
+                        ...styles.themeLabel,
+                        fontWeight: themeId === theme.id ? fontWeights.bold : fontWeights.medium,
+                      }}
+                    >
                       {theme.label}
                     </span>
                   </button>
@@ -162,7 +177,7 @@ function SettingsPage() {
             </div>
             <div style={styles.row}>
               <div>
-                <p style={styles.rowTitle}>Comments & Replies</p>
+                <p style={styles.rowTitle}>Comments &amp; Replies</p>
                 <p style={styles.rowHint}>Notify when someone replies to your posts</p>
               </div>
               <Toggle value={notifComment} onChange={setNotifComment} />
@@ -178,7 +193,9 @@ function SettingsPage() {
         </section>
 
         <div style={styles.saveRow}>
-          <button type="button" style={styles.saveBtn} onClick={handleSave}>Save Changes</button>
+          <button type="button" style={styles.saveBtn} onClick={handleSave}>
+            Save Changes
+          </button>
           {saved ? <span style={styles.saved}>✓ Changes saved</span> : null}
         </div>
       </section>
@@ -188,131 +205,109 @@ function SettingsPage() {
 
 const styles = {
   page: {
-    minHeight: "calc(100vh - 58px)",
+    minHeight: "calc(100vh - 4rem)",
     background: colors.background,
-    fontFamily: fonts.primary
-  },
-  breadcrumb: {
-    display: "flex",
-    alignItems: "center",
-    gap: "8px",
-    padding: "14px 8vw",
-    background: colors.backgroundLight,
-    borderBottom: `1px solid ${colors.border}`
-  },
-  breadcrumbLink: {
-    color: colors.primary,
-    textDecoration: "none",
-    fontSize: fontSizes.sm,
-    fontWeight: fontWeights.medium
-  },
-  breadcrumbSep: {
-    color: colors.textLight,
-    fontSize: fontSizes.sm
-  },
-  breadcrumbCurrent: {
-    color: colors.textDark,
-    fontSize: fontSizes.sm,
-    fontWeight: fontWeights.semibold
+    fontFamily: fonts.primary,
   },
   content: {
-    maxWidth: "760px",
+    maxWidth: "47.5rem",
     margin: "0 auto",
-    padding: "28px 8vw 44px"
+    padding: "1.75rem 2.5rem 2.75rem",
   },
   title: {
-    margin: "0 0 6px",
+    margin: "0 0 0.375rem",
     color: colors.text,
     fontSize: fontSizes["3xl"],
-    fontWeight: fontWeights.bold
+    fontWeight: fontWeights.bold,
   },
   sub: {
-    margin: "0 0 20px",
+    margin: "0 0 1.25rem",
     color: colors.textMuted,
-    fontSize: fontSizes.sm
+    fontSize: fontSizes.sm,
   },
   section: {
-    marginBottom: "18px"
+    marginBottom: "1.125rem",
   },
   sectionLabel: {
-    margin: "0 0 8px",
+    margin: "0 0 0.5rem",
     color: colors.textLight,
     fontSize: fontSizes.xs,
     fontWeight: fontWeights.bold,
     letterSpacing: "0.09em",
-    textTransform: "uppercase"
+    textTransform: "uppercase",
   },
   card: {
     background: colors.card,
     border: `1px solid ${colors.border}`,
-    borderRadius: "14px",
-    overflow: "hidden"
+    borderRadius: "0.875rem",
+    overflow: "hidden",
   },
   row: {
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: "12px",
-    padding: "14px",
-    borderBottom: `1px solid ${colors.borderLight}`
+    gap: "0.75rem",
+    padding: "0.875rem",
+    borderBottom: `1px solid ${colors.borderLight}`,
   },
   rowTitle: {
     margin: 0,
     color: colors.text,
     fontSize: fontSizes.sm,
-    fontWeight: fontWeights.semibold
+    fontWeight: fontWeights.semibold,
   },
   rowHint: {
     margin: 0,
     color: colors.textMuted,
-    fontSize: fontSizes.xs
+    fontSize: fontSizes.xs,
   },
   input: {
-    width: "220px",
+    width: "13.75rem",
     border: `1px solid ${colors.border}`,
     background: colors.backgroundLight,
     color: colors.text,
-    borderRadius: "9px",
-    padding: "8px 10px",
+    borderRadius: "0.5625rem",
+    padding: "0.5rem 0.625rem",
     fontFamily: fonts.primary,
-    fontSize: fontSizes.sm
+    fontSize: fontSizes.sm,
   },
   secondaryAction: {
     border: `1px solid ${colors.border}`,
     background: colors.backgroundLight,
     color: colors.textDark,
-    borderRadius: "9px",
-    padding: "8px 11px",
+    borderRadius: "0.5625rem",
+    padding: "0.5rem 0.6875rem",
     cursor: "pointer",
     fontWeight: fontWeights.semibold,
-    fontFamily: fonts.primary
+    fontFamily: fonts.primary,
+    fontSize: fontSizes.sm,
   },
   toggle: {
-    width: "44px",
-    height: "24px",
+    width: "2.75rem",
+    height: "1.5rem",
     borderRadius: "999px",
     border: "none",
     cursor: "pointer",
     position: "relative",
-    transition: "background 0.2s"
+    transition: "background 0.2s",
   },
   toggleKnob: {
     position: "absolute",
-    top: "3px",
-    width: "18px",
-    height: "18px",
+    top: "0.1875rem",
+    width: "1.125rem",
+    height: "1.125rem",
     borderRadius: "50%",
     background: colors.card,
-    transition: "left 0.2s"
+    transition: "left 0.2s",
   },
   themeWrap: {
-    padding: "14px"
+    padding: "0.875rem",
   },
   themeGrid: {
     display: "flex",
     flexWrap: "wrap",
-    gap: "10px",
-    marginTop: "10px"
+    gap: "0.625rem",
+    marginTop: "0.625rem",
   },
   themeButton: {
     border: "none",
@@ -320,59 +315,61 @@ const styles = {
     display: "inline-flex",
     flexDirection: "column",
     alignItems: "center",
-    gap: "6px",
+    gap: "0.375rem",
     cursor: "pointer",
     padding: 0,
-    fontFamily: fonts.primary
+    fontFamily: fonts.primary,
   },
   themePreview: {
-    width: "58px",
-    height: "40px",
-    borderRadius: "9px",
+    width: "3.625rem",
+    height: "2.5rem",
+    borderRadius: "0.5625rem",
     border: `2px solid ${colors.border}`,
     position: "relative",
-    overflow: "hidden"
+    overflow: "hidden",
   },
   themeBar: {
     position: "absolute",
-    left: "6px",
-    right: "6px",
-    bottom: "7px",
-    height: "5px",
-    borderRadius: "5px"
+    left: "0.375rem",
+    right: "0.375rem",
+    bottom: "0.4375rem",
+    height: "0.3125rem",
+    borderRadius: "5px",
   },
   themeCheck: {
     position: "absolute",
-    top: "2px",
-    right: "4px",
+    top: "0.125rem",
+    right: "0.25rem",
     color: colors.text,
     fontSize: fontSizes.xs,
-    fontWeight: fontWeights.bold
+    fontWeight: fontWeights.bold,
   },
   themeLabel: {
     color: colors.textDark,
-    fontSize: fontSizes.xs
+    fontSize: fontSizes.xs,
   },
   saveRow: {
     display: "flex",
     alignItems: "center",
-    gap: "12px"
+    gap: "0.75rem",
+    marginTop: "1.25rem",
   },
   saveBtn: {
     border: "none",
     background: colors.primary,
     color: colors.card,
-    borderRadius: "10px",
-    padding: "10px 20px",
+    borderRadius: "0.625rem",
+    padding: "0.625rem 1.25rem",
     cursor: "pointer",
     fontWeight: fontWeights.bold,
-    fontFamily: fonts.primary
+    fontFamily: fonts.primary,
+    fontSize: fontSizes.sm,
   },
   saved: {
     color: colors.primary,
     fontSize: fontSizes.sm,
-    fontWeight: fontWeights.semibold
-  }
+    fontWeight: fontWeights.semibold,
+  },
 };
 
 export default SettingsPage;
