@@ -1,7 +1,17 @@
-from fastapi import FastAPI, HTTPException
+import json
+import os
+from pathlib import Path
+
+from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(title="ReCraft API", version="0.1.0")
+try:
+    from supabase import create_client
+except ImportError:  # Supabase is optional for local fallback mode.
+    create_client = None
+
+
+app = FastAPI(title="ReCraft API", version="0.2.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -14,70 +24,239 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-BLUEPRINTS = [
-    {
-        "id": 1,
-        "title": "Geometric Wall Shelf",
-        "materials": "Cardboard, Tape, Paint",
-        "description": "Turn old cardboard into a geometric shelf for lightweight decor pieces.",
-        "image": "https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1200&q=80",
-        "headerBg": "#cfe7d8",
-        "category": "Home Decor",
-        "difficulty": "Easy",
-        "time": "2 hrs",
-        "builds": 42,
-        "materialItems": ["Corrugated cardboard", "Strong tape", "Acrylic paint", "Ruler"],
-        "steps": [
-            {
-                "title": "Measure and cut panels",
-                "description": "Cut equal cardboard pieces for vertical dividers and shelf bases.",
-                "image": "https://images.unsplash.com/photo-1582582494700-1f77f3f2f31c?auto=format&fit=crop&w=1200&q=80",
-            },
-            {
-                "title": "Build frame modules",
-                "description": "Tape each module and reinforce corners with extra folded strips.",
-                "image": "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1200&q=80",
-            },
-            {
-                "title": "Join and paint",
-                "description": "Assemble modules into one structure and paint two coats.",
-                "image": "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1200&q=80",
-            },
-        ],
-        "tips": ["Double-layer base shelves for strength", "Seal with clear coat for durability"],
-    },
-    {
-        "id": 2,
-        "title": "Vertical Herb Garden",
-        "materials": "Plastic Bottles, Soil",
-        "description": "Reuse bottles to create a compact wall garden for herbs and greens.",
-        "image": "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1200&q=80",
-        "headerBg": "#d8eee3",
-        "category": "Gardening",
-        "difficulty": "Medium",
-        "time": "4 hrs",
-        "builds": 89,
-        "materialItems": ["Plastic bottles", "Potting soil", "Seeds", "Twine"],
-        "steps": [
-            {
-                "title": "Prepare bottle planters",
-                "description": "Clean bottles, cut windows, and punch drainage holes.",
-                "image": "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1200&q=80",
-            },
-            {
-                "title": "Mount rows",
-                "description": "Thread twine through each planter and hang in vertical rows.",
-                "image": "https://images.unsplash.com/photo-1492496913980-501348b61469?auto=format&fit=crop&w=1200&q=80",
-            },
-            {
-                "title": "Fill and plant",
-                "description": "Add soil, seeds, and water from top to let moisture flow down.",
-                "image": "https://images.unsplash.com/photo-1463123081488-789f998ac9c4?auto=format&fit=crop&w=1200&q=80",
-            },
-        ],
-        "tips": ["Place in direct morning light", "Use mint in separate container"],
-    },
-]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+SEED_PATH = PROJECT_ROOT / "public" / "data" / "blueprints.seed.json"
+
+DIFFICULTY_RANK = {"Easy": 1, "Medium": 2, "Hard": 3}
+MATERIAL_KEYWORDS = {
+    "cardboard": "Cardboard",
+    "box": "Cardboard",
+    "paper": "Paper",
+    "magazine": "Magazine Paper",
+    "newspaper": "Newspaper",
+    "glass": "Glass Jar",
+    "jar": "Glass Jar",
+    "bottle": "Plastic Bottle",
+    "plastic": "Plastic Bottle",
+    "denim": "Old Denim",
+    "jeans": "Old Denim",
+    "tin": "Tin Can",
+    "can": "Tin Can",
+    "cork": "Wine Cork",
+    "wood": "Scrap Wood",
+    "fabric": "Fabric Scrap",
+    "shirt": "Old T-Shirt",
+}
+
+
+def load_seed_blueprints():
+    with SEED_PATH.open("r", encoding="utf-8") as seed_file:
+        return json.load(seed_file)
+
+
+def get_supabase_client():
+    if create_client is None:
+        return None
+
+    url = os.getenv("SUPABASE_URL") or os.getenv("REACT_APP_SUPABASE_URL")
+    key = (
+        os.getenv("SUPABASE_SERVICE_ROLE_KEY")
+        or os.getenv("SUPABASE_ANON_KEY")
+        or os.getenv("REACT_APP_SUPABASE_ANON_KEY")
+    )
+
+    if not url or not key:
+        return None
+
+    return create_client(url, key)
+
+
+def list_blueprints_from_supabase():
+    client = get_supabase_client()
+    if client is None:
+        return None
+
+    try:
+        result = client.table("blueprints").select("*").execute()
+        return result.data or None
+    except Exception:
+        return None
+
+
+def normalize_list(value):
+    if value is None:
+        return []
+    if isinstance(value, list):
+        return [str(item).strip() for item in value if str(item).strip()]
+    if isinstance(value, str):
+        return [item.strip() for item in value.split(",") if item.strip()]
+    return []
+
+
+def normalize_blueprint(row):
+    materials = normalize_list(row.get("materials"))
+    tools = normalize_list(row.get("tools"))
+    tags = normalize_list(row.get("tags"))
+    steps = row.get("steps") or []
+    tips = row.get("tips") or row.get("safety_notes") or row.get("safetyNotes") or []
+    estimated_minutes = row.get("estimated_time_minutes") or row.get("estimatedTimeMinutes") or 60
+    source_name = row.get("source_name") or row.get("sourceName") or "ReCraft"
+    source_url = row.get("source_url") or row.get("sourceUrl") or ""
+    thumbnail_url = row.get("thumbnail_url") or row.get("thumbnailUrl") or row.get("image") or ""
+    safety_notes = normalize_list(row.get("safety_notes") or row.get("safetyNotes"))
+    instructions_mode = row.get("instructions_mode") or row.get("instructionsMode") or "external_link"
+
+    return {
+        "id": int(row.get("id")),
+        "title": row.get("title", "Untitled blueprint"),
+        "summary": row.get("summary") or row.get("description") or "",
+        "description": row.get("summary") or row.get("description") or "",
+        "category": row.get("category") or "General",
+        "difficulty": row.get("difficulty") or "Easy",
+        "materials": materials,
+        "materialItems": materials,
+        "tools": tools,
+        "tags": tags,
+        "estimatedTimeMinutes": int(estimated_minutes),
+        "estimated_time_minutes": int(estimated_minutes),
+        "time": f"{int(estimated_minutes)} min",
+        "safetyNotes": safety_notes,
+        "safety_notes": safety_notes,
+        "sourceName": source_name,
+        "source_name": source_name,
+        "sourceUrl": source_url,
+        "source_url": source_url,
+        "sourceLicense": row.get("source_license") or row.get("sourceLicense") or "",
+        "source_license": row.get("source_license") or row.get("sourceLicense") or "",
+        "thumbnailUrl": thumbnail_url,
+        "thumbnail_url": thumbnail_url,
+        "image": thumbnail_url,
+        "instructionsMode": instructions_mode,
+        "instructions_mode": instructions_mode,
+        "steps": steps if instructions_mode == "native" else [],
+        "tips": tips,
+        "builds": int(row.get("builds") or 0),
+        "headerBg": row.get("header_bg") or row.get("headerBg") or "#ede3bd",
+    }
+
+
+def get_blueprint_source():
+    rows = list_blueprints_from_supabase()
+    if rows is None:
+        rows = load_seed_blueprints()
+    return [normalize_blueprint(row) for row in rows]
+
+
+def split_terms(value):
+    return [
+        item.strip().lower()
+        for chunk in str(value or "").split(",")
+        for item in chunk.split()
+        if item.strip()
+    ]
+
+
+def searchable_blob(blueprint):
+    return " ".join(
+        [
+            blueprint["title"],
+            blueprint["summary"],
+            blueprint["category"],
+            blueprint["difficulty"],
+            blueprint["sourceName"],
+            " ".join(blueprint["materials"]),
+            " ".join(blueprint["tools"]),
+            " ".join(blueprint["tags"]),
+        ]
+    ).lower()
+
+
+def match_blueprint(blueprint, q, materials, category, difficulty, source, time_max):
+    blob = searchable_blob(blueprint)
+    match_reasons = []
+
+    q_terms = split_terms(q)
+    material_terms = split_terms(materials)
+
+    if q_terms and not any(term in blob for term in q_terms):
+        return None
+    if q_terms:
+        match_reasons.append(f"Matches search: {', '.join(q_terms[:3])}")
+
+    if material_terms and not any(term in blob for term in material_terms):
+        return None
+    if material_terms:
+        matched = [term for term in material_terms if term in blob]
+        match_reasons.append(f"Uses material: {', '.join(matched[:3] or material_terms[:3])}")
+
+    if category and category != "All" and blueprint["category"].lower() != category.lower():
+        return None
+    if category and category != "All":
+        match_reasons.append(f"Category: {blueprint['category']}")
+
+    if difficulty and difficulty != "All" and blueprint["difficulty"].lower() != difficulty.lower():
+        return None
+    if difficulty and difficulty != "All":
+        match_reasons.append(f"Difficulty: {blueprint['difficulty']}")
+
+    if source and source != "All" and blueprint["sourceName"].lower() != source.lower():
+        return None
+    if source and source != "All":
+        match_reasons.append(f"Source: {blueprint['sourceName']}")
+
+    if time_max is not None and blueprint["estimatedTimeMinutes"] > time_max:
+        return None
+    if time_max is not None:
+        match_reasons.append(f"Under {time_max} min")
+
+    if not match_reasons:
+        match_reasons.append("Curated for upcycling discovery")
+
+    return {**blueprint, "matchReasons": match_reasons}
+
+
+def sort_blueprints(blueprints, sort):
+    if sort == "quickest":
+        return sorted(blueprints, key=lambda item: item["estimatedTimeMinutes"])
+    if sort == "difficulty":
+        return sorted(blueprints, key=lambda item: DIFFICULTY_RANK.get(item["difficulty"], 9))
+    if sort == "source":
+        return sorted(blueprints, key=lambda item: (item["sourceName"], item["title"]))
+    if sort == "name":
+        return sorted(blueprints, key=lambda item: item["title"])
+
+    return sorted(
+        blueprints,
+        key=lambda item: (
+            -len(item.get("matchReasons", [])),
+            item["estimatedTimeMinutes"],
+            item["title"],
+        ),
+    )
+
+
+def fallback_detect_materials(filename, content):
+    haystack = filename.lower()
+    detected = []
+
+    for keyword, label in MATERIAL_KEYWORDS.items():
+        if keyword in haystack and label not in detected:
+            detected.append(label)
+
+    if not detected:
+        size = len(content)
+        if size % 5 == 0:
+            detected = ["Cardboard", "Plastic Bottle"]
+        elif size % 3 == 0:
+            detected = ["Glass Jar", "Tin Can"]
+        else:
+            detected = ["Cardboard", "Glass Jar"]
+
+    return [
+        {"label": label, "confidence": max(0.52, 0.86 - index * 0.11)}
+        for index, label in enumerate(detected[:4])
+    ]
+
 
 GALLERY_POSTS = [
     {
@@ -85,10 +264,10 @@ GALLERY_POSTS = [
         "user": "Maya R.",
         "avatar": "MR",
         "avatarBg": "#d8f3dc",
-        "blueprint": "Geometric Wall Shelf",
+        "blueprint": "Cardboard Wall Shelf",
         "category": "Home Decor",
         "afterImg": "https://images.unsplash.com/photo-1493666438817-866a91353ca9?auto=format&fit=crop&w=1200&q=80",
-        "caption": "Built this shelf from shipping boxes and matte paint. Super light and sturdy.",
+        "caption": "Built a lightweight shelf from shipping boxes and paint.",
         "likes": 84,
         "ecoPoints": 120,
         "verified": True,
@@ -96,7 +275,6 @@ GALLERY_POSTS = [
         "galleryImages": [
             "https://images.unsplash.com/photo-1493666438817-866a91353ca9?auto=format&fit=crop&w=1200&q=80",
             "https://images.unsplash.com/photo-1484101403633-562f891dc89a?auto=format&fit=crop&w=1200&q=80",
-            "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80",
         ],
     },
     {
@@ -104,7 +282,7 @@ GALLERY_POSTS = [
         "user": "Carlos T.",
         "avatar": "CT",
         "avatarBg": "#dbeafe",
-        "blueprint": "Vertical Herb Garden",
+        "blueprint": "Plastic Bottle Herb Garden",
         "category": "Gardening",
         "afterImg": "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1200&q=80",
         "caption": "Bottle garden outside my kitchen window. Basil and mint are growing fast.",
@@ -115,7 +293,6 @@ GALLERY_POSTS = [
         "galleryImages": [
             "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1200&q=80",
             "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1200&q=80",
-            "https://images.unsplash.com/photo-1492496913980-501348b61469?auto=format&fit=crop&w=1200&q=80",
         ],
     },
 ]
@@ -123,25 +300,38 @@ GALLERY_POSTS = [
 
 @app.get("/health")
 def health_check():
-    return {"status": "ok"}
+    return {"status": "ok", "blueprints": len(load_seed_blueprints())}
 
 
 @app.get("/api/v1/featured-blueprints")
 def featured_blueprints():
-    return BLUEPRINTS[:3]
+    return get_blueprint_source()[:6]
 
 
 @app.get("/api/v1/blueprints")
-def list_blueprints():
-    return BLUEPRINTS
+def list_blueprints(
+    q: str | None = Query(default=None),
+    materials: str | None = Query(default=None),
+    category: str | None = Query(default=None),
+    difficulty: str | None = Query(default=None),
+    source: str | None = Query(default=None),
+    timeMax: int | None = Query(default=None),
+    sort: str = Query(default="recommended"),
+):
+    matched = []
+    for blueprint in get_blueprint_source():
+        result = match_blueprint(blueprint, q, materials, category, difficulty, source, timeMax)
+        if result:
+            matched.append(result)
+    return sort_blueprints(matched, sort)
 
 
 @app.get("/api/v1/blueprints/{blueprint_id}")
 def get_blueprint(blueprint_id: int):
-    blueprint = next((b for b in BLUEPRINTS if b["id"] == blueprint_id), None)
+    blueprint = next((item for item in get_blueprint_source() if item["id"] == blueprint_id), None)
     if not blueprint:
         raise HTTPException(status_code=404, detail="Blueprint not found")
-    return blueprint
+    return {**blueprint, "matchReasons": ["Opened from blueprint catalog"]}
 
 
 @app.get("/api/v1/gallery-posts")
@@ -165,6 +355,22 @@ def recent_posts():
             "author": post["user"],
             "project": post["blueprint"],
             "likes": post["likes"],
+            "afterImg": post["afterImg"],
         }
         for post in GALLERY_POSTS[:4]
     ]
+
+
+@app.post("/api/v1/scan")
+async def scan_materials(file: UploadFile = File(...)):
+    if not file.content_type or not file.content_type.startswith("image/"):
+        raise HTTPException(status_code=400, detail="Upload an image file to scan.")
+
+    content = await file.read()
+    if not content:
+        raise HTTPException(status_code=400, detail="Uploaded image is empty.")
+
+    return {
+        "materials": fallback_detect_materials(file.filename or "upload", content),
+        "source": "fallback",
+    }

@@ -1,7 +1,32 @@
 /**
- * ReCraft Global Styles
- * CSS reset and base typography matching recraft_full_landing.html
+ * ReCraft Block UI global layer.
+ * This gives the app a minimal voxel feel while keeping all routes readable.
  */
+
+:root {
+  --rc-bg: #d6d0aa;
+  --rc-card: #f7f0d2;
+  --rc-panel: #ede3bd;
+  --rc-ink: #173522;
+  --rc-muted: #405543;
+  --rc-border: #2b2418;
+  --rc-border-soft: #6d5f3f;
+  --rc-green: #2f7a4f;
+  --rc-accent: #c88a3a;
+  --rc-shadow: 4px 4px 0 #2b2418;
+  --rc-shadow-small: 3px 3px 0 #2b2418;
+  --rc-radius: 2px;
+  --rc-display: "Lucida Console", "Courier New", monospace;
+  --rc-body: "Segoe UI", "Trebuchet MS", Arial, sans-serif;
+}
+
+@font-face {
+  font-family: "UpheavalTTBRK";
+  src: url("./assets/typefaces/upheaval/upheaval-tt-brk.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 *,
 *::before,
@@ -16,27 +41,18 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Responsive base font-size: scales from 15px on mobile to 20px on desktop */
 body {
-  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--rc-body);
   font-size: 15px;
   line-height: 1.5;
-  color: #1a1a1a;
-  background: #f0f9f4;
+  color: var(--rc-ink);
+  background:
+    linear-gradient(90deg, rgba(43, 36, 24, 0.04) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(43, 36, 24, 0.04) 1px, transparent 1px),
+    var(--rc-bg);
+  background-size: 24px 24px;
   margin: 0;
   padding: 0;
-}
-
-@media (min-width: 768px) {
-  body {
-    font-size: 17px;
-  }
-}
-
-@media (min-width: 1400px) {
-  body {
-    font-size: 20px;
-  }
 }
 
 img,
@@ -49,6 +65,94 @@ a {
   color: inherit;
 }
 
-button {
+h1,
+h2,
+h3,
+.rc-display {
+  font-family: var(--rc-display) !important;
+  letter-spacing: 0 !important;
+  text-transform: uppercase;
+}
+
+button,
+input,
+textarea,
+select {
   font-family: inherit;
+}
+
+button,
+select,
+input,
+textarea,
+a[style*="background"] {
+  border-radius: var(--rc-radius) !important;
+}
+
+[style*="borderRadius"],
+[style*="border-radius"] {
+  border-radius: var(--rc-radius) !important;
+}
+
+article[style],
+aside[style],
+[style*="boxShadow"],
+[style*="box-shadow"] {
+  box-shadow: var(--rc-shadow) !important;
+}
+
+button[style],
+a[style*="button"],
+a[style*="background"] {
+  box-shadow: var(--rc-shadow-small);
+}
+
+button:hover,
+a[style*="background"]:hover {
+  transform: translate(-1px, -1px);
+}
+
+input,
+textarea,
+select {
+  border: 2px solid var(--rc-border-soft) !important;
+  background: var(--rc-card) !important;
+  color: var(--rc-ink) !important;
+}
+
+button {
+  border-width: 2px !important;
+}
+
+::selection {
+  background: var(--rc-accent);
+  color: white;
+}
+
+@media (max-width: 900px) {
+  .rc-blueprint-search-grid,
+  .rc-blueprint-content-grid,
+  .rc-blueprint-detail-hero,
+  .rc-blueprint-detail-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .rc-blueprint-sidebar,
+  .rc-blueprint-detail-aside {
+    position: static !important;
+  }
+
+  .rc-blueprint-toolbar {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .rc-blueprint-content-grid,
+  .rc-blueprint-detail-grid,
+  .rc-blueprint-detail-hero {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
 }

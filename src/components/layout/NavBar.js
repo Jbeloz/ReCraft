@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { clearUser, loadUser, syncUserFromSession } from "../../api/users";
 import { colors } from "../../assets/palette";
-import { fonts, fontWeights, fontSizes, letterSpacing } from "../../assets/fonts";
+import { fonts, fontWeights, fontSizes } from "../../assets/fonts";
+import BrandLogo from "../brand/BrandLogo";
 
 const NAV_LINKS = [
   { label: "Gallery", to: "/gallery" },
@@ -13,9 +14,7 @@ const NAV_LINKS = [
 const NAV_HEIGHT = "56px";
 const NAV_PADDING_DESKTOP = "0 40px";
 const NAV_PADDING_MOBILE = "0 16px";
-const BTN_RADIUS = "30px";
 const TRANSITION_FAST = "150ms ease";
-
 const CSS_ID = "recraft-navbar-responsive";
 
 function injectResponsiveCSS() {
@@ -26,8 +25,8 @@ function injectResponsiveCSS() {
   style.textContent = `
     .rc-navbar .rc-hamburger { display: none; }
     .rc-navbar .rc-nav-links { display: flex !important; }
-
     @media (max-width: 768px) {
+      .rc-navbar .rc-hamburger { display: flex !important; }
       .rc-navbar .rc-nav-inner { padding: ${NAV_PADDING_MOBILE} !important; }
       .rc-navbar .rc-nav-links {
         position: absolute;
@@ -35,11 +34,11 @@ function injectResponsiveCSS() {
         left: 0;
         right: 0;
         flex-direction: column;
-        background: #fff;
-        border-bottom: 0.5px solid #d4ede1;
+        background: ${colors.card};
+        border-bottom: 2px solid ${colors.borderDark};
         padding: 8px 16px;
         gap: 4px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 6px 0 rgba(31, 27, 20, 0.35);
       }
       .rc-navbar .rc-nav-links.rc-nav-links--closed {
         display: none !important;
@@ -49,8 +48,17 @@ function injectResponsiveCSS() {
       }
     }
 
-    @media (max-width: 640px) {
-      .rc-navbar .rc-hamburger { display: flex !important; }
+    @media (max-width: 560px) {
+      .rc-navbar .rc-brand-logo .rc-brand-logo-mark {
+        font-size: 1.75rem !important;
+      }
+      .rc-navbar .rc-auth-actions {
+        gap: 6px !important;
+      }
+      .rc-navbar .rc-auth-actions a {
+        padding: 7px 9px !important;
+        font-size: 0.68rem !important;
+      }
     }
   `;
   document.head.appendChild(style);
@@ -71,7 +79,14 @@ function UserDropdown({ user, onSignOut }) {
   }, []);
 
   const level = Math.max(1, Math.floor((user.ecoPoints || 0) / 100) + 1);
-  const initials = user.initials || user.name?.split(" ").map((n) => n[0]).join("").toUpperCase() || "U";
+  const initials =
+    user.initials ||
+    user.name
+      ?.split(" ")
+      .map((namePart) => namePart[0])
+      .join("")
+      .toUpperCase() ||
+    "U";
 
   return (
     <div style={styles.dropdownWrap} ref={ref} className="rc-user-dropdown">
@@ -87,17 +102,19 @@ function UserDropdown({ user, onSignOut }) {
           <span style={styles.userName}>{user.name}</span>
           <span style={styles.levelBadge}>Lvl {level}</span>
         </div>
-        <span style={{ ...styles.chevron, transform: open ? "rotate(180deg)" : "rotate(0deg)" }}>▾</span>
+        <span style={{ ...styles.chevron, transform: open ? "rotate(180deg)" : "rotate(0deg)" }}>
+          v
+        </span>
       </button>
 
       {open && (
         <div style={styles.dropdownMenu}>
           <Link to="/profile" style={styles.dropdownItem} onClick={() => setOpen(false)}>
-            <span style={styles.itemIcon}>👤</span>
+            <span style={styles.itemIcon}>P</span>
             My Profile
           </Link>
           <Link to="/settings" style={styles.dropdownItem} onClick={() => setOpen(false)}>
-            <span style={styles.itemIcon}>⚙️</span>
+            <span style={styles.itemIcon}>S</span>
             Settings
           </Link>
           <div style={styles.dropdownDivider} />
@@ -109,7 +126,7 @@ function UserDropdown({ user, onSignOut }) {
               onSignOut();
             }}
           >
-            <span style={styles.itemIcon}>🚪</span>
+            <span style={styles.itemIcon}>X</span>
             Sign Out
           </button>
         </div>
@@ -166,8 +183,8 @@ function NavBar() {
   return (
     <header style={styles.navWrap} className="rc-navbar">
       <div style={styles.navInner} className="rc-nav-inner">
-        <Link to="/" style={styles.brand} aria-label="ReCraft Home">
-          Re<span style={styles.brandAccent}>Craft</span>
+        <Link to="/" style={styles.brand} className="rc-brand-logo" aria-label="ReCraft Home">
+          <BrandLogo size="nav" />
         </Link>
 
         <button
@@ -197,12 +214,12 @@ function NavBar() {
               }}
               onMouseEnter={(e) => {
                 if (!isActive(link.to)) {
-                  e.currentTarget.style.color = colors.primary;
+                  e.currentTarget.style.color = colors.brandDeep;
                 }
               }}
               onMouseLeave={(e) => {
                 if (!isActive(link.to)) {
-                  e.currentTarget.style.color = "#444";
+                  e.currentTarget.style.color = colors.textMuted;
                 }
               }}
             >
@@ -214,11 +231,11 @@ function NavBar() {
         {user ? (
           <UserDropdown user={user} onSignOut={handleSignOut} />
         ) : (
-          <div style={styles.authActions}>
+          <div style={styles.authActions} className="rc-auth-actions">
             <Link
               to="/auth"
               style={styles.loginBtn}
-              onMouseEnter={(e) => (e.currentTarget.style.background = "#f0f0f0")}
+              onMouseEnter={(e) => (e.currentTarget.style.background = colors.background)}
               onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
             >
               Log In
@@ -226,8 +243,8 @@ function NavBar() {
             <Link
               to="/auth"
               style={styles.signupBtn}
-              onMouseEnter={(e) => (e.currentTarget.style.background = "#e08f2e")}
-              onMouseLeave={(e) => (e.currentTarget.style.background = "#f5a23c")}
+              onMouseEnter={(e) => (e.currentTarget.style.background = colors.warmAccentDark)}
+              onMouseLeave={(e) => (e.currentTarget.style.background = colors.warmAccent)}
             >
               Sign Up Free
             </Link>
@@ -241,8 +258,8 @@ function NavBar() {
 const styles = {
   navWrap: {
     height: NAV_HEIGHT,
-    background: "#fff",
-    borderBottom: "0.5px solid #d4ede1",
+    background: colors.card,
+    borderBottom: `0.5px solid ${colors.border}`,
     position: "sticky",
     top: 0,
     zIndex: 100,
@@ -258,15 +275,10 @@ const styles = {
   },
   brand: {
     textDecoration: "none",
-    fontSize: "18px",
-    fontWeight: fontWeights.extrabold,
-    color: "#1a1a1a",
-    letterSpacing: letterSpacing.tight,
-    fontFamily: fonts.primary,
+    display: "inline-flex",
+    alignItems: "center",
+    position: "relative",
     flexShrink: 0,
-  },
-  brandAccent: {
-    color: "#0F6E56",
   },
   hamburger: {
     flexDirection: "column",
@@ -283,7 +295,7 @@ const styles = {
     display: "block",
     width: "20px",
     height: "2px",
-    background: "#1a1a1a",
+    background: colors.black,
     borderRadius: "1px",
     transition: `transform ${TRANSITION_FAST}`,
   },
@@ -294,14 +306,14 @@ const styles = {
   },
   navLink: {
     textDecoration: "none",
-    color: "#444",
+    color: colors.textMuted,
     fontSize: fontSizes.sm,
     fontWeight: fontWeights.medium,
     fontFamily: fonts.primary,
     transition: `color ${TRANSITION_FAST}`,
   },
   navLinkActive: {
-    color: colors.primary,
+    color: colors.brandDeep,
     fontWeight: fontWeights.semibold,
   },
   authActions: {
@@ -312,28 +324,28 @@ const styles = {
   },
   loginBtn: {
     textDecoration: "none",
-    borderRadius: BTN_RADIUS,
+    borderRadius: "2px",
     padding: "7px 16px",
-    fontSize: "12px",
+    fontSize: fontSizes.xs,
     fontWeight: fontWeights.semibold,
-    border: "1.5px solid #1a1a1a",
+    border: `2px solid ${colors.black}`,
     background: "transparent",
-    color: "#1a1a1a",
-    fontFamily: fonts.primary,
+    color: colors.black,
+    fontFamily: fonts.display,
     cursor: "pointer",
     transition: `background ${TRANSITION_FAST}`,
     whiteSpace: "nowrap",
   },
   signupBtn: {
     textDecoration: "none",
-    borderRadius: BTN_RADIUS,
+    borderRadius: "2px",
     padding: "7px 16px",
-    fontSize: "12px",
+    fontSize: fontSizes.xs,
     fontWeight: fontWeights.semibold,
-    background: "#f5a23c",
+    background: colors.warmAccent,
     color: "#fff",
     border: "none",
-    fontFamily: fonts.primary,
+    fontFamily: fonts.display,
     cursor: "pointer",
     transition: `background ${TRANSITION_FAST}`,
     whiteSpace: "nowrap",
@@ -357,7 +369,7 @@ const styles = {
     width: "2rem",
     height: "2rem",
     borderRadius: "50%",
-    background: "linear-gradient(145deg, #61bf8f 0%, #2f7a57 100%)",
+    background: `linear-gradient(145deg, ${colors.primaryLight} 0%, ${colors.primary} 100%)`,
     color: "#fff",
     fontSize: fontSizes.xs,
     fontWeight: fontWeights.bold,
@@ -375,12 +387,12 @@ const styles = {
   userName: {
     fontSize: fontSizes.sm,
     fontWeight: fontWeights.semibold,
-    color: "#1a1a1a",
+    color: colors.black,
   },
   levelBadge: {
     fontSize: fontSizes.xxs,
     fontWeight: fontWeights.bold,
-    color: colors.primary,
+    color: colors.brandDeep,
   },
   chevron: {
     fontSize: "0.7rem",
@@ -395,7 +407,7 @@ const styles = {
     width: "12rem",
     background: colors.card,
     border: `1px solid ${colors.border}`,
-    borderRadius: "0.75rem",
+    borderRadius: "8px",
     boxShadow: "0 0.5rem 1.5rem rgba(0, 0, 0, 0.12)",
     padding: "0.375rem",
     zIndex: 200,
@@ -410,7 +422,7 @@ const styles = {
     fontSize: fontSizes.sm,
     fontWeight: fontWeights.medium,
     fontFamily: fonts.primary,
-    borderRadius: "0.5rem",
+    borderRadius: "8px",
     transition: `background ${TRANSITION_FAST}`,
   },
   dropdownItemDanger: {
@@ -425,7 +437,7 @@ const styles = {
     fontSize: fontSizes.sm,
     fontWeight: fontWeights.medium,
     fontFamily: fonts.primary,
-    borderRadius: "0.5rem",
+    borderRadius: "8px",
     cursor: "pointer",
     textAlign: "left",
     transition: `background ${TRANSITION_FAST}`,
@@ -436,9 +448,11 @@ const styles = {
     margin: "0.25rem 0",
   },
   itemIcon: {
-    fontSize: fontSizes.base,
     width: "1.25rem",
     textAlign: "center",
+    color: colors.brandDeep,
+    fontSize: fontSizes.xs,
+    fontWeight: fontWeights.bold,
   },
 };
 

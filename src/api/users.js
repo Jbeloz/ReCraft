@@ -171,3 +171,64 @@ export async function clearUser() {
   }
   localStorage.removeItem(USER_KEY);
 }
+
+export async function addEcoPoints(points) {
+  const amount = Math.max(0, Number(points || 0));
+  const currentUser = loadUser();
+
+  if (!amount) {
+    return currentUser;
+  }
+
+  if (hasSupabaseConfig && supabase) {
+    const userRes = await supabase.auth.getUser();
+    const authUser = userRes.data?.user;
+
+    if (!authUser) {
+      throw new Error("User is not authenticated");
+    }
+
+    const profileRes = await supabase
+      .from("profiles")
+      .select("*")
+      .eq("id", authUser.id)
+      .single();
+
+    const currentPoints = Number(profileRes.data?.eco_points || 0);
+    const nextPoints = currentPoints + amount;
+
+    const updateRes = await supabase
+      .from("profiles")
+      .upsert(
+        {
+          id: authUser.id,
+          email: authUser.email,
+          name: profileRes.data?.name || authUser.user_metadata?.name || authUser.email?.split("@")[0] || "Maker",
+          eco_points: nextPoints,
+        },
+        { onConflict: "id" }
+      )
+      .select()
+      .single();
+
+    if (updateRes.error) {
+      throw updateRes.error;
+    }
+
+    const user = mapUser(authUser, updateRes.data);
+    localStorage.setItem(USER_KEY, JSON.stringify(user));
+    return user;
+  }
+
+  if (!currentUser) {
+    throw new Error("User is not authenticated");
+  }
+
+  const updated = {
+    ...currentUser,
+    ecoPoints: Number(currentUser.ecoPoints || 0) + amount,
+  };
+  updated.level = Math.max(1, Math.floor(updated.ecoPoints / 100) + 1);
+  localStorage.setItem(USER_KEY, JSON.stringify(updated));
+  return updated;
+}

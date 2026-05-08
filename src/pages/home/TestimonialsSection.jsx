@@ -1,18 +1,20 @@
 import React from "react";
+import { colors } from "../../assets/palette";
 import { fonts, fontSizes, fontWeights, typographyPresets } from "../../assets/fonts";
+import { blockTheme } from "../../assets/styleHelpers";
 
 const TESTIMONIALS = [
   {
-    quote: "I had a pile of wine corks for years. Within 10 minutes I had a blueprint for a bath mat — came out amazing.",
+    quote: "I had a pile of wine corks for years. Within 10 minutes I had a blueprint for a bath mat.",
     initials: "JL",
     name: "Jess L.",
-    sub: "Textile Tech badge · Manila",
+    sub: "Textile Tech badge, Manila",
   },
   {
-    quote: "The scan feature is wild. Just pointed at my pile of stuff and it gave me 6 project ideas instantly. Already at 800 Eco-Points!",
+    quote: "The scan flow is fast. I pointed it at my pile of materials and got project ideas instantly.",
     initials: "MR",
     name: "Marco R.",
-    sub: "Glass Guardian badge · Cebu",
+    sub: "Glass Guardian badge, Cebu",
   },
 ];
 
@@ -23,8 +25,8 @@ function TestimonialsSection() {
         <span style={styles.sectionTag}>COMMUNITY LOVE</span>
         <h2 style={styles.sectionTitle}>What crafters are saying</h2>
         <div style={styles.grid}>
-          {TESTIMONIALS.map((item, index) => (
-            <article key={index} style={styles.card}>
+          {TESTIMONIALS.map((item) => (
+            <article key={item.name} style={styles.card}>
               <p style={styles.quote}>"{item.quote}"</p>
               <div style={styles.cardFoot}>
                 <div style={styles.avatar}>{item.initials}</div>
@@ -44,7 +46,7 @@ function TestimonialsSection() {
 const styles = {
   sectionAlt: {
     width: "100%",
-    background: "#fff",
+    background: colors.backgroundLight,
     padding: "44px 0",
   },
   inner: {
@@ -67,14 +69,15 @@ const styles = {
     gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
   },
   card: {
-    background: "#fff",
-    border: "0.5px solid #d4ede1",
-    borderRadius: "14px",
+    background: colors.card,
+    border: blockTheme.border,
+    borderRadius: blockTheme.radius,
+    boxShadow: blockTheme.shadow,
     padding: "16px",
   },
   quote: {
     margin: "0 0 12px",
-    color: "#333",
+    color: colors.textDark,
     fontSize: fontSizes.xs,
     lineHeight: 1.7,
     fontStyle: "italic",
@@ -88,26 +91,27 @@ const styles = {
   avatar: {
     width: "30px",
     height: "30px",
-    borderRadius: "50%",
-    background: "#9FE1CB",
+    borderRadius: blockTheme.radius,
+    border: blockTheme.borderSoft,
+    background: colors.mint,
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
     fontSize: fontSizes.xs,
     fontWeight: fontWeights.bold,
-    color: "#085041",
+    color: colors.brandDeep,
     flexShrink: 0,
     fontFamily: fonts.primary,
   },
   authorName: {
     fontSize: fontSizes.xs,
     fontWeight: fontWeights.bold,
-    color: "#1a1a1a",
+    color: colors.black,
     fontFamily: fonts.primary,
   },
   authorSub: {
     fontSize: fontSizes.xxs,
-    color: "#888",
+    color: colors.textLight,
     fontFamily: fonts.primary,
   },
 };

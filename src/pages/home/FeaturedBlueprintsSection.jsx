@@ -2,7 +2,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { colors } from "../../assets/palette";
 import { fonts, fontSizes, fontWeights, typographyPresets } from "../../assets/fonts";
-import heroImage from "../../assets/images/hero-recycled.jpg";
+import { blockTheme, createButtonStyle } from "../../assets/styleHelpers";
+import heroImage from "../../assets/images/hero-voxel-recraft.png";
 
 const TRANSITION_FAST = "150ms ease";
 
@@ -11,8 +12,8 @@ function FeaturedBlueprintsSection({ blueprints }) {
     return (
       <section style={styles.section}>
         <div style={styles.inner}>
-          <span style={styles.sectionTag}>FEATURED BLUEPRINTS</span>
-          <h2 style={styles.sectionTitle}>Trending this week</h2>
+          <span style={styles.sectionTag}>CURATED BLUEPRINTS</span>
+          <h2 style={styles.sectionTitle}>Start with useful matches</h2>
           <p style={styles.emptyText}>No featured blueprints yet.</p>
         </div>
       </section>
@@ -24,9 +25,9 @@ function FeaturedBlueprintsSection({ blueprints }) {
       <div style={styles.inner}>
         <div style={styles.sectionHeader}>
           <div>
-            <span style={styles.sectionTag}>FEATURED BLUEPRINTS</span>
-            <h2 style={styles.sectionTitle}>Trending this week</h2>
-            <p style={styles.sectionSub}>Community favorites from recycled materials</p>
+            <span style={styles.sectionTag}>CURATED BLUEPRINTS</span>
+            <h2 style={styles.sectionTitle}>Start with useful matches</h2>
+            <p style={styles.sectionSub}>External-source metadata, ReCraft summaries, and direct source links</p>
           </div>
           <Link to="/blueprints" style={styles.viewAllLink}>
             View all
@@ -36,15 +37,16 @@ function FeaturedBlueprintsSection({ blueprints }) {
           {blueprints.map((item) => (
             <article key={item.id} style={styles.card}>
               <img
-                src={item.image || heroImage}
+                src={item.thumbnailUrl || item.image || heroImage}
                 alt={item.title}
                 style={styles.cardImage}
               />
               <div style={styles.cardBody}>
-                <div style={styles.cardTag}>{item.materials}</div>
+                <div style={styles.cardTag}>{item.sourceName || "ReCraft"}</div>
                 <h3 style={styles.cardName}>{item.title}</h3>
+                <p style={styles.cardSummary}>{item.materialsText || item.materials}</p>
                 <div style={styles.cardMeta}>
-                  <span>{item.time}</span>
+                  <span>{item.time || `${item.estimatedTimeMinutes} min`}</span>
                   <span style={styles.difficulty}>{item.difficulty}</span>
                 </div>
               </div>
@@ -63,7 +65,7 @@ const styles = {
   },
   sectionAlt: {
     width: "100%",
-    background: "#fff",
+    background: colors.card,
     padding: "44px 0",
   },
   inner: {
@@ -93,6 +95,7 @@ const styles = {
     margin: 0,
   },
   viewAllLink: {
+    ...createButtonStyle("ghost"),
     color: colors.primary,
     fontSize: fontSizes.sm,
     fontWeight: fontWeights.bold,
@@ -106,15 +109,16 @@ const styles = {
     gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
   },
   card: {
-    background: "#f0f9f4",
-    border: "0.5px solid #d4ede1",
-    borderRadius: "14px",
+    background: colors.panel,
+    border: blockTheme.border,
+    borderRadius: blockTheme.radius,
+    boxShadow: blockTheme.shadow,
     overflow: "hidden",
     transition: `box-shadow ${TRANSITION_FAST}, transform ${TRANSITION_FAST}`,
   },
   cardImage: {
     width: "100%",
-    height: "168px",
+    height: "160px",
     objectFit: "cover",
     display: "block",
   },
@@ -129,9 +133,17 @@ const styles = {
     ...typographyPresets.cardTitle,
     margin: "0 0 4px",
   },
+  cardSummary: {
+    minHeight: "34px",
+    margin: "0 0 6px",
+    color: colors.textMuted,
+    fontSize: fontSizes.xs,
+    lineHeight: 1.4,
+    fontFamily: fonts.primary,
+  },
   cardMeta: {
     fontSize: fontSizes.xs,
-    color: "#888",
+    color: colors.textLight,
     display: "flex",
     gap: "8px",
     alignItems: "center",
@@ -142,12 +154,12 @@ const styles = {
     borderRadius: "10px",
     fontSize: fontSizes.xxs,
     fontWeight: fontWeights.semibold,
-    background: "#e1f5ee",
-    color: "#085041",
+    background: colors.mintSoft,
+    color: colors.brandDeep,
     fontFamily: fonts.primary,
   },
   emptyText: {
-    color: "#666",
+    color: colors.textLight,
     fontSize: fontSizes.sm,
     fontFamily: fonts.primary,
   },

@@ -2,7 +2,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { colors } from "../../assets/palette";
 import { fonts, fontSizes, fontWeights, typographyPresets } from "../../assets/fonts";
-import heroImage from "../../assets/images/hero-recycled.jpg";
+import { blockTheme, createButtonStyle } from "../../assets/styleHelpers";
+import heroImage from "../../assets/images/hero-voxel-recraft.png";
 
 const TRANSITION_FAST = "150ms ease";
 
@@ -87,6 +88,7 @@ const styles = {
     margin: 0,
   },
   viewAllLink: {
+    ...createButtonStyle("ghost"),
     color: colors.primary,
     fontSize: fontSizes.sm,
     fontWeight: fontWeights.bold,
@@ -104,15 +106,16 @@ const styles = {
     display: "block",
   },
   card: {
-    background: "#fff",
-    border: "0.5px solid #d4ede1",
-    borderRadius: "14px",
+    background: colors.card,
+    border: blockTheme.border,
+    borderRadius: blockTheme.radius,
+    boxShadow: blockTheme.shadow,
     overflow: "hidden",
     transition: `box-shadow ${TRANSITION_FAST}, transform ${TRANSITION_FAST}`,
   },
   cardImage: {
     width: "100%",
-    height: "200px",
+    height: "180px",
     objectFit: "cover",
     display: "block",
   },
@@ -121,26 +124,26 @@ const styles = {
   },
   cardUser: {
     margin: "0 0 2px",
-    color: "#1a1a1a",
+    color: colors.black,
     fontSize: fontSizes.sm,
     fontWeight: fontWeights.semibold,
     fontFamily: fonts.primary,
   },
   cardItem: {
     margin: "0 0 2px",
-    color: "#666",
+    color: colors.textLight,
     fontSize: fontSizes.xs,
     fontFamily: fonts.primary,
   },
   pointsText: {
     margin: 0,
-    color: "#f5a23c",
+    color: colors.warmAccent,
     fontSize: fontSizes.xs,
     fontWeight: fontWeights.bold,
     fontFamily: fonts.primary,
   },
   emptyText: {
-    color: "#666",
+    color: colors.textLight,
     fontSize: fontSizes.sm,
     fontFamily: fonts.primary,
   },

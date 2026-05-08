@@ -1,5 +1,8 @@
 import React from "react";
+import { colors } from "../../assets/palette";
 import { fonts, fontSizes, fontWeights, typographyPresets, letterSpacing } from "../../assets/fonts";
+import { blockTheme } from "../../assets/styleHelpers";
+import BrandLogo from "../../components/brand/BrandLogo";
 
 const FOOTER_LINKS = [
   {
@@ -22,7 +25,7 @@ function HomePageFooter() {
       <div style={styles.inner}>
         <div style={styles.footerTop}>
           <div>
-            <div style={styles.brand}>Re<span style={styles.brandAccent}>Craft</span></div>
+            <BrandLogo size="footer" />
             <p style={styles.tagline}>Turning everyday trash into<br />something beautiful since 2024.</p>
           </div>
           {FOOTER_LINKS.map((col) => (
@@ -53,7 +56,8 @@ function HomePageFooter() {
 
 const styles = {
   footer: {
-    background: "#111d14",
+    background: colors.panelDark,
+    borderTop: blockTheme.border,
     width: "100%",
   },
   inner: {
@@ -67,18 +71,9 @@ const styles = {
     gap: "32px",
     marginBottom: "24px",
   },
-  brand: {
-    fontSize: fontSizes.lg,
-    fontWeight: fontWeights.extrabold,
-    color: "#fff",
-    fontFamily: fonts.primary,
-  },
-  brandAccent: {
-    color: "#9FE1CB",
-  },
   tagline: {
     fontSize: fontSizes.xs,
-    color: "#5DCAA5",
+    color: colors.primaryLight,
     marginTop: "6px",
     lineHeight: 1.5,
     fontFamily: fonts.primary,
@@ -87,7 +82,7 @@ const styles = {
     ...typographyPresets.sectionTag,
     fontSize: fontSizes.xs,
     fontWeight: fontWeights.bold,
-    color: "#9FE1CB",
+    color: colors.mint,
     marginBottom: "10px",
     letterSpacing: letterSpacing.wider,
   },
@@ -98,14 +93,14 @@ const styles = {
   },
   link: {
     fontSize: fontSizes.xs,
-    color: "#6aab8a",
+    color: colors.primaryLight,
     textDecoration: "none",
     fontFamily: fonts.primary,
     display: "block",
     marginBottom: "7px",
   },
   footerBottom: {
-    borderTop: "0.5px solid #1a3d22",
+    borderTop: `2px solid ${colors.primaryDark}`,
     paddingTop: "16px",
     display: "flex",
     justifyContent: "space-between",

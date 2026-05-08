@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { fetchFeaturedBlueprints, fetchRecentPosts } from "../../api";
+import { colors } from "../../assets/palette";
 import { fonts } from "../../assets/fonts";
 import HeroSection from "./HeroSection";
 import InputSection from "./InputSection";
@@ -44,9 +45,13 @@ function HomePage() {
 
 const styles = {
   page: {
-    background: "#f0f9f4",
+    background: colors.background,
+    backgroundImage:
+      "linear-gradient(90deg, rgba(43, 36, 24, 0.05) 1px, transparent 1px), linear-gradient(180deg, rgba(43, 36, 24, 0.05) 1px, transparent 1px)",
+    backgroundSize: "32px 32px",
     minHeight: "100vh",
     fontFamily: fonts.primary,
+    overflowX: "hidden",
   },
 };
 

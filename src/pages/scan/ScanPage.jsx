@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { scanMaterials } from "../../api";
 import { colors } from "../../assets/palette";
 import { fonts, fontSizes, fontWeights } from "../../assets/fonts";
 import Breadcrumb from "../../components/layout/Breadcrumb";
@@ -13,20 +14,15 @@ const suggestedTags = [
   "Wine Cork",
 ];
 
-const scanSteps = [
-  { text: "Booting vision model...", tag: null },
-  { text: "Reading object edges and shape...", tag: "Cardboard" },
-  { text: "Material signature found: Plastic Bottle", tag: "Plastic Bottle" },
-  { text: "Secondary match: Tin Can", tag: "Tin Can" },
-  { text: "Scan complete. Tags ready.", tag: null },
-];
-
 function ScanPage() {
   const [manualInput, setManualInput] = useState("");
+  const [selectedFile, setSelectedFile] = useState(null);
   const [selectedFileName, setSelectedFileName] = useState("");
   const [selectedPreviewUrl, setSelectedPreviewUrl] = useState("");
   const [scanning, setScanning] = useState(false);
   const [scanDone, setScanDone] = useState(false);
+  const [scanError, setScanError] = useState("");
+  const [scanSource, setScanSource] = useState("");
   const [scanLogs, setScanLogs] = useState([]);
   const [scanLineOffset, setScanLineOffset] = useState(0);
 
@@ -93,30 +89,43 @@ function ScanPage() {
     });
   };
 
-  const handleStartScan = () => {
+  const handleStartScan = async () => {
     if (scanning) return;
 
+    if (!selectedFile) {
+      setScanError("Attach an image before scanning.");
+      setScanLogs((prev) => [...prev, "Scan blocked: no image attached."]);
+      return;
+    }
+
     setScanDone(false);
-    setScanLogs([]);
+    setScanError("");
+    setScanSource("");
+    setScanLogs(["Uploading image to scan endpoint..."]);
     setScanning(true);
 
-    let stepIndex = 0;
-    const id = setInterval(() => {
-      const step = scanSteps[stepIndex];
+    try {
+      const result = await scanMaterials(selectedFile);
+      const detected = result.materials || [];
 
-      setScanLogs((prev) => [...prev, step.text]);
-      if (step.tag) {
-        appendTagToInput(step.tag);
-      }
+      detected.forEach((item) => {
+        appendTagToInput(item.label);
+      });
 
-      stepIndex += 1;
-
-      if (stepIndex >= scanSteps.length) {
-        clearInterval(id);
-        setScanning(false);
-        setScanDone(true);
-      }
-    }, 700);
+      setScanSource(result.source || "fallback");
+      setScanLogs((prev) => [
+        ...prev,
+        `Scan source: ${result.source || "fallback"}`,
+        ...detected.map((item) => `${item.label} (${Math.round(Number(item.confidence || 0) * 100)}%)`),
+        "Scan complete. Tags ready.",
+      ]);
+      setScanDone(true);
+    } catch (error) {
+      setScanError(error?.message || "Scan failed. Try another image.");
+      setScanLogs((prev) => [...prev, "Scan failed. Try another image."]);
+    } finally {
+      setScanning(false);
+    }
   };
 
   const handleChooseFile = (event) => {
@@ -127,6 +136,7 @@ function ScanPage() {
       URL.revokeObjectURL(selectedPreviewUrl);
     }
 
+    setSelectedFile(file);
     setSelectedFileName(file.name);
     if (file.type.startsWith("image/")) {
       setSelectedPreviewUrl(URL.createObjectURL(file));
@@ -134,9 +144,8 @@ function ScanPage() {
       setSelectedPreviewUrl("");
     }
     setScanLogs((prev) => [...prev, `Image attached: ${file.name}`]);
-
-    const simulatedTag = "Glass Jar";
-    appendTagToInput(simulatedTag);
+    setScanDone(false);
+    setScanError("");
   };
 
   const handleDrop = (event) => {
@@ -148,6 +157,7 @@ function ScanPage() {
       URL.revokeObjectURL(selectedPreviewUrl);
     }
 
+    setSelectedFile(file);
     setSelectedFileName(file.name);
     if (file.type.startsWith("image/")) {
       setSelectedPreviewUrl(URL.createObjectURL(file));
@@ -155,14 +165,13 @@ function ScanPage() {
       setSelectedPreviewUrl("");
     }
     setScanLogs((prev) => [...prev, `Image dropped: ${file.name}`]);
-
-    const simulatedTag = "Old Denim";
-    appendTagToInput(simulatedTag);
+    setScanDone(false);
+    setScanError("");
   };
 
   const handleFindBlueprints = () => {
-    const query = combinedTags.join(" ").trim();
-    navigate(`/blueprints?q=${encodeURIComponent(query)}`);
+    const materials = combinedTags.join(",").trim();
+    navigate(`/blueprints?materials=${encodeURIComponent(materials)}`);
   };
 
   return (
@@ -201,7 +210,7 @@ function ScanPage() {
               ) : (
                 <>
                   <p style={styles.viewfinderTitle}>Camera preview</p>
-                  <p style={styles.viewfinderSub}>Attach or drop an image, then scan.</p>
+              <p style={styles.viewfinderSub}>Attach or drop an image, then scan.</p>
                 </>
               )}
             </div>
@@ -218,7 +227,12 @@ function ScanPage() {
               )}
             </div>
 
-            {scanDone && <p style={styles.successText}>Scan complete. Material tags added.</p>}
+            {scanDone && (
+              <p style={styles.successText}>
+                Scan complete. Material tags added{scanSource ? ` via ${scanSource}.` : "."}
+              </p>
+            )}
+            {scanError && <p style={styles.errorText}>{scanError}</p>}
             {selectedFileName && <p style={styles.fileName}>Selected: {selectedFileName}</p>}
 
             <div style={styles.cameraActions}>
@@ -230,7 +244,7 @@ function ScanPage() {
                 Attach Image
               </button>
               <button type="button" style={styles.primaryButton} onClick={handleStartScan}>
-                {scanning ? "Scanning..." : "Open Camera & Scan"}
+                {scanning ? "Scanning..." : "Scan Image"}
               </button>
             </div>
 
@@ -427,6 +441,12 @@ const styles = {
   successText: {
     margin: "0 0 0.25rem",
     color: colors.primary,
+    fontWeight: fontWeights.bold,
+    fontSize: fontSizes.xs,
+  },
+  errorText: {
+    margin: "0 0 0.25rem",
+    color: colors.error,
     fontWeight: fontWeights.bold,
     fontSize: fontSizes.xs,
   },

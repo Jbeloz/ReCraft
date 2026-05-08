@@ -7,10 +7,10 @@ import { fonts, fontSizes, fontWeights } from "../../assets/fonts";
 import Breadcrumb from "../../components/layout/Breadcrumb";
 
 const BADGES = [
-  { id: "starter", label: "Starter Maker", earned: true },
-  { id: "upcycler", label: "Creative Upcycler", earned: true },
-  { id: "garden", label: "Garden Builder", earned: false },
-  { id: "textile", label: "Textile Pro", earned: false },
+  { id: "starter", label: "Starter Maker", requirement: ({ ecoPoints }) => ecoPoints >= 0 },
+  { id: "upcycler", label: "Creative Upcycler", requirement: ({ ecoPoints }) => ecoPoints >= 100 },
+  { id: "gallery", label: "Gallery Builder", requirement: ({ posts }) => posts.length >= 1 },
+  { id: "master", label: "Block Master", requirement: ({ ecoPoints, posts }) => ecoPoints >= 500 && posts.length >= 3 },
 ];
 
 function ProfilePage() {
@@ -45,6 +45,7 @@ function ProfilePage() {
   }, [user]);
 
   const progress = user ? (user.ecoPoints || 0) % 100 : 0;
+  const earnedContext = { ecoPoints: user?.ecoPoints || 0, posts };
 
   if (!user) {
     return (
@@ -120,11 +121,11 @@ function ProfilePage() {
               key={badge.id}
               style={{
                 ...styles.badgeCard,
-                opacity: badge.earned ? 1 : 0.5,
+                opacity: badge.requirement(earnedContext) ? 1 : 0.5,
               }}
             >
               <p style={styles.badgeName}>{badge.label}</p>
-              <p style={styles.badgeState}>{badge.earned ? "Earned" : "Locked"}</p>
+              <p style={styles.badgeState}>{badge.requirement(earnedContext) ? "Earned" : "Locked"}</p>
             </article>
           ))}
         </div>
