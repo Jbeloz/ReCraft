@@ -1,10 +1,11 @@
 # Blueprint Finder Redesign To-Do
 
 ## Completed In This Slice
-- Added a 50-entry metadata-only seed catalog.
+- Added a 63-entry metadata-only seed catalog (`backend/data/blueprints.seed.json`).
 - Added backend search support for `q`, `materials`, `category`, `difficulty`, `source`, `timeMax`, and `sort`.
-- Added optional Supabase seed import script with `source_url` upsert behavior.
-- Updated frontend blueprint normalization for source-aware metadata.
+- Added Supabase seed import script (`backend/scripts/import_blueprints_seed.py`) with validation, `source_url` dedup, and import summary.
+- Updated frontend blueprint normalization for source-aware metadata and new fields (`curationStatus`, `licenseType`, `thumbnailLicense`).
+- Added `curation_status`, `license_type`, `thumbnail_license` columns to Supabase schema.
 - Redesigned Home around search, material chips, and scan fallback.
 - Redesigned `/blueprints` as the main dense finder page.
 - Redesigned `/blueprint/:id` as a source-aware detail page.

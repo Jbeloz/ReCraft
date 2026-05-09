@@ -14,6 +14,37 @@ function asArray(value) {
     .filter(Boolean);
 }
 
+function generatePlaceholderSteps(blueprint) {
+  const title = blueprint.title || "this project";
+  const materials = (blueprint.materials || blueprint.material_items || []).slice(0, 3).join(", ") || "your recycled materials";
+  const tools = (blueprint.tools || []).slice(0, 2).join(", ") || "basic hand tools";
+  const difficulty = blueprint.difficulty || "Easy";
+  const safety = (blueprint.safetyNotes || blueprint.safety_notes || blueprint.tips || []).slice(0, 2).join(" ") || "work in a well-ventilated area and wear protective gear when needed";
+
+  return [
+    {
+      title: "Prepare your workspace",
+      description: `Clear a flat, stable surface and gather your materials: ${materials}. Collect your tools: ${tools}. This is a ${difficulty.toLowerCase()}-difficulty ReCraft build, so take your time and enjoy the process. Lay everything out so you can see what you have before you start.`,
+    },
+    {
+      title: "Plan your build",
+      description: `Review the ReCraft summary for "${title}" to understand the end goal. Sort your ${materials} by size and condition. Measure key dimensions and mark cut lines or assembly points before making permanent changes. Dry-fit pieces together to check alignment.`,
+    },
+    {
+      title: "Build the core structure",
+      description: `Follow the ReCraft guide to assemble the main body of your ${title}. Work step by step, joining your ${materials} using the technique suggested by your material type. Reinforce joints as needed and let adhesives fully set before moving to the next stage.`,
+    },
+    {
+      title: "Finish and refine",
+      description: `Inspect your ${title} for rough edges, loose connections, or uneven surfaces. Sand, trim, or reinforce any areas that need attention. Add any finishing touches such as paint, sealant, or decorative elements that match the ReCraft style. Clean off any dust or residue from the build process.`,
+    },
+    {
+      title: "Safety check and enjoy",
+      description: `Before using your ${title}, verify all parts are secure and stable. Ensure there are no sharp edges or hazardous spots. ${safety}. Once everything checks out, put your build to use or display it proudly. You've given new life to materials that might have been discarded.`,
+    },
+  ];
+}
+
 function normalizeBlueprint(row) {
   const materials = asArray(row.materials || row.material_items || row.materialItems);
   const tools = asArray(row.tools);
@@ -27,6 +58,15 @@ function normalizeBlueprint(row) {
   const sourceLicense = row.source_license || row.sourceLicense || "";
   const thumbnailUrl = row.thumbnail_url || row.thumbnailUrl || row.image || "";
   const instructionsMode = row.instructions_mode || row.instructionsMode || "external_link";
+  const isNative = instructionsMode === "native";
+
+  const blueprintStub = {
+    title: row.title,
+    difficulty: row.difficulty,
+    materials,
+    tools,
+    safetyNotes: safetyNotes,
+  };
 
   return {
     id: Number(row.id),
@@ -50,11 +90,15 @@ function normalizeBlueprint(row) {
     summary: row.summary || row.description || "",
     description: row.summary || row.description || "",
     instructionsMode,
-    steps: instructionsMode === "native" ? row.steps || [] : [],
+    instructionDisplayMode: isNative ? "native" : "placeholder",
+    steps: isNative ? (row.steps || []) : generatePlaceholderSteps(blueprintStub),
     tips: safetyNotes,
     builds: Number(row.builds || 0),
     headerBg: row.header_bg || row.headerBg || "#ede3bd",
     matchReasons: row.matchReasons || row.match_reasons || [],
+    curationStatus: row.curation_status || row.curationStatus || "approved",
+    licenseType: row.license_type || row.licenseType || "unknown",
+    thumbnailLicense: row.thumbnail_license || row.thumbnailLicense || null,
   };
 }
 

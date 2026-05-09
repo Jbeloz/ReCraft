@@ -34,7 +34,7 @@ function GalleryPage() {
         <span style={styles.heroBadge}>Community</span>
         <h1 style={styles.heroTitle}>Community Gallery</h1>
         <p style={styles.heroSub}>Real builds from real makers. Share your upcycled creations and get inspired.</p>
-        <Link to="/scan" style={styles.heroCta}>Share Your Build</Link>
+        <Link to="/blueprints" style={styles.heroCta}>Share Your Build</Link>
       </header>
 
       <section style={styles.statsWrap}>

@@ -274,11 +274,9 @@ function BlueprintsPage() {
                         <Link to={`/blueprint/${item.id}`} style={styles.detailsLink}>
                           View Details
                         </Link>
-                        {item.sourceUrl ? (
-                          <a href={item.sourceUrl} target="_blank" rel="noreferrer" style={styles.sourceLink}>
-                            Open Source Tutorial
-                          </a>
-                        ) : null}
+                        <Link to={`/blueprint/${item.id}`} style={styles.sourceLink}>
+                          Start Build
+                        </Link>
                       </div>
                     </div>
                   </article>

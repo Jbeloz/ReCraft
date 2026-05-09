@@ -77,6 +77,9 @@ alter table public.blueprints add column if not exists source_license text;
 alter table public.blueprints add column if not exists thumbnail_url text;
 alter table public.blueprints add column if not exists summary text;
 alter table public.blueprints add column if not exists instructions_mode text not null default 'external_link';
+alter table public.blueprints add column if not exists curation_status text not null default 'approved';
+alter table public.blueprints add column if not exists license_type text not null default 'unknown';
+alter table public.blueprints add column if not exists thumbnail_license text;
 
 create unique index if not exists blueprints_source_url_unique
 on public.blueprints (source_url)

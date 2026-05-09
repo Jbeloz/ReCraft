@@ -12,6 +12,7 @@ function BlueprintDetailPage() {
   const [blueprint, setBlueprint] = useState(null);
   const [related, setRelated] = useState([]);
   const [stepIndex, setStepIndex] = useState(0);
+  const [buildStarted, setBuildStarted] = useState(false);
 
   useEffect(() => {
     let mounted = true;
@@ -19,6 +20,7 @@ function BlueprintDetailPage() {
     setBlueprint(null);
     setRelated([]);
     setStepIndex(0);
+    setBuildStarted(false);
 
     fetchBlueprintById(id)
       .then((result) => {
@@ -51,7 +53,11 @@ function BlueprintDetailPage() {
   }, [id]);
 
   const isNative = blueprint?.instructionsMode === "native";
-  const currentStep = blueprint?.steps?.[stepIndex];
+  const isPlaceholder = blueprint?.instructionDisplayMode === "placeholder";
+  const steps = blueprint?.steps || [];
+  const totalSteps = steps.length;
+  const currentStep = steps[stepIndex];
+  const isLastStep = stepIndex === totalSteps - 1 && totalSteps > 0;
   const sourceHost = useMemo(() => {
     if (!blueprint?.sourceUrl) return "";
     try {
@@ -60,6 +66,20 @@ function BlueprintDetailPage() {
       return blueprint.sourceName;
     }
   }, [blueprint]);
+
+  const handleNext = () => {
+    if (isLastStep) return;
+    setStepIndex((prev) => Math.min(totalSteps - 1, prev + 1));
+  };
+
+  const handleBack = () => {
+    setStepIndex((prev) => Math.max(0, prev - 1));
+  };
+
+  const handleStartBuild = () => {
+    setBuildStarted(true);
+    setStepIndex(0);
+  };
 
   if (loading) {
     return <main style={styles.simpleState}>Loading blueprint...</main>;
@@ -96,15 +116,29 @@ function BlueprintDetailPage() {
               <span>{blueprint.category}</span>
               <span>{blueprint.difficulty}</span>
               <span>{blueprint.time}</span>
-              <span>{isNative ? "ReCraft steps" : "External tutorial"}</span>
+              <span>{isNative ? "ReCraft original" : "ReCraft guide steps"}</span>
             </div>
             <div style={styles.heroActions}>
-              {blueprint.sourceUrl ? (
-                <a href={blueprint.sourceUrl} target="_blank" rel="noreferrer" style={styles.primaryLink}>
-                  Open Source Tutorial
-                </a>
-              ) : null}
-              <Link to={`/blueprints?materials=${encodeURIComponent(blueprint.materials.join(","))}`} style={styles.secondaryLink}>
+              {!buildStarted ? (
+                <button type="button" style={styles.primaryBtn} onClick={handleStartBuild}>
+                  Start Build
+                </button>
+              ) : !isLastStep ? (
+                <button type="button" style={styles.primaryBtn} onClick={handleNext}>
+                  Next Step
+                </button>
+              ) : (
+                <Link
+                  to={`/gallery/new?blueprintId=${blueprint.id}`}
+                  style={{ ...styles.primaryBtn, textDecoration: "none" }}
+                >
+                  Post To Community
+                </Link>
+              )}
+              <Link
+                to={`/blueprints?materials=${encodeURIComponent(blueprint.materials.join(","))}`}
+                style={styles.secondaryLink}
+              >
                 Find Similar
               </Link>
             </div>
@@ -135,62 +169,95 @@ function BlueprintDetailPage() {
               </div>
             </article>
 
-            <article style={styles.panel}>
-              <span style={styles.sectionTag}>SOURCE ATTRIBUTION</span>
-              <h2 style={styles.panelTitle}>{isNative ? "Native ReCraft blueprint" : "Metadata-only external source"}</h2>
-              {isNative ? (
-                <p style={styles.bodyText}>
-                  This is an original ReCraft sample, so local steps can be shown here.
-                </p>
-              ) : (
-                <p style={styles.bodyText}>
-                  ReCraft stores only searchable metadata and an original summary for this result. Full instructions stay with{" "}
-                  <strong>{blueprint.sourceName}</strong>{sourceHost ? ` at ${sourceHost}` : ""}.
-                </p>
-              )}
-              <p style={styles.licenseText}>{blueprint.sourceLicense}</p>
-            </article>
+            {blueprint.sourceUrl ? (
+              <article style={styles.sourceMeta}>
+                <span style={styles.sourceMetaLabel}>Source</span>
+                <a
+                  href={blueprint.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={styles.sourceMetaLink}
+                >
+                  {blueprint.sourceName}
+                  {sourceHost ? ` (${sourceHost})` : ""}
+                </a>
+                {blueprint.sourceLicense ? (
+                  <span style={styles.sourceMetaLicense}>{blueprint.sourceLicense}</span>
+                ) : null}
+              </article>
+            ) : null}
 
-            {isNative ? (
-              <article style={styles.panel}>
-                <span style={styles.sectionTag}>LOCAL STEPS</span>
-                <h2 style={styles.panelTitle}>{currentStep?.title}</h2>
+            {buildStarted ? (
+              <article style={styles.stepPanel}>
+                <span style={styles.stepTag}>
+                  {isPlaceholder ? "RECRAFT GUIDE STEPS" : "BUILD STEPS"}
+                </span>
+                <h2 style={styles.panelTitle}>
+                  Step {stepIndex + 1}: {currentStep?.title}
+                </h2>
+                {(currentStep?.image || blueprint.thumbnailUrl) && (
+                  <div style={styles.stepImageWrap}>
+                    <img
+                      src={currentStep?.image || blueprint.thumbnailUrl}
+                      alt={currentStep?.title}
+                      style={styles.stepImage}
+                    />
+                    {isPlaceholder && !currentStep?.image && (
+                      <span style={styles.stepImageTag}>Blueprint preview</span>
+                    )}
+                  </div>
+                )}
                 <p style={styles.bodyText}>{currentStep?.description}</p>
+                <div style={styles.stepProgressBar}>
+                  <div
+                    style={{
+                      ...styles.stepProgressFill,
+                      width: `${((stepIndex + 1) / totalSteps) * 100}%`,
+                    }}
+                  />
+                </div>
                 <div style={styles.stepActions}>
                   <button
                     type="button"
                     style={styles.stepButton}
-                    onClick={() => setStepIndex((prev) => Math.max(0, prev - 1))}
+                    onClick={handleBack}
                     disabled={stepIndex === 0}
                   >
                     Back
                   </button>
                   <span style={styles.stepCount}>
-                    {stepIndex + 1} / {blueprint.steps.length}
+                    {stepIndex + 1} / {totalSteps}
                   </span>
-                  <button
-                    type="button"
-                    style={styles.stepButton}
-                    onClick={() => setStepIndex((prev) => Math.min(blueprint.steps.length - 1, prev + 1))}
-                    disabled={stepIndex === blueprint.steps.length - 1}
-                  >
-                    Next
-                  </button>
+                  {isLastStep ? (
+                    <Link
+                      to={`/gallery/new?blueprintId=${blueprint.id}`}
+                      style={{ ...styles.stepButton, textDecoration: "none", background: colors.primary, color: colors.white, borderColor: colors.primary }}
+                    >
+                      Post To Community
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      style={styles.stepButton}
+                      onClick={handleNext}
+                    >
+                      Next Step
+                    </button>
+                  )}
                 </div>
               </article>
             ) : (
               <article style={styles.panelStrong}>
-                <span style={styles.sectionTag}>NEXT ACTION</span>
-                <h2 style={styles.panelTitle}>Open the original tutorial</h2>
+                <span style={styles.sectionTag}>GET STARTED</span>
+                <h2 style={styles.panelTitle}>Ready to build?</h2>
                 <p style={styles.bodyText}>
-                  This result is designed for discovery and comparison. Use the source link for the full maker tutorial,
-                  photos, measurements, and comments.
+                  This blueprint includes {isPlaceholder ? "5 ReCraft guide steps" : `${totalSteps} step-by-step instructions`} to help you
+                  complete your build. Click &ldquo;Start Build&rdquo; above to walk through each step,
+                  then post your finished creation to the Community Gallery.
                 </p>
-                {blueprint.sourceUrl ? (
-                  <a href={blueprint.sourceUrl} target="_blank" rel="noreferrer" style={styles.primaryLink}>
-                    Open Source Tutorial
-                  </a>
-                ) : null}
+                <button type="button" style={styles.primaryBtn} onClick={handleStartBuild}>
+                  Start Build
+                </button>
               </article>
             )}
 
@@ -207,7 +274,9 @@ function BlueprintDetailPage() {
                       <div style={styles.relatedBody}>
                         <span style={styles.relatedSource}>{item.sourceName}</span>
                         <h3 style={styles.relatedTitle}>{item.title}</h3>
-                        <p style={styles.relatedText}>{item.difficulty} / {item.time}</p>
+                        <p style={styles.relatedText}>
+                          {item.difficulty} / {item.time}
+                        </p>
                       </div>
                     </Link>
                   ))}
@@ -306,7 +375,7 @@ const styles = {
     flexWrap: "wrap",
     gap: "10px",
   },
-  primaryLink: {
+  primaryBtn: {
     ...createButtonStyle("primary"),
     color: colors.white,
     textDecoration: "none",
@@ -375,6 +444,47 @@ const styles = {
     boxShadow: blockTheme.shadow,
     padding: "16px",
   },
+  stepPanel: {
+    background: colors.card,
+    border: blockTheme.border,
+    boxShadow: blockTheme.shadow,
+    padding: "16px",
+  },
+  stepImageWrap: {
+    position: "relative",
+    marginBottom: "14px",
+    border: blockTheme.border,
+    boxShadow: blockTheme.shadowSmall,
+    background: colors.panel,
+  },
+  stepImage: {
+    width: "100%",
+    height: "200px",
+    objectFit: "cover",
+    display: "block",
+  },
+  stepImageTag: {
+    position: "absolute",
+    bottom: "6px",
+    left: "6px",
+    background: "rgba(20, 25, 20, 0.72)",
+    color: colors.white,
+    fontSize: fontSizes.xxs,
+    fontWeight: fontWeights.bold,
+    fontFamily: fonts.display,
+    textTransform: "uppercase",
+    padding: "3px 6px",
+  },
+  stepTag: {
+    display: "block",
+    marginBottom: "6px",
+    fontSize: fontSizes.xxs,
+    fontWeight: fontWeights.bold,
+    textTransform: "uppercase",
+    fontFamily: fonts.display,
+    color: colors.primary,
+    letterSpacing: "0.08em",
+  },
   sectionTag: {
     ...typographyPresets.sectionTag,
     display: "block",
@@ -402,11 +512,43 @@ const styles = {
     fontSize: fontSizes.xxs,
     fontWeight: fontWeights.bold,
   },
-  licenseText: {
-    margin: 0,
-    color: colors.textLight,
+  sourceMeta: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    background: colors.panel,
+    border: blockTheme.borderSoft,
+    padding: "8px 12px",
+  },
+  sourceMetaLabel: {
+    fontSize: fontSizes.xxs,
+    fontWeight: fontWeights.bold,
+    fontFamily: fonts.display,
+    textTransform: "uppercase",
+    color: colors.textMuted,
+  },
+  sourceMetaLink: {
     fontSize: fontSizes.xs,
-    lineHeight: 1.45,
+    color: colors.brandDeep,
+    textDecoration: "underline",
+  },
+  sourceMetaLicense: {
+    fontSize: fontSizes.xxs,
+    color: colors.textLight,
+    marginLeft: "auto",
+  },
+  stepProgressBar: {
+    height: "4px",
+    background: colors.border,
+    borderRadius: "2px",
+    marginBottom: "10px",
+    overflow: "hidden",
+  },
+  stepProgressFill: {
+    height: "100%",
+    background: colors.primary,
+    borderRadius: "2px",
+    transition: "width 200ms ease",
   },
   stepActions: {
     display: "grid",

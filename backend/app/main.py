@@ -25,7 +25,7 @@ app.add_middleware(
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-SEED_PATH = PROJECT_ROOT / "public" / "data" / "blueprints.seed.json"
+SEED_PATH = PROJECT_ROOT / "backend" / "data" / "blueprints.seed.json"
 
 DIFFICULTY_RANK = {"Easy": 1, "Medium": 2, "Hard": 3}
 MATERIAL_KEYWORDS = {
@@ -137,6 +137,12 @@ def normalize_blueprint(row):
         "tips": tips,
         "builds": int(row.get("builds") or 0),
         "headerBg": row.get("header_bg") or row.get("headerBg") or "#ede3bd",
+        "curationStatus": row.get("curation_status") or row.get("curationStatus") or "approved",
+        "curation_status": row.get("curation_status") or row.get("curationStatus") or "approved",
+        "licenseType": row.get("license_type") or row.get("licenseType") or "unknown",
+        "license_type": row.get("license_type") or row.get("licenseType") or "unknown",
+        "thumbnailLicense": row.get("thumbnail_license") or row.get("thumbnailLicense") or None,
+        "thumbnail_license": row.get("thumbnail_license") or row.get("thumbnailLicense") or None,
     }
 
 

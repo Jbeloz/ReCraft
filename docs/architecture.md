@@ -52,12 +52,12 @@ External online entries use `instructions_mode = "external_link"` and must not s
 - `POST /api/v1/scan`
 - Existing gallery endpoints remain available for the secondary community flow.
 
-The backend reads Supabase when backend Supabase environment variables are configured. Otherwise it falls back to `public/data/blueprints.seed.json`.
+The backend reads Supabase when backend Supabase environment variables are configured. Otherwise it falls back to `backend/data/blueprints.seed.json`.
 
 ## Seed Import
-The MVP catalog source of truth is `public/data/blueprints.seed.json`, currently 50 curated metadata-only records.
+The MVP catalog source of truth is `backend/data/blueprints.seed.json`, currently 63 curated metadata-only records.
 
-Use `backend/scripts/import_blueprints.py` to upsert the catalog into Supabase. It requires:
+Use `backend/scripts/import_blueprints_seed.py` to upsert the catalog into Supabase. It requires:
 - `SUPABASE_URL`
 - `SUPABASE_SERVICE_ROLE_KEY`
 
@@ -65,6 +65,18 @@ The Supabase schema adds a unique index on `source_url` so the importer can be r
 
 ## Online Source Policy
 ReCraft must not scrape or copy full external tutorials. External entries may store only metadata, original ReCraft summaries, materials/tools/tags, safety notes, source attribution, thumbnail URL where suitable, and outbound links.
+
+## Blueprint Metadata and External Source Policy
+- ReCraft stores curated metadata, not copied tutorials.
+- External tutorials use `instructions_mode = "external_link"` with empty `steps`.
+- Full instructions are opened on the original source via the CTA button.
+- Instructables entries are manually curated external-link references only. No automatic Instructables scraping.
+- Automatic importers should only be used for API-supported sources (YouTube Data API, iFixit API, Hackaday.io API, Thingiverse API, GitHub API, Openverse API) and must set `curation_status = "pending_review"` until approved.
+
+## Seed Data Catalog
+The canonical source of truth is `backend/data/blueprints.seed.json` (63 curated metadata records).
+A copy is kept at `public/data/blueprints.seed.json` for frontend static fallback.
+The import script `backend/scripts/import_blueprints_seed.py` handles validation, upsert, and fallback behavior.
 
 ## YOLO Plan
 Do not install YOLO, PyTorch, OpenCV, or model files for this slice. Later, add a small CPU-first YOLO model and keep uploads temporary unless the user explicitly submits a gallery build.
