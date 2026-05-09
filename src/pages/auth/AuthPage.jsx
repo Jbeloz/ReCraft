@@ -3,12 +3,51 @@ import { Link, useNavigate } from "react-router-dom";
 import { saveUser, syncUserFromSession } from "../../api/users";
 import { colors } from "../../assets/palette";
 import { fonts, fontSizes, fontWeights } from "../../assets/fonts";
+import BrandLogo from "../../components/brand/BrandLogo";
+
+const AUTH_CSS_ID = "recraft-auth-responsive";
+
+function injectAuthCSS() {
+  if (document.getElementById(AUTH_CSS_ID)) return;
+
+  const style = document.createElement("style");
+  style.id = AUTH_CSS_ID;
+  style.textContent = `
+    @media (max-width: 900px) {
+      .rc-auth-page {
+        grid-template-columns: minmax(0, 1fr) !important;
+        min-height: auto !important;
+      }
+      .rc-auth-card-col {
+        padding: 24px 18px !important;
+      }
+      .rc-auth-card {
+        max-width: 520px !important;
+      }
+      .rc-auth-panel-col {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .rc-auth-card {
+        padding: 18px !important;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+}
 
 function AuthPage() {
   const [tab, setTab] = useState("signin");
   const [form, setForm] = useState({ name: "", email: "", password: "", confirm: "" });
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const navigate = useNavigate();
+
+  useEffect(() => {
+    injectAuthCSS();
+  }, []);
 
   useEffect(() => {
     let mounted = true;
@@ -42,6 +81,7 @@ function AuthPage() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");
+    setNotice("");
 
     if (tab === "signup" && form.password !== form.confirm) {
       setError("Passwords do not match.");
@@ -67,14 +107,21 @@ function AuthPage() {
       return;
     }
 
+    if (user.pendingVerification) {
+      setNotice(`Account created for ${form.email}. Check your email to verify your account before signing in.`);
+      return;
+    }
+
     navigate("/");
   };
 
   return (
-    <main style={styles.page}>
-      <section style={styles.cardCol}>
-        <div style={styles.card}>
-          <Link to="/" style={styles.brand}>ReCraft</Link>
+    <main style={styles.page} className="rc-auth-page">
+      <section style={styles.cardCol} className="rc-auth-card-col">
+        <div style={styles.card} className="rc-auth-card">
+          <Link to="/" style={styles.brand} aria-label="ReCraft Home">
+            <BrandLogo size="auth" />
+          </Link>
           <p style={styles.tagline}>Turn waste into meaningful builds.</p>
 
           <div style={styles.tabs}>
@@ -145,6 +192,7 @@ function AuthPage() {
             )}
 
             {error ? <p style={styles.error}>{error}</p> : null}
+            {notice ? <p style={styles.notice}>{notice}</p> : null}
 
             <button type="submit" style={{ ...styles.submit, opacity: canSubmit ? 1 : 0.6 }} disabled={!canSubmit}>
               {tab === "signup" ? "Create Account" : "Sign In"}
@@ -160,7 +208,7 @@ function AuthPage() {
         </div>
       </section>
 
-      <aside style={styles.panelCol}>
+      <aside style={styles.panelCol} className="rc-auth-panel-col">
         <div style={styles.panelInner}>
           <p style={styles.panelBadge}>Why ReCraft</p>
           <h1 style={styles.panelTitle}>Build. Share. Recraft.</h1>
@@ -213,9 +261,8 @@ const styles = {
   },
   brand: {
     textDecoration: "none",
-    color: colors.primary,
-    fontSize: fontSizes["2xl"],
-    fontWeight: fontWeights.bold
+    display: "inline-flex",
+    alignItems: "center"
   },
   tagline: {
     margin: "4px 0 16px",
@@ -281,6 +328,16 @@ const styles = {
     margin: 0,
     color: colors.error,
     fontSize: fontSizes.sm
+  },
+  notice: {
+    margin: 0,
+    color: colors.primaryDark,
+    fontSize: fontSizes.sm,
+    background: colors.successBg,
+    border: `1px solid ${colors.border}`,
+    borderRadius: "10px",
+    padding: "10px 12px",
+    lineHeight: 1.5
   },
   submit: {
     border: "none",

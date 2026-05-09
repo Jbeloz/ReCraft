@@ -1,0 +1,358 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:var(--font-sans)}
+.page{background:#f0f9f4;overflow:hidden;border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary)}
+
+/* NAV */
+.nav{background:#fff;border-bottom:0.5px solid #d4ede1;padding:0 40px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.nav-logo{font-size:18px;font-weight:800;color:#1a1a1a;letter-spacing:-.5px}
+.nav-logo span{color:#0F6E56}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:13px;color:#444;text-decoration:none;font-weight:500}
+.nav-right{display:flex;gap:10px;align-items:center}
+.btn-login{background:transparent;border:1.5px solid #1a1a1a;padding:7px 16px;border-radius:30px;font-size:12px;font-weight:600;cursor:pointer;color:#1a1a1a}
+.btn-signup{background:#f5a23c;border:none;padding:7px 16px;border-radius:30px;font-size:12px;font-weight:600;cursor:pointer;color:#fff}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:52px 40px 44px;gap:40px;background:linear-gradient(135deg,#f0f9f4 60%,#e1f5ee)}
+.badge{font-size:10px;font-weight:700;letter-spacing:.08em;color:#085041;background:#9FE1CB;padding:4px 12px;border-radius:20px;display:inline-block;margin-bottom:14px}
+.hero-title{font-size:40px;font-weight:900;color:#1a1a1a;line-height:1.05;margin-bottom:14px}
+.hero-sub{font-size:13px;color:#444;line-height:1.7;margin-bottom:22px;max-width:340px}
+.btns{display:flex;gap:10px}
+.btn-primary{background:#f5a23c;color:#fff;border:none;padding:11px 22px;border-radius:30px;font-size:13px;font-weight:700;cursor:pointer}
+.btn-outline{background:transparent;color:#1a1a1a;border:2px solid #1a1a1a;padding:11px 22px;border-radius:30px;font-size:13px;font-weight:700;cursor:pointer}
+.hero-visual{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+.trash-box{background:#fff;border:0.5px solid #d4ede1;border-radius:14px;padding:16px;text-align:center}
+.trash-icon{font-size:28px;margin-bottom:6px}
+.trash-label{font-size:10px;color:#888;font-weight:500}
+.arrow-col{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.arrow-circle{width:36px;height:36px;border-radius:50%;background:#f5a23c;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:700}
+.phone-frame{background:#1a2e1e;border-radius:18px;padding:10px;border:3px solid #0F6E56}
+.phone-screen{background:#f0f9f4;border-radius:10px;padding:10px;min-height:100px}
+.scan-line{height:2px;background:#f5a23c;border-radius:2px;margin:8px 0;width:80%;margin-left:10%}
+.scan-label{font-size:9px;color:#0F6E56;font-weight:600;text-align:center}
+.scan-item{background:#fff;border-radius:6px;padding:4px 8px;font-size:9px;color:#333;margin-bottom:4px;border:0.5px solid #d4ede1}
+.treasure-box{background:#1a2e1e;border:0.5px solid #0F6E56;border-radius:14px;padding:16px;text-align:center}
+.treasure-icon{font-size:28px;margin-bottom:6px}
+.treasure-label{font-size:10px;color:#9FE1CB;font-weight:500}
+
+/* HOW IT WORKS */
+.section{padding:44px 40px}
+.section-tag{font-size:10px;font-weight:700;letter-spacing:.08em;color:#0F6E56;margin-bottom:6px}
+.section-title{font-size:22px;font-weight:800;color:#1a1a1a;margin-bottom:6px}
+.section-sub{font-size:12px;color:#666;margin-bottom:26px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:#fff;border:0.5px solid #d4ede1;border-radius:14px;padding:20px;position:relative}
+.step-num{width:30px;height:30px;border-radius:50%;background:#9FE1CB;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#085041;margin-bottom:12px}
+.step-icon{font-size:22px;margin-bottom:8px}
+.step-title{font-size:13px;font-weight:700;color:#1a1a1a;margin-bottom:5px}
+.step-desc{font-size:11px;color:#555;line-height:1.6}
+.badge-row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.eco-badge{background:#f0f9f4;border:1px solid #9FE1CB;border-radius:20px;font-size:9px;font-weight:700;color:#085041;padding:3px 9px}
+
+/* FEATURED */
+.section-alt{background:#fff;padding:44px 40px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:#f0f9f4;border:0.5px solid #d4ede1;border-radius:14px;overflow:hidden}
+.card-img{height:100px;display:flex;align-items:center;justify-content:center;font-size:32px}
+.card-img.c1{background:#c8e6d4}
+.card-img.c2{background:#b2dfdb}
+.card-img.c3{background:#a5d6a7}
+.card-body{padding:12px}
+.card-tag{font-size:9px;font-weight:700;color:#0F6E56;margin-bottom:4px;letter-spacing:.05em}
+.card-name{font-size:13px;font-weight:700;color:#1a1a1a;margin-bottom:4px}
+.card-meta{font-size:10px;color:#888;display:flex;gap:8px}
+.difficulty{padding:2px 7px;border-radius:10px;font-size:9px;font-weight:600}
+.easy{background:#e1f5ee;color:#085041}
+.medium{background:#fff3cd;color:#7a4f00}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gcard{background:#fff;border:0.5px solid #d4ede1;border-radius:12px;overflow:hidden}
+.gcard-imgs{display:grid;grid-template-columns:1fr 1fr;height:80px}
+.gcard-before{background:#e8e0d0;display:flex;align-items:center;justify-content:center;font-size:18px;position:relative}
+.gcard-after{background:#9FE1CB;display:flex;align-items:center;justify-content:center;font-size:18px}
+.ba-tag{position:absolute;bottom:3px;left:3px;font-size:8px;font-weight:700;background:rgba(0,0,0,.35);color:#fff;padding:1px 5px;border-radius:4px}
+.ba-tag-after{position:absolute;bottom:3px;right:3px;font-size:8px;font-weight:700;background:#0F6E56;color:#fff;padding:1px 5px;border-radius:4px}
+.gcard-body{padding:8px}
+.gcard-user{font-size:10px;font-weight:600;color:#1a1a1a}
+.gcard-item{font-size:9px;color:#666}
+.gcard-points{font-size:9px;color:#f5a23c;font-weight:700;margin-top:2px}
+.after-wrap{position:relative}
+
+/* TESTIMONIALS */
+.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tcard{background:#fff;border:0.5px solid #d4ede1;border-radius:14px;padding:16px}
+.tcard-quote{font-size:12px;color:#333;line-height:1.7;margin-bottom:12px;font-style:italic}
+.tcard-foot{display:flex;align-items:center;gap:10px}
+.avatar{width:30px;height:30px;border-radius:50%;background:#9FE1CB;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#085041;flex-shrink:0}
+.author-name{font-size:11px;font-weight:700;color:#1a1a1a}
+.author-sub{font-size:10px;color:#888}
+
+/* CTA */
+.cta{background:#1a2e1e;padding:48px 40px;text-align:center}
+.cta-title{font-size:26px;font-weight:900;color:#fff;margin-bottom:10px}
+.cta-sub{font-size:13px;color:#9FE1CB;margin-bottom:24px;line-height:1.6}
+.cta-btn{background:#f5a23c;color:#fff;border:none;padding:13px 32px;border-radius:30px;font-size:14px;font-weight:700;cursor:pointer}
+.stat-row{display:flex;gap:40px;justify-content:center;margin-top:32px}
+.stat-num{font-size:22px;font-weight:900;color:#fff}
+.stat-label{font-size:11px;color:#9FE1CB;margin-top:2px}
+
+/* FOOTER */
+.footer{background:#111d14;padding:32px 40px 20px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:24px}
+.footer-brand{font-size:16px;font-weight:800;color:#fff}
+.footer-brand span{color:#9FE1CB}
+.footer-tagline{font-size:11px;color:#5DCAA5;margin-top:6px;line-height:1.5}
+.footer-col-title{font-size:11px;font-weight:700;color:#9FE1CB;margin-bottom:10px;letter-spacing:.06em}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:7px}
+.footer-links a{font-size:11px;color:#6aab8a;text-decoration:none}
+.footer-bottom{border-top:0.5px solid #1a3d22;padding-top:16px;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:10px;color:#4a7a5a}
+.footer-legal{display:flex;gap:16px}
+.footer-legal a{font-size:10px;color:#4a7a5a;text-decoration:none}
+</style>
+
+<div class="page">
+
+  <!-- 1. NAV -->
+  <div class="nav">
+    <div class="nav-logo">Re<span>Craft</span></div>
+    <div class="nav-links">
+      <a href="#">Gallery</a>
+      <a href="#">Blueprints</a>
+      <a href="#">How it Works</a>
+    </div>
+    <div class="nav-right">
+      <button class="btn-login">Log In</button>
+      <button class="btn-signup">Sign Up Free</button>
+    </div>
+  </div>
+
+  <!-- 2. HERO with real visual -->
+  <div class="hero">
+    <div>
+      <span class="badge">DIY ALCHEMY & BLUEPRINT HUB</span>
+      <div class="hero-title">Turn Trash<br>Into Treasure</div>
+      <p class="hero-sub">Scan or type in your materials and get AI-curated, step-by-step upcycling blueprints — tailored to exactly what you have at home.</p>
+      <div class="btns">
+        <button class="btn-primary">Start Recrafting!</button>
+        <button class="btn-outline">Browse Blueprints</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="trash-box">
+        <div class="trash-icon">👖🫙📦</div>
+        <div class="trash-label">Your materials</div>
+      </div>
+      <div class="arrow-col">
+        <div class="arrow-circle">→</div>
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="scan-label">AI Scanning...</div>
+            <div class="scan-line"></div>
+            <div class="scan-item">✓ Denim jeans</div>
+            <div class="scan-item">✓ Glass jar</div>
+            <div class="scan-item">✓ Cardboard</div>
+          </div>
+        </div>
+      </div>
+      <div class="treasure-box">
+        <div class="treasure-icon">👜🕯️🗄️</div>
+        <div class="treasure-label">Your creation</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS + GAMIFICATION -->
+  <div class="section" style="background:#f0f9f4">
+    <div class="section-tag">HOW IT WORKS</div>
+    <div class="section-title">3 steps to your next creation</div>
+    <div class="section-sub">No experience needed — just the stuff in your house</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-icon">📷</div>
+        <div class="step-title">Scan your materials</div>
+        <div class="step-desc">Point your camera or type what you have. Our AI instantly identifies each item and its upcycling potential.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-icon">📋</div>
+        <div class="step-title">Follow AI blueprints</div>
+        <div class="step-desc">Get step-by-step guides matched to exactly what you have. No store runs, no extra tools required.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-icon">🏅</div>
+        <div class="step-title">Earn badges & Eco-Points</div>
+        <div class="step-desc">Every completed project earns you points and unlocks collector badges.</div>
+        <div class="badge-row">
+          <span class="eco-badge">Textile Tech</span>
+          <span class="eco-badge">Glass Guardian</span>
+          <span class="eco-badge">Wood Wizard</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED BLUEPRINTS -->
+  <div class="section-alt">
+    <div class="section-tag">FEATURED BLUEPRINTS</div>
+    <div class="section-title">Trending this week</div>
+    <div class="section-sub">Community favorites from recycled materials</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-img c1">🗄️</div>
+        <div class="card-body">
+          <div class="card-tag">CARDBOARD + TAPE</div>
+          <div class="card-name">Geometric wall shelf</div>
+          <div class="card-meta"><span>42 builds</span><span class="difficulty easy">Easy</span><span>2 hrs</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img c2">🌿</div>
+        <div class="card-body">
+          <div class="card-tag">PLASTIC BOTTLES</div>
+          <div class="card-name">Vertical herb garden</div>
+          <div class="card-meta"><span>89 builds</span><span class="difficulty medium">Medium</span><span>4 hrs</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img c3">👜</div>
+        <div class="card-body">
+          <div class="card-tag">OLD DENIM</div>
+          <div class="card-name">Patchwork tote bag</div>
+          <div class="card-meta"><span>31 builds</span><span class="difficulty easy">Easy</span><span>3 hrs</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. COMMUNITY GALLERY SNEAK PEEK -->
+  <div class="section" style="background:#f0f9f4">
+    <div class="section-tag">COMMUNITY GALLERY</div>
+    <div class="section-title">Recent upcycles from the community</div>
+    <div class="section-sub">Real people, real trash turned into real treasure</div>
+    <div class="gallery-grid">
+      <div class="gcard">
+        <div class="gcard-imgs">
+          <div class="gcard-before" style="position:relative">🧴<span class="ba-tag">Before</span></div>
+          <div class="gcard-after after-wrap" style="position:relative">🪴<span class="ba-tag-after">After</span></div>
+        </div>
+        <div class="gcard-body">
+          <div class="gcard-user">@maria_crafts</div>
+          <div class="gcard-item">Bottles → Planter</div>
+          <div class="gcard-points">+120 Eco-Points</div>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gcard-imgs">
+          <div class="gcard-before" style="position:relative">👕<span class="ba-tag">Before</span></div>
+          <div class="gcard-after after-wrap" style="position:relative;background:#c8e6d4">🧸<span class="ba-tag-after">After</span></div>
+        </div>
+        <div class="gcard-body">
+          <div class="gcard-user">@upcycle_ph</div>
+          <div class="gcard-item">Old shirt → Stuffed toy</div>
+          <div class="gcard-points">+90 Eco-Points</div>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gcard-imgs">
+          <div class="gcard-before" style="position:relative">🫙<span class="ba-tag">Before</span></div>
+          <div class="gcard-after after-wrap" style="position:relative;background:#b2dfdb">🕯️<span class="ba-tag-after">After</span></div>
+        </div>
+        <div class="gcard-body">
+          <div class="gcard-user">@diy.jess</div>
+          <div class="gcard-item">Glass jar → Candle</div>
+          <div class="gcard-points">+75 Eco-Points</div>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gcard-imgs">
+          <div class="gcard-before" style="position:relative">📦<span class="ba-tag">Before</span></div>
+          <div class="gcard-after after-wrap" style="position:relative;background:#a5d6a7">📚<span class="ba-tag-after">After</span></div>
+        </div>
+        <div class="gcard-body">
+          <div class="gcard-user">@green.marco</div>
+          <div class="gcard-item">Box → Book organizer</div>
+          <div class="gcard-points">+60 Eco-Points</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="section-alt">
+    <div class="section-tag">COMMUNITY LOVE</div>
+    <div class="section-title">What crafters are saying</div>
+    <div class="tgrid">
+      <div class="tcard">
+        <p class="tcard-quote">"I had a pile of wine corks for years. Within 10 minutes I had a blueprint for a bath mat — came out amazing."</p>
+        <div class="tcard-foot"><div class="avatar">JL</div><div><div class="author-name">Jess L.</div><div class="author-sub">Textile Tech badge · Manila</div></div></div>
+      </div>
+      <div class="tcard">
+        <p class="tcard-quote">"The scan feature is wild. Just pointed at my pile of stuff and it gave me 6 project ideas instantly. Already at 800 Eco-Points!"</p>
+        <div class="tcard-foot"><div class="avatar">MR</div><div><div class="author-name">Marco R.</div><div class="author-sub">Glass Guardian badge · Cebu</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div class="cta-title">Ready to start upcycling?</div>
+    <p class="cta-sub">Join thousands of crafters turning everyday trash into something beautiful.<br>Free to start. No credit card needed.</p>
+    <button class="cta-btn">Get started free →</button>
+    <div class="stat-row">
+      <div><div class="stat-num">12,400+</div><div class="stat-label">Active crafters</div></div>
+      <div><div class="stat-num">3,800+</div><div class="stat-label">Blueprints shared</div></div>
+      <div><div class="stat-num">98%</div><div class="stat-label">Would recommend</div></div>
+    </div>
+  </div>
+
+  <!-- 5. FOOTER -->
+  <div class="footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Re<span>Craft</span></div>
+        <div class="footer-tagline">Turning everyday trash into<br>something beautiful since 2024.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">EXPLORE</div>
+        <ul class="footer-links">
+          <li><a href="#">Gallery</a></li>
+          <li><a href="#">Blueprints</a></li>
+          <li><a href="#">Scan Materials</a></li>
+          <li><a href="#">Leaderboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">ACCOUNT</div>
+        <ul class="footer-links">
+          <li><a href="#">Sign Up</a></li>
+          <li><a href="#">Log In</a></li>
+          <li><a href="#">My Profile</a></li>
+          <li><a href="#">My Badges</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">LEGAL</div>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">AI Moderation</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2024 ReCraft. All rights reserved.</div>
+      <div class="footer-legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+
+</div>

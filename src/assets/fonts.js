@@ -1,152 +1,139 @@
-/**
- * ReCraft Font System
- * Centralized typography configuration using Poppins font family.
- * 
- * Poppins is a modern, geometric sans-serif font that works well for
- * web applications. It's available via Google Fonts and has multiple weights.
- * 
- * Usage:
- * import { fonts, fontSizes, fontWeights } from "@/assets/fonts";
- * 
- * In inline styles:
- * style={{ fontFamily: fonts.primary, fontSize: fontSizes.lg }}
- */
+import { colors } from "./palette";
 
 /**
- * Font Family Definitions
- * Using Poppins as the primary font (matches the app's design system)
+ * ReCraft Block UI typography.
+ * Headings use a local monospace display stack for a pixel-like feeling,
+ * while body copy stays readable for a broad audience.
  */
+
 export const fonts = {
-  // Primary font for all UI elements
-  primary: "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-  
-  // Fallback system fonts
+  primary: "'Segoe UI', 'Trebuchet MS', Arial, sans-serif",
+  display: "'Lucida Console', 'Courier New', monospace",
   system: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif",
-  
-  // Monospace for code/technical content
-  mono: "'Monaco', 'Courier New', monospace",
+  mono: "'Lucida Console', 'Courier New', monospace",
 };
 
-/**
- * Font Weight Constants
- * Standard weights available in Poppins
- */
 export const fontWeights = {
   regular: 400,
   medium: 500,
   semibold: 600,
   bold: 700,
+  extrabold: 800,
+  black: 900,
 };
 
-/**
- * Font Size Scale
- * Follows a typographic scale for consistent sizing
- * Base: 16px (1rem)
- */
 export const fontSizes = {
-  xs: "12px",    // Small captions, tags
-  sm: "14px",    // Small text, labels
-  base: "16px",  // Body text (default)
-  lg: "18px",    // Body emphasis, card titles
-  xl: "20px",    // Section headers
-  "2xl": "24px", // Page section headers
-  "3xl": "28px", // Page titles
-  "4xl": "32px", // Hero titles
-  "5xl": "36px", // Banner headlines
+  xxs: "0.625rem",
+  xs: "0.75rem",
+  sm: "0.875rem",
+  base: "1rem",
+  lg: "1.125rem",
+  xl: "1.35rem",
+  "2xl": "1.75rem",
+  "3xl": "2.25rem",
+  "4xl": "3rem",
 };
 
-/**
- * Line Height Scale
- * Ensures readable text with proper spacing
- */
 export const lineHeights = {
-  tight: 1.2,
+  tight: 1.08,
   normal: 1.5,
-  relaxed: 1.75,
-  loose: 2,
+  relaxed: 1.65,
 };
 
-/**
- * Letter Spacing
- * For fine-tuning text appearance
- */
 export const letterSpacing = {
-  tight: "-0.5px",
-  normal: "0px",
-  wide: "0.5px",
-  wider: "1px",
+  tight: "0em",
+  normal: "0em",
+  wide: "0.02em",
+  wider: "0.04em",
 };
 
-/**
- * Typography Presets
- * Ready-to-use style combinations
- */
 export const typographyPresets = {
-  // Hero Title
   heroTitle: {
-    fontFamily: fonts.primary,
+    fontFamily: fonts.display,
     fontSize: fontSizes["4xl"],
-    fontWeight: fontWeights.bold,
+    fontWeight: fontWeights.black,
     lineHeight: lineHeights.tight,
-    letterSpacing: letterSpacing.tight,
+    letterSpacing: letterSpacing.normal,
+    color: colors.black,
+    textTransform: "uppercase",
   },
-  
-  // Page Title
-  pageTitle: {
-    fontFamily: fonts.primary,
-    fontSize: fontSizes["3xl"],
-    fontWeight: fontWeights.bold,
-    lineHeight: lineHeights.tight,
-  },
-  
-  // Section Header
-  sectionHeader: {
-    fontFamily: fonts.primary,
+  sectionTitle: {
+    fontFamily: fonts.display,
     fontSize: fontSizes["2xl"],
-    fontWeight: fontWeights.semibold,
-    lineHeight: lineHeights.normal,
+    fontWeight: fontWeights.extrabold,
+    lineHeight: lineHeights.tight,
+    letterSpacing: letterSpacing.normal,
+    color: colors.black,
+    textTransform: "uppercase",
   },
-  
-  // Card Title
-  cardTitle: {
-    fontFamily: fonts.primary,
-    fontSize: fontSizes.xl,
-    fontWeight: fontWeights.semibold,
-    lineHeight: lineHeights.normal,
+  sectionTag: {
+    fontFamily: fonts.display,
+    fontSize: fontSizes.xxs,
+    fontWeight: fontWeights.bold,
+    letterSpacing: letterSpacing.wide,
+    textTransform: "uppercase",
+    color: colors.primaryDark,
   },
-  
-  // Body Text
-  bodyText: {
-    fontFamily: fonts.primary,
-    fontSize: fontSizes.base,
-    fontWeight: fontWeights.regular,
-    lineHeight: lineHeights.normal,
-  },
-  
-  // Body Emphasis (Medium weight)
-  bodyEmphasis: {
-    fontFamily: fonts.primary,
-    fontSize: fontSizes.base,
-    fontWeight: fontWeights.medium,
-    lineHeight: lineHeights.normal,
-  },
-  
-  // Small Text
-  smallText: {
+  sectionSub: {
     fontFamily: fonts.primary,
     fontSize: fontSizes.sm,
-    fontWeight: fontWeights.regular,
+    color: colors.textMuted,
     lineHeight: lineHeights.normal,
   },
-  
-  // Caption/Label
-  caption: {
-    fontFamily: fonts.primary,
-    fontSize: fontSizes.xs,
-    fontWeight: fontWeights.medium,
-    lineHeight: lineHeights.tight,
+  cardTitle: {
+    fontFamily: fonts.display,
+    fontSize: fontSizes.sm,
+    fontWeight: fontWeights.bold,
+    color: colors.black,
     textTransform: "uppercase",
+  },
+  cardTag: {
+    fontFamily: fonts.display,
+    fontSize: fontSizes.xxs,
+    fontWeight: fontWeights.bold,
     letterSpacing: letterSpacing.wide,
+    textTransform: "uppercase",
+    color: colors.primaryDark,
+  },
+  buttonPrimary: {
+    fontFamily: fonts.display,
+    fontSize: fontSizes.xs,
+    fontWeight: fontWeights.bold,
+    borderRadius: "2px",
+    padding: "0.7rem 1rem",
+    textTransform: "uppercase",
+  },
+  buttonOutline: {
+    fontFamily: fonts.display,
+    fontSize: fontSizes.xs,
+    fontWeight: fontWeights.bold,
+    borderRadius: "2px",
+    padding: "0.7rem 1rem",
+    border: `2px solid ${colors.borderDark}`,
+    textTransform: "uppercase",
+  },
+  badge: {
+    fontFamily: fonts.display,
+    fontSize: fontSizes.xxs,
+    fontWeight: fontWeights.bold,
+    letterSpacing: letterSpacing.wide,
+    padding: "0.35rem 0.55rem",
+    borderRadius: "2px",
+    display: "inline-block",
+    textTransform: "uppercase",
+  },
+  navLink: {
+    fontFamily: fonts.display,
+    fontSize: fontSizes.xs,
+    fontWeight: fontWeights.bold,
+    color: colors.textDark,
+    textTransform: "uppercase",
+  },
+  bodyText: {
+    fontFamily: fonts.primary,
+    fontSize: fontSizes.sm,
+    color: colors.textMuted,
+    lineHeight: lineHeights.relaxed,
   },
 };
 

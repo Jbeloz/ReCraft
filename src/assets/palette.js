@@ -1,80 +1,82 @@
 /**
- * ReCraft Color Palette System
- * Single source of truth for all colors used in the app.
- * 
- * Usage:
- * import { colors } from "@/assets/palette";
- * 
- * Then use in inline styles:
- * style={{ background: colors.primary }}
+ * ReCraft Block UI palette.
+ * The style is voxel-inspired and original to ReCraft: earthy, minimal,
+ * high-contrast, and intentionally not tied to any game brand assets.
  */
 
 export const colors = {
-  // Primary Brand Color (Eco-Green)
-  primary: "#2f7a57",
-  primaryLight: "#52b883",
-  primaryDark: "#1e6649",
+  // Core brand
+  primary: "#2f7a4f",
+  primaryLight: "#74b06c",
+  primaryDark: "#1c4f35",
+  brandDeep: "#123322",
+  mint: "#a7d46f",
+  mintSoft: "#e3edc2",
+  warmAccent: "#c88a3a",
+  warmAccentDark: "#9f6727",
 
-  // Backgrounds
-  background: "#eef5f1",
-  backgroundLight: "#f7faf8",
-  card: "#ffffff",
+  // Block surfaces
+  background: "#d6d0aa",
+  backgroundLight: "#ece6c8",
+  card: "#f7f0d2",
+  panel: "#ede3bd",
+  panelDark: "#243b2a",
 
-  // Text Colors
-  text: "#1e6649",
-  textDark: "#30443a",
-  textMuted: "#42554b",
-  textLight: "#676767",
+  // Text
+  text: "#173522",
+  textDark: "#102418",
+  textMuted: "#405543",
+  textLight: "#6a765a",
 
-  // Borders & Dividers
-  border: "#dce8e1",
-  borderLight: "#e8f0eb",
+  // Borders and shadows
+  border: "#6d5f3f",
+  borderLight: "#a39163",
+  borderDark: "#2b2418",
 
-  // Neutral Grays
+  // Neutral blocks
   white: "#ffffff",
-  gray100: "#f5f5f5",
-  gray200: "#e0e0e0",
-  gray300: "#cccccc",
-  gray500: "#999999",
-  gray700: "#333333",
-  black: "#09140f",
+  gray100: "#eee7cf",
+  gray200: "#c9c0a2",
+  gray300: "#9c947a",
+  gray500: "#746d59",
+  gray700: "#3d3a30",
+  black: "#141914",
 
-  // Status Colors
-  success: "#4caf50",
-  successBg: "#e8f5e9",
-  error: "#f44336",
-  errorBg: "#ffebee",
-  warning: "#ff9800",
-  warningBg: "#fff3e0",
-  info: "#2196f3",
-  infoBg: "#e3f2fd",
+  // Status colors
+  success: "#3f7f3a",
+  successBg: "#dce9b5",
+  error: "#a33d32",
+  errorBg: "#f0c7b8",
+  warning: "#b67d24",
+  warningBg: "#f2dfa6",
+  info: "#2f5f89",
+  infoBg: "#c4d7df",
 
-  // Accent Colors
-  accent: "#2f7a57",
-  accentSecondary: "#52b883",
+  // Accents
+  accent: "#2f7a4f",
+  accentSecondary: "#c88a3a",
 
   // Overlays
-  overlay: "rgba(0, 0, 0, 0.3)",
-  overlayStrong: "rgba(0, 0, 0, 0.5)",
-  overlaySoft: "rgba(0, 0, 0, 0.1)",
+  overlay: "rgba(20, 25, 20, 0.36)",
+  overlayStrong: "rgba(20, 25, 20, 0.64)",
+  overlaySoft: "rgba(20, 25, 20, 0.14)",
 };
 
-/**
- * Theme Palette Export
- * For future dark mode support and theme switching
- */
 export const themes = {
   light: colors,
   dark: {
-    // Dark theme would go here in the future
     ...colors,
+    background: "#172118",
+    backgroundLight: "#243426",
+    card: "#2d3b2a",
+    panel: "#263321",
+    text: "#f7f0d2",
+    textDark: "#fff7da",
+    textMuted: "#d0c795",
+    textLight: "#aaa06e",
   },
 };
 
-/**
- * Quick Color Constants
- * Use these for specific UI elements
- */
 export const buttonColors = {
   primary: colors.primary,
   secondary: colors.textMuted,
@@ -83,7 +85,7 @@ export const buttonColors = {
 };
 
 export const semanticColors = {
-  link: colors.primary,
+  link: colors.primaryDark,
   linkVisited: colors.primaryDark,
   placeholderText: colors.textLight,
   disabled: colors.textMuted,

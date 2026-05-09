@@ -4,10 +4,14 @@
 This folder contains image assets used throughout the ReCraft application, including backgrounds, illustrations, and other visual elements.
 
 ## Current Images
-- **hero-recycled.jpg**: Hero section background image for the home page
+- **hero-recycled.jpg**: Legacy photo hero/reference asset
   - Size: Used as `backgroundImage` with `backgroundSize: "cover"`
-  - Purpose: Creates the visual backdrop for the "Turn Trash Into Treasure" hero section
+  - Purpose: Legacy hero/photo reference; no longer the active Home hero
   - Shows crafting/DIY activity in action
+- **hero-voxel-recraft.png**: Active Home hero background for the ReCraft Block World landing page
+  - Generated original voxel/block-game inspired recycling/crafting scene
+  - Must remain free of Minecraft branding, characters, copied textures, logos, and in-image text
+  - Used by `src/pages/home/HeroSection.jsx`
 
 ## Structure (When Expanded)
 - **backgrounds/**: Full-width background images (hero, section backgrounds)
@@ -19,7 +23,7 @@ This folder contains image assets used throughout the ReCraft application, inclu
 Import images as needed in components:
 
 ```javascript
-import heroImage from "@/assets/images/hero-recycled.jpg";
+import heroImage from "@/assets/images/hero-voxel-recraft.png";
 
 // In inline styles:
 style={{
